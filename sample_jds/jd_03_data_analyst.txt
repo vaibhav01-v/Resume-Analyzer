@@ -1,0 +1,25 @@
+Job Title: Data Analyst
+Department: Business Intelligence & Operations
+Location: Remote / Hybrid
+
+Role Overview:
+We are looking for a detail-oriented Data Analyst to turn raw business data into actionable business intelligence, interactive dashboards, and executive performance reports.
+
+Key Responsibilities:
+- Query, transform, and aggregate operational data from relational databases using advanced SQL.
+- Build, publish, and maintain interactive business dashboards in Power BI or Tableau.
+- Conduct statistical trend analysis, cohort breakdowns, and variance calculations to support operational decisions.
+- Perform spreadsheet modeling, pivot analysis, and automated reporting using advanced Microsoft Excel.
+- Translate ambiguous business questions into structured reporting metrics and deliver presentations to stakeholders.
+
+Required Qualifications & Skills:
+- Minimum 1 to 2+ years of professional analytics or business intelligence experience.
+- Advanced proficiency in SQL (joins, window functions, aggregations, subqueries).
+- Demonstrated expertise creating interactive dashboards using Power BI or Tableau.
+- Advanced Microsoft Excel skills (VLOOKUP, INDEX/MATCH, Pivot Tables, conditional formulas).
+- Understanding of descriptive statistics, mean/median distributions, and KPI metrics.
+- Bachelor's degree in Business Analytics, Economics, Finance, Mathematics, or Computer Science.
+
+Preferred Skills:
+- Basic Python scripting knowledge for data wrangling with pandas.
+- Familiarity with automated reporting tools and basic database administration.

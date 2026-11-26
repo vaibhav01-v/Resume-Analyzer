@@ -1,0 +1,15 @@
+Chloe Bennett
+Email: chloe.bennett@example.com | Phone: 555-0115
+Target Role: Junior Backend Developer
+------------------------------------------------------------
+PROFESSIONAL SUMMARY
+Junior Backend Developer with 1 year experience building Python REST APIs with Flask and managing SQL databases.
+
+TECHNICAL SKILLS
+Python, Flask, REST APIs, SQL, PostgreSQL, Git, Docker
+
+PROFESSIONAL EXPERIENCE
+Junior Backend Developer | SimpleCloud (2023 - Present): Wrote modular REST API endpoints in Python with Flask. Handled SQL schema migrations and Git repositories.
+
+EDUCATION
+B.S. in Information Systems, City University, 2023.

@@ -1,0 +1,25 @@
+Job Title: Data Scientist
+Department: Machine Learning & Analytics
+Location: Remote / Hybrid
+
+Role Overview:
+We are seeking an analytical and hands-on Data Scientist to design, validate, and deploy statistical and machine learning models that extract predictive insights from unstructured and structured datasets.
+
+Key Responsibilities:
+- Formulate machine learning algorithms using Python and scikit-learn for classification and predictive modeling.
+- Perform exploratory data analysis (EDA), hypothesis testing, and statistical evaluations on tabular and textual corpora.
+- Implement Natural Language Processing (NLP) routines including text preprocessing, tokenization, and TF-IDF representations.
+- Build, optimize, and maintain SQL queries to extract data pipelines from relational databases (PostgreSQL, MySQL).
+- Collaborate with engineering teams to package and evaluate model performance metrics (Precision, Recall, ROC-AUC).
+
+Required Qualifications & Skills:
+- Minimum 3+ years of professional data science or machine learning experience.
+- Strong proficiency in Python, including pandas, numpy, and scikit-learn.
+- Solid grounding in statistics, probability distributions, and experiment design.
+- Hands-on NLP experience (TF-IDF vectorization, n-grams, text cleaning).
+- Demonstrated experience writing complex SQL queries.
+- Bachelor's or Master's degree in Computer Science, Statistics, Mathematics, or Data Science.
+
+Preferred Skills:
+- Familiarity with deep learning frameworks (PyTorch or TensorFlow).
+- Experience containerizing data pipelines using Docker and tracking experiments with Git.

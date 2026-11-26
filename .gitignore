@@ -48,15 +48,12 @@ venv.bak/
 .coverage
 htmlcov/
 
-# Data & Models (keep raw confidential files untracked)
-data/raw/*
-!data/raw/.gitkeep
+# Data & Models (ignore large interim cache, track synthetic templates & samples)
 data/processed/*
 !data/processed/.gitkeep
-data/labeled/*
-!data/labeled/.gitkeep
 models/*
 !models/.gitkeep
+
 
 # OS generated
 Thumbs.db

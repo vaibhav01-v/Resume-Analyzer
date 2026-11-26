@@ -1,0 +1,26 @@
+Job Title: Backend Developer
+Department: Engineering
+Location: Remote / Hybrid
+
+Role Overview:
+We are hiring a Backend Developer to design, construct, and scale robust server-side applications, RESTful microservices, and database architectures supporting high-throughput business logic.
+
+Key Responsibilities:
+- Design, implement, and maintain scalable REST APIs and backend web services using Python (FastAPI/Django) or Node.js.
+- Architect, optimize, and query relational database schemas using PostgreSQL, MySQL, or SQL databases.
+- Implement reliable authentication, data validation, rate limiting, and error handling mechanisms.
+- Containerize application environments using Docker and integrate continuous delivery pipelines with Git.
+- Write maintainable, clean code covered by comprehensive unit and integration test suites.
+
+Required Qualifications & Skills:
+- Minimum 2+ years of professional backend software development experience.
+- Strong expertise in Python (FastAPI, Flask) or Node.js (Express).
+- Practical experience designing and documenting RESTful web APIs.
+- Solid knowledge of SQL, relational schema normalization, indexing, and transactional integrity.
+- Hands-on experience with Docker containerization and Git version control.
+- Bachelor's degree in Computer Science, Software Engineering, or Information Technology.
+
+Preferred Skills:
+- Exposure to in-memory caching solutions (Redis) and message queues.
+- Basic familiarity with cloud infrastructure (AWS or Azure).
+- Familiarity with Linux server environments and shell scripting.

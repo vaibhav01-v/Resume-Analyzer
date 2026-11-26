@@ -1,0 +1,15 @@
+Isabella Rossi
+Email: isabella.rossi@example.com | Phone: 555-0126
+Target Role: UI/UX Designer
+------------------------------------------------------------
+PROFESSIONAL SUMMARY
+UI/UX Designer with 3 years experience creating user journeys, wireframes in Figma, and styling with HTML/CSS.
+
+TECHNICAL SKILLS
+Figma, UI/UX, Wireframing, HTML, CSS, User Research
+
+PROFESSIONAL EXPERIENCE
+UI/UX Designer | CreativeStudio (2021 - Present): Conducted user research, produced Figma prototypes, and wrote clean HTML/CSS stylesheets.
+
+EDUCATION
+B.Des in Interaction Design, Design Academy, 2021.

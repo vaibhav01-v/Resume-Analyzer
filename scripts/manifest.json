@@ -1,0 +1,242 @@
+[
+  {
+    "id": "resume_01",
+    "filename": "resume_01.pdf",
+    "format": "pdf",
+    "intended_role": "Data Scientist",
+    "experience_years": 6.0,
+    "tricky_case": "Senior DS using synonym 'ML' and 'scikit-learn'"
+  },
+  {
+    "id": "resume_02",
+    "filename": "resume_02.pdf",
+    "format": "pdf",
+    "intended_role": "Data Scientist",
+    "experience_years": 3.0,
+    "tricky_case": "Uses full phrases 'machine learning' and 'natural language processing'"
+  },
+  {
+    "id": "resume_03",
+    "filename": "resume_03.pdf",
+    "format": "pdf",
+    "intended_role": "Junior Data Scientist",
+    "experience_years": 1.0,
+    "tricky_case": "Technical tokens: c++, python, scikit-learn"
+  },
+  {
+    "id": "resume_04",
+    "filename": "resume_04.docx",
+    "format": "docx",
+    "intended_role": "Data Science Graduate",
+    "experience_years": 0.0,
+    "tricky_case": "Fresher (0 yrs) with high academic coursework match but zero industry tenure"
+  },
+  {
+    "id": "resume_05",
+    "filename": "resume_05.pdf",
+    "format": "pdf",
+    "intended_role": "Data Scientist",
+    "experience_years": 4.0,
+    "tricky_case": "Narrative-only candidate: describes ML and stats in sentences with no bulleted skills section"
+  },
+  {
+    "id": "resume_06",
+    "filename": "resume_06.pdf",
+    "format": "pdf",
+    "intended_role": "Lead Data Scientist",
+    "experience_years": 8.0,
+    "tricky_case": "Senior Lead (8+ yrs) exceeding all JD requirements"
+  },
+  {
+    "id": "resume_07",
+    "filename": "resume_07.docx",
+    "format": "docx",
+    "intended_role": "Junior Analyst / AI Enthusiast",
+    "experience_years": 1.0,
+    "tricky_case": "Keyword-stuffed resume: lists 35+ technologies with minimal real project depth"
+  },
+  {
+    "id": "resume_08",
+    "filename": "resume_08.pdf",
+    "format": "pdf",
+    "intended_role": "Data Scientist",
+    "experience_years": 2.5,
+    "tricky_case": "Uses synonym 'Postgres' instead of 'PostgreSQL'"
+  },
+  {
+    "id": "resume_09",
+    "filename": "resume_09.pdf",
+    "format": "pdf",
+    "intended_role": "Senior Backend Engineer",
+    "experience_years": 7.0,
+    "tricky_case": "Technical tokens: node.js, .net, c#, docker"
+  },
+  {
+    "id": "resume_10",
+    "filename": "resume_10.pdf",
+    "format": "pdf",
+    "intended_role": "Backend Developer",
+    "experience_years": 3.0,
+    "tricky_case": "Python & FastAPI; uses synonym 'Postgres' and 'RESTful APIs'"
+  },
+  {
+    "id": "resume_11",
+    "filename": "resume_11.docx",
+    "format": "docx",
+    "intended_role": "Junior Backend Developer",
+    "experience_years": 2.0,
+    "tricky_case": "Uses synonym 'JS' instead of 'JavaScript' and 'node.js'"
+  },
+  {
+    "id": "resume_12",
+    "filename": "resume_12.pdf",
+    "format": "pdf",
+    "intended_role": "Backend Systems Engineer",
+    "experience_years": 4.0,
+    "tricky_case": "Technical tokens: c++, python, node.js"
+  },
+  {
+    "id": "resume_13",
+    "filename": "resume_13.pdf",
+    "format": "pdf",
+    "intended_role": "Graduate Software Engineer",
+    "experience_years": 0.0,
+    "tricky_case": "Fresher backend candidate with academic Django and PostgreSQL projects"
+  },
+  {
+    "id": "resume_14",
+    "filename": "resume_14.docx",
+    "format": "docx",
+    "intended_role": "Principal Backend Architect",
+    "experience_years": 9.0,
+    "tricky_case": "Senior (9 yrs) narrative description of distributed systems and REST APIs"
+  },
+  {
+    "id": "resume_15",
+    "filename": "resume_15.txt",
+    "format": "txt",
+    "intended_role": "Junior Backend Developer",
+    "experience_years": 1.0,
+    "tricky_case": "Minimalist plain text ASCII resume format"
+  },
+  {
+    "id": "resume_16",
+    "filename": "resume_16.pdf",
+    "format": "pdf",
+    "intended_role": "Backend Engineer (Career Changer)",
+    "experience_years": 3.0,
+    "tricky_case": "Career changer: transitioned from QA Automation to Python Backend"
+  },
+  {
+    "id": "resume_17",
+    "filename": "resume_17.pdf",
+    "format": "pdf",
+    "intended_role": "Senior Data Analyst",
+    "experience_years": 6.0,
+    "tricky_case": "Senior Data Analyst with advanced SQL, Power BI, Tableau, and statistical reporting"
+  },
+  {
+    "id": "resume_18",
+    "filename": "resume_18.pdf",
+    "format": "pdf",
+    "intended_role": "Data Analyst",
+    "experience_years": 3.0,
+    "tricky_case": "Strong SQL, Excel, and Tableau dashboarding"
+  },
+  {
+    "id": "resume_19",
+    "filename": "resume_19.docx",
+    "format": "docx",
+    "intended_role": "Junior Data Analyst",
+    "experience_years": 2.0,
+    "tricky_case": "Junior Analyst with Power BI and Excel emphasis"
+  },
+  {
+    "id": "resume_20",
+    "filename": "resume_20.pdf",
+    "format": "pdf",
+    "intended_role": "Graduate Analyst",
+    "experience_years": 0.0,
+    "tricky_case": "Fresher with business coursework in Excel and Tableau but 0 industry years"
+  },
+  {
+    "id": "resume_21",
+    "filename": "resume_21.pdf",
+    "format": "pdf",
+    "intended_role": "Data & Reporting Analyst",
+    "experience_years": 4.0,
+    "tricky_case": "Narrative paragraph layout: describes SQL and BI dashboarding in continuous prose"
+  },
+  {
+    "id": "resume_22",
+    "filename": "resume_22.docx",
+    "format": "docx",
+    "intended_role": "Senior BI & Data Analyst",
+    "experience_years": 8.0,
+    "tricky_case": "Senior BI Analyst (8 yrs) with heavy SQL, Excel, and executive reporting"
+  },
+  {
+    "id": "resume_23",
+    "filename": "resume_23.pdf",
+    "format": "pdf",
+    "intended_role": "Frontend Developer",
+    "experience_years": 3.0,
+    "tricky_case": "Frontend dev with React, TypeScript, Node.js (partial overlap with Backend JD)"
+  },
+  {
+    "id": "resume_24",
+    "filename": "resume_24.pdf",
+    "format": "pdf",
+    "intended_role": "Senior Frontend Engineer",
+    "experience_years": 5.0,
+    "tricky_case": "Senior Frontend with Vue.js and JS (partial overlap with Backend)"
+  },
+  {
+    "id": "resume_25",
+    "filename": "resume_25.docx",
+    "format": "docx",
+    "intended_role": "Full Stack Developer",
+    "experience_years": 2.0,
+    "tricky_case": "Full stack with React + Python/FastAPI (partial overlap with DS & Backend)"
+  },
+  {
+    "id": "resume_26",
+    "filename": "resume_26.txt",
+    "format": "txt",
+    "intended_role": "UI/UX Designer",
+    "experience_years": 3.0,
+    "tricky_case": "Plain text UI/UX Designer with Figma and CSS (slight tech overlap)"
+  },
+  {
+    "id": "resume_27",
+    "filename": "resume_27.pdf",
+    "format": "pdf",
+    "intended_role": "HR Manager",
+    "experience_years": 5.0,
+    "tricky_case": "Pure mismatch: Human Resources and Talent Acquisition"
+  },
+  {
+    "id": "resume_28",
+    "filename": "resume_28.pdf",
+    "format": "pdf",
+    "intended_role": "Digital Marketing Specialist",
+    "experience_years": 3.0,
+    "tricky_case": "Pure mismatch: SEO, Content Marketing, and Social Media"
+  },
+  {
+    "id": "resume_29",
+    "filename": "resume_29.docx",
+    "format": "docx",
+    "intended_role": "Sales Account Executive",
+    "experience_years": 6.0,
+    "tricky_case": "Pure mismatch: Enterprise B2B Sales and Contract Negotiation"
+  },
+  {
+    "id": "resume_30",
+    "filename": "resume_30.pdf",
+    "format": "pdf",
+    "intended_role": "High School Science Teacher",
+    "experience_years": 8.0,
+    "tricky_case": "Pure mismatch: Secondary Education and Physics Instruction"
+  }
+]
