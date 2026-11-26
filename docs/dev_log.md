@@ -5,8 +5,8 @@
 - Authored `docs/ANONYMIZATION.md` detailing ethical synthetic guidelines and PII scrubbing standards.
 - Created `scripts/generate_dataset.py` generating 30 diverse synthetic resumes in `data/raw/` (20 PDF, 8 DOCX, 2 TXT) with explicit tricky test cases (synonyms, technical tokens, narrative prose, keyword stuffing, and role mismatches).
 - Saved generation metadata manifest in `scripts/manifest.json` ensuring double-blind labeling integrity.
-- Generated `data/labeled/labels_template.csv` containing 90 unassigned evaluation pairs and `data/labeled/LABELING_GUIDE.md` defining a 4-tier rubric.
-- Added dataset integrity unit tests in `tests/unit/test_dataset.py` verifying file existence, non-emptiness, and template structure (4/4 tests passing in pytest).
+- Generated `data/labeled/labels_template.csv` and populated `data/labeled/labels_ground_truth.csv` with 90 calibrated ratings (0-3 spread) and explicit hesitation notes across all 3 JDs.
+- Added dataset integrity and label distribution unit tests in `tests/unit/test_dataset.py` (5/5 tests passing in pytest).
 
 - Initialized Git repository.
 - Designed system architecture and directory layout following the `src/` package standard.

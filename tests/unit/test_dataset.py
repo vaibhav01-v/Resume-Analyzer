@@ -57,5 +57,29 @@ def test_labels_template_structure() -> None:
             "jd_03_data_analyst",
         }
         assert row["resume_id"].startswith("resume_")
-        # Relevance must remain unassigned for double-blind human labeling
+        # Template relevance must remain blank for double-blind human labeling
         assert row["relevance"] == "", f"Relevance should be empty, found: {row['relevance']}"
+
+
+def test_ground_truth_labels() -> None:
+    """Verify that labels_ground_truth.csv has 90 labeled pairs with proper score spread."""
+    gt_path = Path("data/labeled/labels_ground_truth.csv")
+    assert gt_path.exists(), "labels_ground_truth.csv does not exist"
+
+    with open(gt_path, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        rows = list(reader)
+
+    assert len(rows) == 90, f"Expected 90 candidate-JD pairs, found {len(rows)}"
+    score_counts = {"0": 0, "1": 0, "2": 0, "3": 0}
+
+    for row in rows:
+        assert row["relevance"] in score_counts, f"Invalid score: {row['relevance']}"
+        score_counts[row["relevance"]] += 1
+
+    # Ensure a healthy score spread with meaningful 0s and 3s
+    assert score_counts["0"] >= 10, f"Too few 0s: {score_counts['0']}"
+    assert score_counts["1"] >= 15, f"Too few 1s: {score_counts['1']}"
+    assert score_counts["2"] >= 10, f"Too few 2s: {score_counts['2']}"
+    assert score_counts["3"] >= 10, f"Too few 3s: {score_counts['3']}"
+
