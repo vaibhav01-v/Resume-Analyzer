@@ -1,0 +1,51 @@
+# Configuration for AI-Based Resume Screening System
+# All weights and hyperparameters are centralized here. Zero magic numbers in code.
+
+app:
+  name: "AI Resume Screening System"
+  version: "0.1.0"
+  random_seed: 42
+
+scoring:
+  # Final composite score weights: w1 + w2 + w3 = 1.0
+  weights:
+    w1_tfidf: 0.40       # Weight for TF-IDF cosine similarity
+    w2_skills: 0.40      # Weight for skill taxonomy match
+    w3_experience: 0.20  # Weight for experience fit
+  thresholds:
+    shortlist_score: 0.65
+    review_score: 0.50
+
+tfidf:
+  ngram_range: [1, 2]     # Unigrams and bigrams
+  sublinear_tf: true      # Apply sublinear scaling: 1 + log(tf)
+  max_features: 5000
+  stop_words: "english"
+
+preprocessing:
+  preserve_tokens:
+    - "c++"
+    - "c#"
+    - ".net"
+    - "node.js"
+    - "vue.js"
+    - "react.js"
+    - "next.js"
+    - "angular.js"
+  lowercase: true
+  remove_pii: true
+
+taxonomy:
+  skills_file: "configs/skills_taxonomy.json"
+  categories:
+    - "languages"
+    - "frameworks"
+    - "databases"
+    - "cloud_devops"
+    - "ml_ai"
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  labeled_data_dir: "data/labeled"
+  models_dir: "models"
