@@ -1,0 +1,40 @@
+# Canonical synonym dictionary
+# Maps common technical aliases, abbreviations, and shorthand to their canonical form.
+# All lookups are performed case-insensitively.
+
+synonyms:
+  # Machine Learning & AI
+  ml: "machine learning"
+  nlp: "natural language processing"
+  dl: "deep learning"
+  cv: "computer vision"
+  sklearn: "scikit-learn"
+  scikit learn: "scikit-learn"
+  scikit_learn: "scikit-learn"
+
+  # Programming Languages & Frameworks
+  js: "javascript"
+  ts: "typescript"
+  py: "python"
+  golang: "go"
+  reactjs: "react"
+  "react.js": "react"
+  vuejs: "vue.js"
+  nodejs: "node.js"
+  fastapi: "fastapi"
+
+  # Databases & Infrastructure
+  postgres: "postgresql"
+  pgsql: "postgresql"
+  mongo: "mongodb"
+  k8s: "kubernetes"
+  amazon web services: "aws"
+  google cloud: "gcp"
+  google cloud platform: "gcp"
+
+  # Analytics & Tools
+  pbi: "power bi"
+  powerbi: "power bi"
+  ms excel: "excel"
+  microsoft excel: "excel"
+  bi: "business intelligence"

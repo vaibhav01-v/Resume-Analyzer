@@ -6,6 +6,12 @@ app:
   version: "0.1.0"
   random_seed: 42
 
+nlp:
+  spacy_model: "en_core_web_sm"
+  disabled_pipes:
+    - "ner"
+    - "parser"
+
 scoring:
   # Final composite score weights: w1 + w2 + w3 = 1.0
   weights:
@@ -32,20 +38,19 @@ preprocessing:
     - "react.js"
     - "next.js"
     - "angular.js"
+    - "scikit-learn"
+    - "ci/cd"
   lowercase: true
   remove_pii: true
+  remove_stopwords: true
 
 taxonomy:
-  skills_file: "configs/skills_taxonomy.json"
-  categories:
-    - "languages"
-    - "frameworks"
-    - "databases"
-    - "cloud_devops"
-    - "ml_ai"
+  skills_file: "configs/skills.yaml"
+  synonyms_file: "configs/synonyms.yaml"
 
 paths:
   raw_data_dir: "data/raw"
+  sample_jds_dir: "data/sample_jds"
   processed_data_dir: "data/processed"
   labeled_data_dir: "data/labeled"
   models_dir: "models"
