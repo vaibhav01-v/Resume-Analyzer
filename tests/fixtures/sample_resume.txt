@@ -1,0 +1,21 @@
+Candidate Name: Alex Johnson (Synthetic Candidate)
+Title: Junior Python Developer
+Experience: 2 years
+
+Summary:
+Motivated software developer with 2 years of experience developing Python web applications and machine learning prototypes. Proficient in Python, FastAPI, SQL, scikit-learn, and Git.
+
+Technical Skills:
+- Languages: Python, SQL, JavaScript
+- Libraries: scikit-learn, pandas, numpy, nltk
+- Frameworks: FastAPI, Flask
+- Tools: Git, Docker, PostgreSQL
+
+Experience:
+Junior Software Engineer | TechCorp (2024 - Present)
+- Developed RESTful APIs using Python and FastAPI.
+- Implemented text classification pipelines using scikit-learn and TF-IDF.
+- Maintained PostgreSQL database queries and optimized data ingestion.
+
+Education:
+B.Tech in Computer Science (2024)

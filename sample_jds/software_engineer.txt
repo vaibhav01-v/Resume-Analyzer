@@ -1,0 +1,18 @@
+Job Title: Junior Software Engineer (Python & ML)
+
+Job Overview:
+We are looking for a Junior Software Engineer with a passion for Python, Machine Learning, and API development.
+
+Required Skills:
+- Strong proficiency in Python
+- Hands-on experience with scikit-learn, numpy, and pandas
+- Understanding of NLP concepts (TF-IDF, tokenization)
+- Experience building REST APIs using FastAPI or Flask
+- Familiarity with Git version control and Docker
+- Working knowledge of SQL and relational databases (PostgreSQL, MySQL)
+
+Minimum Experience:
+- 1 to 2 years of practical software development or relevant internship experience.
+
+Education:
+- Bachelor's degree in Computer Science, Information Technology, or related engineering discipline.

@@ -1,0 +1,51 @@
+# Technical Skills Taxonomy Configuration
+# Categorized technical keywords for deterministic skill matching
+
+languages:
+  - "python"
+  - "javascript"
+  - "typescript"
+  - "java"
+  - "c++"
+  - "c#"
+  - "go"
+  - "rust"
+  - "sql"
+  - "html"
+  - "css"
+
+frameworks:
+  - "react"
+  - "angular"
+  - "vue.js"
+  - "node.js"
+  - "fastapi"
+  - "flask"
+  - "django"
+  - "spring boot"
+  - ".net"
+
+databases:
+  - "postgresql"
+  - "mysql"
+  - "mongodb"
+  - "redis"
+  - "sqlite"
+
+cloud_devops:
+  - "aws"
+  - "azure"
+  - "gcp"
+  - "docker"
+  - "kubernetes"
+  - "git"
+  - "ci/cd"
+
+ml_ai:
+  - "scikit-learn"
+  - "tensorflow"
+  - "pytorch"
+  - "nlp"
+  - "tf-idf"
+  - "pandas"
+  - "numpy"
