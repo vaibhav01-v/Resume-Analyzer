@@ -30,7 +30,9 @@ def normalize_whitespace(text: str) -> str:
     """Normalize bullet points, carriage returns, and collapse excess whitespace."""
     if not text:
         return ""
-    # Standardize unicode bullets and list symbols to a newline/space
+    # Strip ReportLab/pdfplumber CID artifacts like (cid:127) or cid:1
+    text = re.sub(r"\(?cid:\d+\)?", " ", text, flags=re.IGNORECASE)
+    # Standardize unicode bullets and list symbols to a space
     text = re.sub(r"[\u2022\u2023\u25e6\u2043\u2219\u25aa\u25ab\u25cf\u25cb\u25c6\u25b8\u25ba▪►•*]", " ", text)
     # Normalize carriage returns and non-breaking spaces
     text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\xa0", " ")
@@ -42,7 +44,7 @@ def normalize_whitespace(text: str) -> str:
 
 
 def remove_pii(text: str) -> str:
-    """Scrub emails, phone numbers, URLs, and top header lines from text."""
+    """Scrub emails, phone numbers, URLs, and top candidate name line from text."""
     if not text:
         return ""
 
@@ -56,18 +58,26 @@ def remove_pii(text: str) -> str:
     # 3. Remove URLs & Profile Links
     text = re.sub(r"https?://\S+|www\.\S+|linkedin\.com/\S+|github\.com/\S+", " ", text)
 
-    # 4. Remove obvious candidate header lines (e.g., "Name: John Doe", "Candidate Name: ...")
-    lines = text.split("\n")
+    # 4. Remove obvious candidate header lines & first line if it's the applicant's name
+    lines = [line.strip() for line in text.split("\n") if line.strip()]
     cleaned_lines = []
+
     for i, line in enumerate(lines):
-        # Ignore explicit Name: header lines or the very first standalone name line if short
+        # Drop the very first line if it's a short personal name header (1-4 words, no section keywords)
+        if i == 0 and not any(kw in line.lower() for kw in ["summary", "overview", "experience", "skills", "job title", "department"]):
+            if len(line.split()) <= 4:
+                continue
+
+        # Ignore explicit Name: header lines
         if re.match(r"^\s*(?:Candidate\s+Name|Name|Full\s+Name)\s*:", line, re.IGNORECASE):
             continue
+
         # If line contains Email: or Phone: labels left over
         line = re.sub(r"\b(?:Email|Phone|Mobile|Tel|Cell)\s*:\s*", " ", line, flags=re.IGNORECASE)
         cleaned_lines.append(line)
 
     return "\n".join(cleaned_lines).strip()
+
 
 
 def normalize_synonyms(text: str, synonyms: Dict[str, str]) -> str:

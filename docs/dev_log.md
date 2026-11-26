@@ -1,11 +1,23 @@
 # Development Log (docs/dev_log.md)
 
 ## [2026-11-26] - Day 3: Ingestion, Text Extraction & Preprocessing Pipeline
-- Implemented document ingestion in `src/resume_screener/ingestion/parser.py` supporting `.pdf` (via pdfplumber), `.docx` (paragraphs & tables via python-docx), and `.txt` (with UTF-8 and fallback encoding).
-- Created custom `ResumeParseError` and fault-tolerant batch loader `load_all` that skips bad files without halting.
-- Created `configs/synonyms.yaml` and implemented 6-stage preprocessing in `src/resume_screener/preprocessing/cleaner.py` (whitespace normalization, regex PII scrubbing, synonym normalization, technical token preservation for `c++`, `node.js`, `.net`, etc., lowercasing, stopword removal, and spaCy lemmatization).
-- Implemented `scripts/preprocess_all.py` and preprocessed all 30 resumes and 3 JDs into `data/processed/` (average length 526.9 chars, 0 failures).
-- Added comprehensive unit tests in `tests/unit/test_ingestion.py` and `tests/unit/test_preprocessing.py` (17/17 tests passing in pytest).
+- **Built**:
+  - Modular document ingestion in `src/resume_screener/ingestion/parser.py` (.pdf, .docx with tables, .txt with encodings).
+  - Fault-tolerant batch loader `load_all` with custom `ResumeParseError`.
+  - 6-stage preprocessing pipeline in `src/resume_screener/preprocessing/cleaner.py` (whitespace/bullet normalization, PII scrubbing, synonym normalization, tech-token preservation, lowercasing/stopword filtering, and spaCy lemmatization).
+  - Batch runner `scripts/preprocess_all.py` preprocessing all 30 resumes and 3 JDs.
+  - Comprehensive unit test suite in `tests/unit/test_ingestion.py` and `tests/unit/test_preprocessing.py`.
+- **Manual Inspection & Bugs Found**:
+  1. *ReportLab CID Artifacts*: Bullet points in PDF resumes extracted as `(cid:127)` or `\u2022`, leaving stray `cid` tokens in clean text.
+  2. *TF-IDF Token Splitting*: Hyphenated term `TF-IDF` was split into `tf` and `idf` rather than treated as a unified technical token.
+  3. *Synonym Overreach*: Synonym rule `js -> javascript` matched `.js` in `node.js` due to non-alphanumeric boundary conditions.
+  4. *Header Candidate Name Leakage*: While `Name: ...` was stripped, opening standalone candidate title lines survived into cleaned text.
+- **Fixes Applied**:
+  1. Added regex `\(?cid:\d+\)?` and bullet symbol cleaner in `normalize_whitespace`.
+  2. Added `"tf-idf"` to `preserve_tokens` in `configs/config.yaml` and synonym mapping `tfidf: "tf-idf"`.
+  3. Added dot lookbehind guard `(?<![.\w])` in `normalize_synonyms` to protect compound tokens like `node.js`.
+  4. Enhanced `remove_pii` to identify and remove opening candidate name headers.
+- **Verification**: All 17 unit tests passing in pytest; 30 resumes and 3 JDs successfully processed with zero errors.
 
 ## [2026-11-26] - Day 2: Synthetic Dataset & Ground-Truth Labeling Template
 - Authored 3 realistic Job Descriptions in `data/sample_jds/` (`jd_01_data_scientist.txt`, `jd_02_backend_developer.txt`, `jd_03_data_analyst.txt`).

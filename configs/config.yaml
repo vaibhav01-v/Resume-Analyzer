@@ -39,6 +39,7 @@ preprocessing:
     - "next.js"
     - "angular.js"
     - "scikit-learn"
+    - "tf-idf"
     - "ci/cd"
   lowercase: true
   remove_pii: true
