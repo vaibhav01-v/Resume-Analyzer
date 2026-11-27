@@ -8,6 +8,18 @@
 - Added unit tests in `tests/unit/test_features.py` and `tests/unit/test_baseline.py` (26/26 tests passing in pytest).
 - Executed `main.py --all`: verified TF-IDF cleanly segments target role profiles to the top ranks for Data Science, Backend, and Analytics roles.
 
+### Day 4 Error-Analysis Observations & Sanity Check Findings
+- **Role Separation Sanity Check**:
+  - For `jd_01_data_scientist`, all 8 Data Science resumes occupied the top 8 TF-IDF positions (`resume_02`, `resume_01`, `resume_05`, `resume_08`, `resume_06`, `resume_04`, `resume_03`, `resume_07`).
+  - Irrelevant profiles sat strictly at the bottom (HR `resume_27` at #25, Teacher `resume_30` at #24, Sales `resume_29` at #29, Marketing `resume_28` at #30 with similarity < 0.02).
+- **Tricky Case Analysis**:
+  1. *Keyword-Stuffed Resume (`resume_07`)*: Under naive keyword overlap, `resume_07` scored in the top 10 across all 3 roles because dumping 35+ buzzwords inflates unweighted dictionary hits. Under TF-IDF, sublinear scaling ($1 + \log(\text{tf})$) and L2 vector normalization dropped `resume_07` to #8 for Data Science, below every true practitioner.
+  2. *Narrative Sentence-Style Resumes (`resume_05` and `resume_21`)*: Scored exceptionally well (#3 and #2 in TF-IDF respectively). TF-IDF successfully captures semantic weight from continuous prose without requiring bullet points.
+  3. *Synonym Normalization Impact*: `resume_01` (used "ML") and `resume_02` (used "machine learning") scored almost identically (#2 vs #1). Normalization strongly improved recall and prevented unfair vocabulary penalties.
+- **Key Surprises for Evaluation & Viva**:
+  - *TF-IDF Experience Blind Spot*: `resume_04` (Fresher, 0 yrs) ranked #6 in TF-IDF, outscoring `resume_03` (Junior, 1 yr), because dense academic capstone text provided high vocabulary overlap. This empirically proves the necessity of Day 5's dedicated experience scoring module ($w_3 \cdot S_{\text{exp}}$).
+  - *Length Bias in Keyword Baseline*: Longer narrative resumes received higher scores in naive keyword matching simply due to higher unique token count, whereas TF-IDF cosine normalization neutralized this distortion.
+
 ## [2026-11-26] - Day 3: Ingestion, Text Extraction & Preprocessing Pipeline
 - **Built**:
   - Modular document ingestion in `src/resume_screener/ingestion/parser.py` (.pdf, .docx with tables, .txt with encodings).
