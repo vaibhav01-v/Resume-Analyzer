@@ -36,6 +36,17 @@ def test_date_range_parsing() -> None:
     assert extract_resume_years(text_present) == 6.0
 
 
+def test_merge_overlapping_date_intervals() -> None:
+    """Verify that overlapping concurrent roles are merged and not double-counted."""
+    from resume_screener.features.experience import merge_date_intervals
+    intervals = [(2018, 2021), (2020, 2023), (2024, 2026)]
+    merged = merge_date_intervals(intervals)
+    assert merged == [(2018, 2023), (2024, 2026)]
+    total_span = sum(end - start for start, end in merged)
+    # 2018 to 2023 (5 yrs) + 2024 to 2026 (2 yrs) = 7 yrs (instead of 3 + 3 + 2 = 8)
+    assert total_span == 7.0
+
+
 def test_fresher_detection() -> None:
     """Verify that college graduates and freshers return 0.0 years."""
     text_fresher = "Recent graduate with strong academic capstone experience in Python."

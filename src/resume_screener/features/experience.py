@@ -40,6 +40,28 @@ def get_reference_year(config: Optional[Dict[str, Any]] = None) -> int:
         return 2026
 
 
+def merge_date_intervals(intervals: List[Tuple[int, int]]) -> List[Tuple[int, int]]:
+    """Merge overlapping or contiguous calendar year intervals to avoid double-counting concurrent roles.
+
+    Example:
+        [(2019, 2022), (2021, 2023)] -> [(2019, 2023)] (span: 4 years instead of 3 + 2 = 5)
+    """
+    if not intervals:
+        return []
+    sorted_intervals = sorted(intervals, key=lambda x: (x[0], x[1]))
+    merged: List[Tuple[int, int]] = []
+    current_start, current_end = sorted_intervals[0]
+
+    for next_start, next_end in sorted_intervals[1:]:
+        if next_start <= current_end:
+            current_end = max(current_end, next_end)
+        else:
+            merged.append((current_start, current_end))
+            current_start, current_end = next_start, next_end
+    merged.append((current_start, current_end))
+    return merged
+
+
 def extract_resume_years(raw_text: str, config: Optional[Dict[str, Any]] = None) -> float:
     """Extract estimated years of experience from raw resume text before number removal.
 
@@ -93,12 +115,15 @@ def extract_resume_years(raw_text: str, config: Optional[Dict[str, Any]] = None)
     date_matches = re.findall(month_range_pattern, text_lower)
 
     if date_matches:
-        total_span = 0.0
+        raw_intervals: List[Tuple[int, int]] = []
         for start_str, end_str in date_matches:
             start_yr = int(start_str)
             end_yr = ref_year if end_str in {"present", "current"} else int(end_str)
-            span = max(0, end_yr - start_yr)
-            total_span += span
+            if end_yr >= start_yr:
+                raw_intervals.append((start_yr, end_yr))
+
+        merged_intervals = merge_date_intervals(raw_intervals)
+        total_span = sum(max(0, end - start) for start, end in merged_intervals)
         if total_span > 0:
             return min(float(total_span), 35.0)
 

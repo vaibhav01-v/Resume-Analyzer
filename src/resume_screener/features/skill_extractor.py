@@ -122,8 +122,8 @@ def extract_jd_requirements(jd_text: str) -> Dict[str, Set[str]]:
         return {"required": set(), "preferred": set()}
 
     # Section header patterns
-    req_pattern = r"(?i)(?:required\s*(?:skills|qualifications|requirements)?|must\s*have|minimum\s*qualifications|basic\s*qualifications):?"
-    pref_pattern = r"(?i)(?:preferred\s*(?:skills|qualifications)?|nice\s*to\s*have|desired\s*skills|bonus\s*skills|plus):?"
+    req_pattern = r"(?i)(?:required\s*(?:skills|qualifications|requirements)?|must\s*haves?|minimum\s*qualifications|basic\s*qualifications|what\s+you(?:'ll|\s+will)?\s+need|core\s*requirements):?"
+    pref_pattern = r"(?i)(?:preferred\s*(?:skills|qualifications)?|nice\s*to\s*have|good\s*to\s*have|desired\s*(?:skills|qualifications)?|bonus\s*(?:skills|qualifications|points)?|pluses?|plus):?"
 
     lines = jd_text.split("\n")
     required_lines: List[str] = []

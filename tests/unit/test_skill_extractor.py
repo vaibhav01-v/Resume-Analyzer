@@ -87,6 +87,22 @@ def test_extract_jd_requirements_required_vs_preferred() -> None:
     assert len(required.intersection(preferred)) == 0
 
 
+def test_extract_jd_requirements_good_to_have_variant() -> None:
+    """Verify variants like 'Good to have' and 'Must have' are detected case-insensitively."""
+    jd_variant = """
+    Must Have:
+    - Experience in python and fastapi
+
+    Good to have:
+    - Knowledge of redis and docker
+    """
+    reqs = extract_jd_requirements(jd_variant)
+    assert "python" in reqs["required"]
+    assert "fastapi" in reqs["required"]
+    assert "redis" in reqs["preferred"]
+    assert "docker" in reqs["preferred"]
+
+
 def test_extract_jd_requirements_fallback_when_no_headers() -> None:
     """When no headers exist, all extracted skills are treated as required."""
     jd_plain = "We are seeking a developer with python, fastapi, and postgresql skills."

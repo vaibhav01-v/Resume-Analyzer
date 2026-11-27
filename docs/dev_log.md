@@ -41,8 +41,10 @@
 
 3. **Experience Parser Spot-Check (13 Resumes vs Ground Truth)**:
    - *Exact Matches ($0.0$ diff)*: `resume_01` (6.0 yrs), `resume_04` (0.0 yrs), `resume_06` (8.0 yrs), `resume_08` (2.5 yrs), `resume_14` (9.0 yrs), `resume_15` (1.0 yr), `resume_22` (8.0 yrs).
+   - *Overlapping Roles Resolved*: Added `merge_date_intervals` in `experience.py` to merge overlapping/concurrent employment date ranges before summing, preventing double-counting.
    - *Relative Date Drift on "Present"*: For `resume_02`, `resume_03`, and `resume_07` (stating `2021/2023 - Present`), setting fixed `reference_year: 2026` yields +2.0 years compared to dataset creation epoch (2024). Aligning reference year to 2024 yields exact matches for all 3 candidates and penalizes `resume_07` down to 1.0 yr ($S_{\text{exp}} = 0.33$), dropping it to #7.
    - *Academic Project Tenure*: For freshers `resume_13` and `resume_20`, date ranges on capstone/research projects (`2023 - 2024`) can be detected as 1.0 year if phrases like "Recent CS graduate" contain intervening words, highlighting a clear tuning target for Day 6.
+   - *Expanded Heading Detection*: Extended JD section heading detection with case-insensitive patterns including "Good to have", "Must have", "Pluses", and "Bonus".
 
 4. **Skill False-Positive Audit**:
    - Scanned all 30 candidate resumes for ambiguous short tokens: `"r"`, `"go"`, `"c"`, and `"sql"`.
