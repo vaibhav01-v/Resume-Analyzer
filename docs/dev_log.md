@@ -32,6 +32,36 @@
   - *Tuning vs Overfitting*: Grid search on the Tune half selected $w_1=0.00, w_2=0.70, w_3=0.30$ (NDCG@10 = $0.9965$). However, when evaluated on the held-out Test half, this configuration dropped to NDCG@10 = $0.8491$ (a $+0.1474$ generalization gap, triggering the overfitting warning).
   - *Why Baseline Weights Generalized Better*: The original baseline weights ($0.50 / 0.35 / 0.15$) retained a higher Test NDCG@10 of **0.8909** and Spearman of **0.8276**. Because the Test set contained the keyword stuffer (`resume_07`), zeroing out TF-IDF ($w_1=0.00$) allowed buzzword stuffing to dominate unpenalized, whereas $w_1=0.50$ acted as a vital semantic regularizer.
 
+### Detailed Diagnostic Error Analysis (Investigating Every Failure Mode)
+Based on `results/error_analysis.md`, each major ranking failure was audited across 5 diagnostic failure categories:
+
+1. **Keyword Stuffing (`resume_07`)**:
+   - *Failure*: Ranked #1 in Data Science (Label 1/3) and #1 in Backend (Label 1/3).
+   - *Diagnostic Question*: *Keyword stuffing vs model depth?*
+   - *Analysis*: Clear keyword stuffing failure. `resume_07` listed 35+ technology buzzwords across all categories. When weight tuning zeroed out TF-IDF ($w_1=0.00$), the L2 vector length normalization penalty that previously controlled `resume_07` disappeared. With $w_2=0.70$ and $w_3=0.30$, its inflated skill score ($0.92$) and credited tenure ($1.00$) launched it to the top. This proves why sublinear TF-IDF is indispensable as a regularization mechanism.
+
+2. **Experience Parsing Error on Academic Projects (`resume_20` and `resume_13`)**:
+   - *Failure*: `resume_20` ranked #4 in Data Analyst (Label 1/3, False Positive); `resume_13` ranked #8 in Backend (Label 1/3, False Positive).
+   - *Diagnostic Question*: *Experience parsing error vs true tenure?*
+   - *Analysis*: Experience parser limitation. Both candidates are fresh college graduates (0 industry tenure), but their resumes featured university capstone projects with date ranges (e.g., `2023 - 2024`). The date regex matched the span as 1.0 year of tenure. Because `jd_03_data_analyst` required only 1.0 year minimum, this granted full experience credit ($S_{\text{exp}} = 1.00$), inflating their composite score.
+
+3. **Overqualification / Cross-Domain Seniority Leaks (`resume_14` in DS, `resume_01` & `resume_06` in Analyst)**:
+   - *Failure*: Principal Backend Architect (`resume_14`, 9 yrs) ranked #5 in Data Science (Label 1/3); Senior ML Lead (`resume_06`, 8 yrs) and Senior DS (`resume_01`, 6 yrs) ranked as False Negatives in Data Analyst (#6 and #5, Label 2/3).
+   - *Diagnostic Question*: *Questionable human label or domain mismatch?*
+   - *Analysis*: Dual root cause:
+     - For `resume_14` in DS: Seniority bias. Overlapping foundational tools (`python`, `sql`, `docker`, `git`) combined with 9 years of experience lifted a purely web-systems architect above junior data science candidates.
+     - For `resume_01` and `resume_06` in Analyst: Questionable human labels. The human annotator generously gave them 2/3 because of strong statistical backgrounds, but the JD explicitly asked for Business Intelligence dashboards (Power BI, Tableau, Excel). The model penalized them because they completely lacked BI dashboarding tools, ranking true BI analysts above them. Here, the model's objective ranking was more faithful to the JD than the human's halo rating.
+
+4. **Missing Skills in Dictionary & Synonym Gaps (`resume_24` and `resume_17`)**:
+   - *Failure*: `resume_24` (Senior Frontend, 5 yrs) ranked #6 in Backend (Label 2/3, False Negative).
+   - *Diagnostic Question*: *Synonym gap vs missing skills?*
+   - *Analysis*: The annotator considered 5 years of web/Node.js tooling relevant for a backend role, but `jd_02` strictly demanded backend database and cloud skills (`aws`, `azure`, `redis`, `caching`, `fastapi`). Because frontend state-management and UI tools were not in the backend JD's skill taxonomy, the candidate scored low on skill overlap ($0.2667$).
+
+5. **Role Focus Mismatch (`resume_17` in Data Science)**:
+   - *Failure*: Senior Data Analyst (`resume_17`, 6 yrs) ranked #7 in Data Science (Label 2/3, False Negative).
+   - *Diagnostic Question*: *Model error or valid rejection?*
+   - *Analysis*: Valid model rejection. While the annotator gave 2/3 for deep SQL/stats background, the candidate lacked scikit-learn, NLP, TensorFlow, and predictive modeling frameworks (missing 12/14 required skills). The model properly penalized this profile for lack of ML technical depth.
+
 
 ## [2026-11-27] - Day 5: Skill Extraction, Experience Parsing & Hybrid Scoring
 - **Built**:

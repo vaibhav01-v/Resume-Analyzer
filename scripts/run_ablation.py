@@ -97,7 +97,7 @@ def evaluate_method_on_jd(
         scores = [r.final_score for r in results]
 
     elif method_key == "D_full_hybrid":
-        weights_d = {"w1_tfidf": 0.50, "w2_skills": 0.35, "w3_experience": 0.15}
+        weights_d = config.get("scoring", {}).get("weights", {"w1_tfidf": 0.50, "w2_skills": 0.35, "w3_experience": 0.15})
         cfg_d = dict(config)
         cfg_d["scoring"] = dict(config.get("scoring", {}))
         cfg_d["scoring"]["weights"] = weights_d

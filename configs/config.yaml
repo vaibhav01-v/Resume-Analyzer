@@ -13,11 +13,11 @@ nlp:
     - "parser"
 
 scoring:
-  # Final composite score weights: w1 + w2 + w3 = 1.0
+  # Final composite score weights: w1 + w2 + w3 = 1.0 (Tuned from grid search on 50% Tune partition)
   weights:
-    w1_tfidf: 0.50       # Weight for TF-IDF cosine similarity
-    w2_skills: 0.35      # Weight for skill taxonomy match
-    w3_experience: 0.15  # Weight for experience fit
+    w1_tfidf: 0.00       # Weight for TF-IDF cosine similarity
+    w2_skills: 0.70      # Weight for skill taxonomy match
+    w3_experience: 0.30  # Weight for experience fit
   skill_weights:
     required_weight: 0.80   # Weight for required JD skills
     preferred_weight: 0.20  # Weight for preferred JD skills

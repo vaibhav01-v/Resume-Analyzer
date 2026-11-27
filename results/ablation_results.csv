@@ -11,10 +11,10 @@ tune,C_tfidf_skills,C. TF-IDF+Skills,jd_01_data_scientist,0.6,0.3,0.8504,0.8152,
 tune,C_tfidf_skills,C. TF-IDF+Skills,jd_02_backend_developer,1.0,0.7,0.9835,0.8551,15
 tune,C_tfidf_skills,C. TF-IDF+Skills,jd_03_data_analyst,0.8,0.5,0.9921,0.8576,15
 tune,C_tfidf_skills,C. TF-IDF+Skills,AVERAGE,0.8,0.5,0.942,0.8426,15
-tune,D_full_hybrid,D. Full Hybrid,jd_01_data_scientist,0.6,0.3,1.0,0.8877,15
-tune,D_full_hybrid,D. Full Hybrid,jd_02_backend_developer,1.0,0.7,0.985,0.9108,15
-tune,D_full_hybrid,D. Full Hybrid,jd_03_data_analyst,0.8,0.5,0.9921,0.8187,15
-tune,D_full_hybrid,D. Full Hybrid,AVERAGE,0.8,0.5,0.9924,0.8724,15
+tune,D_full_hybrid,D. Full Hybrid,jd_01_data_scientist,0.6,0.3,1.0,0.8689,15
+tune,D_full_hybrid,D. Full Hybrid,jd_02_backend_developer,1.0,0.7,0.9973,0.9304,15
+tune,D_full_hybrid,D. Full Hybrid,jd_03_data_analyst,0.8,0.5,0.9921,0.8306,15
+tune,D_full_hybrid,D. Full Hybrid,AVERAGE,0.8,0.5,0.9965,0.8766,15
 test,A_keyword,A. Keyword,jd_01_data_scientist,0.8,0.4,0.9775,0.8585,15
 test,A_keyword,A. Keyword,jd_02_backend_developer,0.6,0.6,0.9099,0.7686,15
 test,A_keyword,A. Keyword,jd_03_data_analyst,0.8,0.5,0.9633,0.8645,15
@@ -27,7 +27,7 @@ test,C_tfidf_skills,C. TF-IDF+Skills,jd_01_data_scientist,0.6,0.4,0.7748,0.7287,
 test,C_tfidf_skills,C. TF-IDF+Skills,jd_02_backend_developer,0.6,0.6,0.9286,0.8013,15
 test,C_tfidf_skills,C. TF-IDF+Skills,jd_03_data_analyst,0.6,0.5,0.9545,0.851,15
 test,C_tfidf_skills,C. TF-IDF+Skills,AVERAGE,0.6,0.5,0.886,0.7937,15
-test,D_full_hybrid,D. Full Hybrid,jd_01_data_scientist,0.6,0.4,0.7815,0.7722,15
-test,D_full_hybrid,D. Full Hybrid,jd_02_backend_developer,0.8,0.6,0.9367,0.8681,15
-test,D_full_hybrid,D. Full Hybrid,jd_03_data_analyst,0.6,0.5,0.9545,0.8424,15
-test,D_full_hybrid,D. Full Hybrid,AVERAGE,0.6667,0.5,0.8909,0.8276,15
+test,D_full_hybrid,D. Full Hybrid,jd_01_data_scientist,0.6,0.4,0.7815,0.7659,15
+test,D_full_hybrid,D. Full Hybrid,jd_02_backend_developer,0.8,0.6,0.8114,0.8448,15
+test,D_full_hybrid,D. Full Hybrid,jd_03_data_analyst,0.6,0.5,0.9545,0.8579,15
+test,D_full_hybrid,D. Full Hybrid,AVERAGE,0.6667,0.5,0.8491,0.8229,15
