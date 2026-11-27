@@ -22,8 +22,16 @@ scoring:
     required_weight: 0.80   # Weight for required JD skills
     preferred_weight: 0.20  # Weight for preferred JD skills
   thresholds:
-    shortlist_score: 0.65
-    review_score: 0.50
+    shortlist_score: 0.70
+    review_score: 0.45
+
+api:
+  allowed_origins:
+    - "http://localhost:8501"
+    - "http://127.0.0.1:8501"
+  max_file_size_mb: 10
+  max_resumes_per_request: 50
+  default_top_k: 10
 
 experience:
   reference_year: 2026   # Fixed reference date for 'Present' to guarantee reproducibility
@@ -61,3 +69,4 @@ paths:
   processed_data_dir: "data/processed"
   labeled_data_dir: "data/labeled"
   models_dir: "models"
+  database_path: "data/screening.db"

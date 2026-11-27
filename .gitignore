@@ -51,6 +51,9 @@ htmlcov/
 # Data & Models (ignore large interim cache, track synthetic templates & samples)
 data/processed/*
 !data/processed/.gitkeep
+data/*.db
+data/*.db-wal
+data/*.db-shm
 models/*
 !models/.gitkeep
 

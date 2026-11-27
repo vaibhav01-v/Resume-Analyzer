@@ -1,5 +1,33 @@
 # Development Log (docs/dev_log.md)
 
+## [2026-11-27] - Day 7: FastAPI Backend, SQLite Persistence & Explainability API
+- **Built**:
+  - Implemented modular FastAPI application architecture under `api/`:
+    - `api/main.py`: Application factory `create_app()`, CORS middleware restricted to `http://localhost:8501` (from config), and asynchronous `lifespan` manager pre-loading the spaCy NLP pipeline and skills taxonomy once at startup.
+    - `api/routes/health.py`: `GET /health` reporting service status and API version.
+    - `api/routes/screening.py`:
+      - `POST /rank`: Multipart form handler supporting direct text (`jd_text`) or file uploads (`jd_file`), resume batch uploads, method selection (`hybrid`, `tfidf`, `keyword`), and top-k filtering.
+      - `GET /runs`: Historical screening runs index.
+      - `GET /runs/{run_id}`: Full run record inspection with stored rankings and explainability metadata.
+      - `GET /runs/{run_id}/export`: CSV streaming download of ranked candidate records.
+    - `api/schemas.py`: Pydantic schemas validating candidate rankings, explainability components, and structured error responses.
+    - `api/db.py`: Relational SQLite database connection layer supporting WAL mode, foreign key constraints, connection pooling via FastAPI dependencies, and automated schema migration.
+    - `api/repository.py`: Parameterized SQL repository (`?` placeholders) isolating database queries for runs and candidate rankings.
+    - `api/services.py`: Pipeline orchestration service coordinating document ingestion, text sanitization, ranking dispatch, score breakdown generation, and database persistence.
+  - Enhanced Explainability in `src/resume_screener/explain/explainer.py`:
+    - Extended `build_explanation` with tier thresholds (Strong match $\ge 0.70$, Moderate match $\ge 0.45$, Weak match $< 0.45$), detailed skill balance (up to 5 matched and 5 missing skills), tenure comparison vs minimum required, and top contributing vocabulary terms.
+    - Added `compute_score_breakdown` returning weighted component contributions (`tfidf_contribution`, `skill_contribution`, `experience_contribution`) for stacked bar charts in the Streamlit UI.
+  - Added comprehensive integration test suite in `tests/integration/test_api.py`:
+    - Verified `GET /health`, `POST /rank` descending ranking, corrupt file skipping with `failed_files` reporting, invalid extension rejection (422), empty JD handling (422), historical run queries, and CSV export.
+    - All 64 tests (56 unit + 8 integration) passing cleanly.
+
+- **Privacy & Safety Implementation**:
+  - *Data Minimization*: SQLite database stores only sanitized `resume_id`, numeric scores, technical skill sets, and template-based explanations. Zero raw resume text, raw files, or extracted PII are stored.
+  - *Ephemeral Processing*: All uploaded candidate documents are ingested in isolated temporary directories (`tempfile.TemporaryDirectory`) and securely unlinked upon request completion.
+  - *Input Sanitization*: Filenames are strictly sanitized with `os.path.basename` to prevent path traversal attacks.
+
+---
+
 ## [2026-11-27] - Day 6: Evaluation Module, Ablation Study & Weight Tuning
 - **Built**:
   - Implemented evaluation metrics in `src/resume_screener/evaluation/metrics.py` from scratch using pure `numpy`:
