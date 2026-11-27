@@ -26,6 +26,29 @@
   - *Senior Practitioners Elevated Over Academic Freshers*: In pure TF-IDF, academic freshers with dense capstone projects (`resume_04`) scored high overlap ($0.1639$). In hybrid scoring, the experience penalty ($0.00$ vs $1.00$) dropped the fresher to #8, while proven practitioners (`resume_02`, `resume_01`, `resume_05`, `resume_06`) claimed the top positions.
   - *Role Domain Separation*: For Backend (`jd_02`) and Analyst (`jd_03`), domain-specific candidates cleanly swept the top ranks, with all 6 data analyst resumes occupying ranks #1 to #5 and #7 in the Analyst JD.
 
+### Day 5 Detailed Verification & Quality Audit
+1. **Manual Inspection of Matched and Missing Skills (5 Resumes)**:
+   - `resume_01` (Senior DS): Correctly detected 9 JD skills (`machine learning`, `natural language processing`, `pandas`, `python`, `scikit-learn`, `sql`, `statistics`, `docker`, `git`). Missing list correctly identified unmentioned requirements (`numpy`, `tensorflow`, `tf-idf`, `deep learning`, `pytorch`).
+   - `resume_02` (Mid DS): Correctly extracted 9 skills (`machine learning`, `natural language processing`, `numpy`, `python`, `scikit-learn`, `sql`, `statistics`, `tensorflow`, `tf-idf`). Missing list correctly noted `pandas` and missing preferred skills.
+   - `resume_05` (Sentence-Style DS): Despite having zero bulleted technical skills lists, regex phrase matching successfully extracted 8 core skills (`machine learning`, `natural language processing`, `python`, `scikit-learn`, `sql`, `statistics`, `tensorflow`, `tf-idf`) embedded within continuous paragraphs.
+   - `resume_10` (Backend Developer): Correctly matched `docker`, `fastapi`, `git`, `python`, `sql`. Synonym normalization correctly resolved `Postgres` to `postgresql`.
+   - `resume_17` (Senior Data Analyst): Correctly matched 8 skills (`business intelligence`, `dashboards`, `excel`, `power bi`, `reporting`, `sql`, `statistics`, `tableau`), missing only `data analysis`, `pandas`, `python`.
+
+2. **Tricky Case Behavior**:
+   - *Keyword Stuffer (`resume_07`)*: Ranks #1 in DS (#1 hybrid = 0.5476) and #2 in Backend (#2 hybrid = 0.4054). By dumping 35+ keywords, it scores 0.9200 in skills and 1.0000 in experience fit. TF-IDF severely penalizes it down to 0.1512, but skill weight ($0.35$) and experience weight ($0.15$) still buoy it. This proves unweighted dictionary matching alone is easily gamed.
+   - *Sentence-Style Candidates (`resume_05` & `resume_21`)*: Ranked #4 in DS and #3 in Analyst respectively. The skill extractor succeeded in extracting full technical repertoires from narrative prose.
+   - *Career Changer (`resume_16`)*: Parser extracted 3.0 years total software tenure (1 yr QA Automation + 2 yrs Backend API). Ranked #8 in Backend (#8 hybrid = 0.3513), which is reasonable since 2 years of backend plus 1 year QA meets the junior/mid requirement while ranking below pure senior backend developers.
+
+3. **Experience Parser Spot-Check (13 Resumes vs Ground Truth)**:
+   - *Exact Matches ($0.0$ diff)*: `resume_01` (6.0 yrs), `resume_04` (0.0 yrs), `resume_06` (8.0 yrs), `resume_08` (2.5 yrs), `resume_14` (9.0 yrs), `resume_15` (1.0 yr), `resume_22` (8.0 yrs).
+   - *Relative Date Drift on "Present"*: For `resume_02`, `resume_03`, and `resume_07` (stating `2021/2023 - Present`), setting fixed `reference_year: 2026` yields +2.0 years compared to dataset creation epoch (2024). Aligning reference year to 2024 yields exact matches for all 3 candidates and penalizes `resume_07` down to 1.0 yr ($S_{\text{exp}} = 0.33$), dropping it to #7.
+   - *Academic Project Tenure*: For freshers `resume_13` and `resume_20`, date ranges on capstone/research projects (`2023 - 2024`) can be detected as 1.0 year if phrases like "Recent CS graduate" contain intervening words, highlighting a clear tuning target for Day 6.
+
+4. **Skill False-Positive Audit**:
+   - Scanned all 30 candidate resumes for ambiguous short tokens: `"r"`, `"go"`, `"c"`, and `"sql"`.
+   - Result: Zero false positives for `"r"`, `"go"`, and `"c"`. Boundary and context guards successfully prevented spurious matches in common words like `program`, `going`, or `classification`.
+   - `"sql"` matched strictly on the 22 relevant technical resumes (DS, Backend, Analyst, Fullstack) and had zero matches across non-technical profiles (HR, Marketing, Sales, Teacher).
+
 ## [2026-11-27] - Day 4: TF-IDF & Keyword-Count Ranking Baselines
 - Implemented TF-IDF cosine similarity ranker in `src/resume_screener/features/tfidf.py` using scikit-learn's `TfidfVectorizer` (sublinear TF scaling, unigrams/bigrams, fitted on combined corpus of resumes + JD to eliminate OOV and ensure global IDF weighting).
 - Implemented extraction of top shared contributing keywords for each candidate via element-wise product of JD and resume TF-IDF vectors.
