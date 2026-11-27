@@ -1,5 +1,27 @@
 # Development Log (docs/dev_log.md)
 
+## [2026-11-27] - Day 8: Streamlit Frontend & Multi-Criteria Visual Explainability
+- **Built**:
+  - Implemented modular Streamlit frontend under `frontend/`:
+    - `frontend/api_client.py`: Centralized HTTP client managing all REST communication with FastAPI (`/health`, `/rank`, `/runs`, `/runs/{id}`, `/runs/{id}/export`). Encapsulates timeout handling and converts API 422 JSON errors into plain-English guidance.
+    - `frontend/components.py`: Shared UI component library including ethical advisory disclaimer, assessment tier badges (Strong Match $\ge 0.70$, Moderate Match $\ge 0.45$, Weak Match $< 0.45$), visual skills chips (green for matched, red for missing), matplotlib horizontal stacked score contribution bars (`tfidf_contribution`, `skill_contribution`, `experience_contribution`), skipped file warning alerts, and deep-dive candidate drilldown inspectors.
+    - `frontend/app.py`: Main landing shell and sidebar displaying live FastAPI connection health status, version, and page navigation.
+    - `frontend/pages/1_Screen.py`: Candidate screening interface supporting text paste or file upload for Job Descriptions, multi-file resume batch uploads (.pdf, .docx, .txt), method selector (`hybrid`, `tfidf`, `keyword`), top-k slider, dynamic action button validation, interactive results table, and one-click CSV export.
+    - `frontend/pages/2_History.py`: Historical screening audit view querying stored runs from SQLite, loading past rankings and explainability reports without code duplication, and supporting historical CSV downloads.
+  - Added unit test suite in `tests/unit/test_api_client.py`:
+    - Tested health checks, connection failures, multipart payload formatting, 422 error translation, timeout resilience, run queries, and CSV downloads via mocked HTTP responses (7/7 tests passing).
+  - Added Streamlit `AppTest` smoke test suite in `scripts/test_ui_smoke.py`:
+    - Verified all pages (`app.py`, `1_Screen.py`, `2_History.py`) render without exceptions.
+  - Verified full test suite across all modules: **71/71 tests passing** (63 unit tests + 8 integration tests).
+
+- **UX, Safety & Advisory Compliance**:
+  - *Human-in-the-Loop Advisory*: Prominently displayed mandatory ethical disclaimer on all pages emphasizing decision-support nature and that final hiring decisions must be made by human recruiters.
+  - *Privacy Reassurance*: Explicit notice confirming names, contact details, and personal attributes are excluded from all scoring logic.
+  - *Session State Persistence*: Stored active screening results in `st.session_state` preventing page refreshes or candidate selection changes from wiping results or re-triggering API requests.
+  - *Graceful Backend Failure*: Displayed friendly, actionable guidance when the backend server is offline (`"Backend not running. Start it with: uvicorn api.main:app"`).
+
+---
+
 ## [2026-11-27] - Day 7: FastAPI Backend, SQLite Persistence & Explainability API
 - **Built**:
   - Implemented modular FastAPI application architecture under `api/`:

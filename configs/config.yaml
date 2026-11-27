@@ -70,3 +70,12 @@ paths:
   labeled_data_dir: "data/labeled"
   models_dir: "models"
   database_path: "data/screening.db"
+
+frontend:
+  api_base_url: "http://127.0.0.1:8000"
+  timeout_seconds: 30
+  max_file_size_mb: 10
+  allowed_extensions:
+    - ".pdf"
+    - ".docx"
+    - ".txt"
