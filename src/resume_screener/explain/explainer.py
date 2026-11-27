@@ -1,4 +1,6 @@
-"""Score explanation module generating matched skills, missing skills, and key keywords."""
+"""Score explanation module generating transparent reasoning breakdowns for candidate rankings."""
+
+from __future__ import annotations
 
 from typing import Any, Dict, List, Set
 
@@ -20,10 +22,24 @@ def explain_candidate_match(
         top_tfidf_features: Most significant shared TF-IDF words/bigrams.
 
     Returns:
-        Dictionary containing:
-            - 'matched_skills': List of overlapping skills
-            - 'missing_skills': List of required skills not found
-            - 'experience_summary': Dictionary with candidate vs required years
-            - 'top_shared_keywords': List of key overlapping technical terms
+        Dictionary containing matched skills, missing skills, experience summary, and top keywords.
     """
-    pass
+    matched = sorted(list(candidate_skills.intersection(jd_skills)))
+    missing = sorted(list(jd_skills.difference(candidate_skills)))
+
+    exp_status = "meets_or_exceeds" if candidate_years >= required_years else (
+        "fresher_gap" if candidate_years == 0.0 else "below_requirement"
+    )
+
+    return {
+        "matched_skills": matched,
+        "missing_skills": missing,
+        "matched_skills_count": len(matched),
+        "total_required_skills": len(jd_skills),
+        "experience": {
+            "candidate_years": candidate_years,
+            "required_years": required_years,
+            "status": exp_status,
+        },
+        "top_shared_keywords": top_tfidf_features[:6],
+    }

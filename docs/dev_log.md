@@ -1,5 +1,19 @@
 # Development Log (docs/dev_log.md)
 
+## [2026-11-27] - Day 5: Skill Extraction, Experience Parsing & Hybrid Scoring
+- **Built**:
+  - Expanded `configs/skills.yaml` to include ~200 categorized canonical technical and domain skills across 8 categories with alias mappings.
+  - Implemented skill extractor in `src/resume_screener/features/skills.py` with multi-word phrase matching and canonical mapping.
+  - Implemented experience parser in `src/resume_screener/features/experience.py` extracting tenure statements, date ranges, and fresher detection, computing normalized fit score $S_{\text{exp}} \in [0, 1]$.
+  - Implemented hybrid composite ranker in `src/resume_screener/matching/ranker.py` evaluating:
+    $$\text{Final Score} = w_1 \cdot S_{\text{tfidf}} + w_2 \cdot S_{\text{skill}} + w_3 \cdot S_{\text{exp}}$$
+  - Implemented transparent explanation generator in `src/resume_screener/explain/explainer.py` reporting matched skills, missing skills, tenure comparison, and top keywords.
+  - Enhanced `main.py` CLI supporting `--method hybrid` (default) with aligned ASCII explanation tables and CSV export to `data/processed/rankings_<jd>_hybrid.csv`.
+  - Added unit test suites in `tests/unit/test_skills.py`, `tests/unit/test_experience.py`, and `tests/unit/test_ranker.py` (38/38 tests passing in pytest).
+- **Key Error-Analysis Observations**:
+  - *Keyword-Stuffing Gaming the Skill Dictionary*: `resume_07` demonstrated the classic vulnerability of unweighted dictionary matching: by listing 35+ buzzwords, its skill match score reached $0.79$, temporarily lifting its hybrid score despite having only assistant experience. In contrast, TF-IDF penalized it down to $0.15$.
+  - *Senior Practitioners Reinforced*: In Backend (`jd_02`) and Analyst (`jd_03`), true practitioners (`resume_10`, `resume_09`, `resume_17`, `resume_22`, `resume_21`) dominated top positions, with experience scores ($1.00$) correctly elevating qualified veterans over freshers.
+
 ## [2026-11-27] - Day 4: TF-IDF & Keyword-Count Ranking Baselines
 - Implemented TF-IDF cosine similarity ranker in `src/resume_screener/features/tfidf.py` using scikit-learn's `TfidfVectorizer` (sublinear TF scaling, unigrams/bigrams, fitted on combined corpus of resumes + JD to eliminate OOV and ensure global IDF weighting).
 - Implemented extraction of top shared contributing keywords for each candidate via element-wise product of JD and resume TF-IDF vectors.

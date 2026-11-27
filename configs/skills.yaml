@@ -1,51 +1,206 @@
-# Technical Skills Taxonomy Configuration
-# Categorized technical keywords for deterministic skill matching
+# Comprehensive Technical & Domain Skills Taxonomy
+# Categorized technical keywords, libraries, tools, and methodologies.
+# Each entry defines the canonical skill name and any recognized aliases.
 
-languages:
-  - "python"
-  - "javascript"
-  - "typescript"
-  - "java"
-  - "c++"
-  - "c#"
-  - "go"
-  - "rust"
-  - "sql"
-  - "html"
-  - "css"
+categories:
+  programming_languages:
+    python:
+      aliases: ["py", "python3"]
+    javascript:
+      aliases: ["js", "es6", "vanilla js"]
+    typescript:
+      aliases: ["ts"]
+    c++:
+      aliases: ["cpp"]
+    c#:
+      aliases: ["csharp", "c sharp"]
+    java:
+      aliases: ["java8", "java11", "java17"]
+    go:
+      aliases: ["golang"]
+    rust:
+      aliases: ["rustlang"]
+    sql:
+      aliases: ["structured query language"]
+    r:
+      aliases: ["r programming", "r-project"]
+    scala:
+      aliases: []
+    ruby:
+      aliases: []
+    php:
+      aliases: []
+    html:
+      aliases: ["html5"]
+    css:
+      aliases: ["css3", "sass", "scss"]
+    shell:
+      aliases: ["bash", "sh", "zsh"]
 
-frameworks:
-  - "react"
-  - "angular"
-  - "vue.js"
-  - "node.js"
-  - "fastapi"
-  - "flask"
-  - "django"
-  - "spring boot"
-  - ".net"
+  ml_ai_data_science:
+    machine learning:
+      aliases: ["ml"]
+    natural language processing:
+      aliases: ["nlp"]
+    deep learning:
+      aliases: ["dl"]
+    computer vision:
+      aliases: ["cv"]
+    scikit-learn:
+      aliases: ["sklearn", "scikit learn"]
+    tf-idf:
+      aliases: ["tfidf", "term frequency inverse document frequency"]
+    pytorch:
+      aliases: ["torch"]
+    tensorflow:
+      aliases: ["tf"]
+    keras:
+      aliases: []
+    pandas:
+      aliases: []
+    numpy:
+      aliases: []
+    scipy:
+      aliases: []
+    statistics:
+      aliases: ["statistical analysis", "hypothesis testing", "probability"]
+    regression:
+      aliases: ["linear regression", "logistic regression"]
+    classification:
+      aliases: ["random forest", "decision trees", "xgboost", "gradient boosting"]
+    clustering:
+      aliases: ["k-means", "kmeans", "hierarchical clustering"]
+    tokenization:
+      aliases: ["text preprocessing", "lemmatization", "stemming"]
+    feature engineering:
+      aliases: ["feature extraction", "feature selection"]
+    spacy:
+      aliases: []
+    nltk:
+      aliases: []
+    opencv:
+      aliases: []
+    hugging face:
+      aliases: ["transformers", "bert"]
 
-databases:
-  - "postgresql"
-  - "mysql"
-  - "mongodb"
-  - "redis"
-  - "sqlite"
+  databases:
+    postgresql:
+      aliases: ["postgres", "pgsql"]
+    mysql:
+      aliases: ["my-sql"]
+    sqlite:
+      aliases: []
+    mongodb:
+      aliases: ["mongo"]
+    redis:
+      aliases: []
+    elasticsearch:
+      aliases: ["elastic search", "opensearch"]
+    cassandra:
+      aliases: []
+    oracle:
+      aliases: ["oracle db"]
+    sql server:
+      aliases: ["mssql", "microsoft sql server"]
+    dynamodb:
+      aliases: []
+    database normalization:
+      aliases: ["schema design", "database schema"]
 
-cloud_devops:
-  - "aws"
-  - "azure"
-  - "gcp"
-  - "docker"
-  - "kubernetes"
-  - "git"
-  - "ci/cd"
+  web_backend:
+    fastapi:
+      aliases: []
+    flask:
+      aliases: []
+    django:
+      aliases: ["django rest framework", "drf"]
+    node.js:
+      aliases: ["nodejs", "node"]
+    express:
+      aliases: ["express.js", "expressjs"]
+    rest apis:
+      aliases: ["restful apis", "rest api", "restful api", "rest", "restful web services"]
+    graphql:
+      aliases: []
+    microservices:
+      aliases: ["microservice architecture", "distributed systems"]
+    spring boot:
+      aliases: ["spring", "springboot"]
+    .net:
+      aliases: ["dotnet", "asp.net", ".net core"]
+    react:
+      aliases: ["react.js", "reactjs"]
+    vue.js:
+      aliases: ["vue", "vuejs"]
+    angular:
+      aliases: ["angular.js", "angularjs"]
+    authentication:
+      aliases: ["jwt", "oauth", "oauth2", "session management"]
+    rate limiting:
+      aliases: ["api throttling"]
+    caching:
+      aliases: ["cache management", "in-memory cache"]
 
-ml_ai:
-  - "scikit-learn"
-  - "tensorflow"
-  - "pytorch"
-  - "nlp"
-  - "tf-idf"
-  - "pandas"
-  - "numpy"
+  cloud_devops:
+    docker:
+      aliases: ["docker container", "dockerization", "containerization"]
+    kubernetes:
+      aliases: ["k8s"]
+    git:
+      aliases: ["github", "gitlab", "bitbucket", "version control"]
+    ci/cd:
+      aliases: ["continuous integration", "continuous delivery", "github actions", "jenkins"]
+    aws:
+      aliases: ["amazon web services", "ec2", "s3", "lambda"]
+    azure:
+      aliases: ["microsoft azure", "azure devops"]
+    gcp:
+      aliases: ["google cloud", "google cloud platform"]
+    linux:
+      aliases: ["unix", "ubuntu", "debian", "redhat"]
+    terraform:
+      aliases: ["infrastructure as code", "iac"]
+    nginx:
+      aliases: ["reverse proxy"]
+
+  bi_analytics:
+    power bi:
+      aliases: ["powerbi", "pbi", "dax"]
+    tableau:
+      aliases: ["tableau desktop", "tableau server"]
+    excel:
+      aliases: ["microsoft excel", "ms excel", "excel modeling", "vlookup", "pivot tables"]
+    reporting:
+      aliases: ["business reporting", "kpi reporting", "executive dashboards", "automated reporting"]
+    dashboards:
+      aliases: ["data visualization", "interactive dashboards"]
+    data analysis:
+      aliases: ["exploratory data analysis", "eda", "data wrangling", "data cleaning"]
+    a/b testing:
+      aliases: ["ab testing", "split testing"]
+    variance analysis:
+      aliases: ["cohort analysis", "trend analysis"]
+    business intelligence:
+      aliases: ["bi", "bi analytics"]
+    looker:
+      aliases: ["looker studio", "google data studio"]
+
+  tools_methodologies:
+    jira:
+      aliases: ["confluence", "atlassian"]
+    agile:
+      aliases: ["scrum", "kanban", "sprint planning"]
+    unit testing:
+      aliases: ["pytest", "test driven development", "tdd", "integration testing"]
+    figma:
+      aliases: ["wireframing", "ui/ux", "prototyping"]
+
+  soft_skills:
+    communication:
+      aliases: ["verbal communication", "written communication", "presentation skills"]
+    collaboration:
+      aliases: ["teamwork", "cross-functional"]
+    problem solving:
+      aliases: ["critical thinking", "analytical mindset"]
+    leadership:
+      aliases: ["mentorship", "team lead", "technical leadership"]
