@@ -20,6 +20,27 @@
   - *Session State Persistence*: Stored active screening results in `st.session_state` preventing page refreshes or candidate selection changes from wiping results or re-triggering API requests.
   - *Graceful Backend Failure*: Displayed friendly, actionable guidance when the backend server is offline (`"Backend not running. Start it with: uvicorn api.main:app"`).
 
+- **Live Verification, 3-Way Parity Check & Adversarial Audit**:
+  - *Dual Background Services*: Successfully launched FastAPI backend (`uvicorn api.main:app` on port `8000`) and Streamlit frontend (`streamlit run frontend/app.py` on port `8501`).
+  - *3-Way Ranking Parity Verification*: Executed multi-method benchmark on `jd_01_data_scientist.txt` with 15 resumes (`resume_01` to `resume_15`) comparing:
+    1. Direct Python CLI Pipeline (`main.py`)
+    2. FastAPI REST Endpoint (`POST /rank` via Swagger)
+    3. Streamlit Frontend Client (`api_client.rank_resumes`)
+    - **Result**: All three methods matched **100% identically** across all 15 positions:
+      `['resume_07.docx', 'resume_02.pdf', 'resume_01.pdf', 'resume_05.pdf', 'resume_06.pdf', 'resume_08.pdf', 'resume_03.pdf', 'resume_04.docx', 'resume_14.docx', 'resume_12.pdf', 'resume_10.pdf', 'resume_09.pdf', 'resume_11.docx', 'resume_15.txt', 'resume_13.pdf']`.
+  - *Frontend Unhappy Paths Audit*:
+    1. Offline Backend Simulation: Pointed client to offline port `9999` and attempted ranking. Result: Caught gracefully with user-friendly error `"Cannot connect to screening server at http://127.0.0.1:9999. Ensure uvicorn is running."`
+    2. Empty File Upload: Caught cleanly with plain-text 422 notification `"No valid resumes could be extracted from 1 uploaded files"`.
+    3. Wrong File Extension (`trojan.exe`): Rejected immediately with 422 `"Unsupported file extension '.exe'"`.
+    4. Missing / Whitespace JD: Rejected with 422 `"Either jd_text string or jd_file upload must be provided"`.
+  - *History Page Verification*:
+    - Confirmed past screening sessions load seamlessly from SQLite, rendering historical metrics, identical candidate rankings, stored explainability justifications, and downloadable CSV sheets without code duplication.
+  - *UI Screenshot Suite Generated* in `docs/screenshots/`:
+    - `01_home_page.png`: Welcome overview, system health status indicator, and ethical advisory disclaimer.
+    - `02_screen_page_input.png`: Clean dual-column input layout for JD text/file and multi-file resume batch upload.
+    - `03_history_page.png`: Historical runs audit table and stored run selector.
+    - `04_ranked_table_and_detail.png`: Ranked candidate table with tier badges, stacked contribution bars, matched/missing skill chips, and plain-English justification.
+
 ---
 
 ## [2026-11-27] - Day 7: FastAPI Backend, SQLite Persistence & Explainability API
@@ -64,6 +85,27 @@
     3. *Rank 7 (`resume_03.pdf`, Score: 0.6710)*: `"Moderate match: covers 7/14 required skills; matched git, machine learning, pandas, python, scikit-learn; missing deep learning, docker, natural language processing, numpy, pytorch, +2 more; 3.0 years vs 3.0 required; top terms: learn, datum, algorithm."` - Correctly assigned "Moderate match" tier with `+2 more` skill truncation.
     4. *Rank 8 (`resume_04.docx`, Score: 0.4830)*: `"Moderate match: covers 9/14 required skills; matched git, machine learning, numpy, pandas, python; missing deep learning, docker, natural language processing, pytorch, statistics; 0.0 years vs 3.0 required; top terms: datum science, learn, datum."` - Highlights 0.0 vs 3.0 years tenure deficit explaining the lower rank despite decent skills.
     5. *Rank 10 (`resume_09.pdf`, Score: 0.4820)*: `"Moderate match: covers 4/14 required skills; matched docker, git, python, sql; missing deep learning, machine learning, natural language processing, numpy, pandas, +5 more; 7.0 years vs 3.0 required; top terms: design, database, engineering."` - Accurately shows heavy experience (7.0 yrs) but large skill gap for Data Science (only 4/14 matched).
+
+- **Live Verification, 3-Way Parity Check & Adversarial Audit**:
+  - *Dual Background Services*: Successfully launched FastAPI backend (`uvicorn api.main:app` on port `8000`) and Streamlit frontend (`streamlit run frontend/app.py` on port `8501`).
+  - *3-Way Ranking Parity Verification*: Executed multi-method benchmark on `jd_01_data_scientist.txt` with 15 resumes (`resume_01` to `resume_15`) comparing:
+    1. Direct Python CLI Pipeline (`main.py`)
+    2. FastAPI REST Endpoint (`POST /rank` via Swagger)
+    3. Streamlit Frontend Client (`api_client.rank_resumes`)
+    - **Result**: All three methods matched **100% identically** across all 15 positions:
+      `['resume_07.docx', 'resume_02.pdf', 'resume_01.pdf', 'resume_05.pdf', 'resume_06.pdf', 'resume_08.pdf', 'resume_03.pdf', 'resume_04.docx', 'resume_14.docx', 'resume_12.pdf', 'resume_10.pdf', 'resume_09.pdf', 'resume_11.docx', 'resume_15.txt', 'resume_13.pdf']`.
+  - *Frontend Unhappy Paths Audit*:
+    1. Offline Backend Simulation: Pointed client to offline port `9999` and attempted ranking. Result: Caught gracefully with user-friendly error `"Cannot connect to screening server at http://127.0.0.1:9999. Ensure uvicorn is running."`
+    2. Empty File Upload: Caught cleanly with plain-text 422 notification `"No valid resumes could be extracted from 1 uploaded files"`.
+    3. Wrong File Extension (`trojan.exe`): Rejected immediately with 422 `"Unsupported file extension '.exe'"`.
+    4. Missing / Whitespace JD: Rejected with 422 `"Either jd_text string or jd_file upload must be provided"`.
+  - *History Page Verification*:
+    - Confirmed past screening sessions load seamlessly from SQLite, rendering historical metrics, identical candidate rankings, stored explainability justifications, and downloadable CSV sheets without code duplication.
+  - *UI Screenshot Suite Generated* in `docs/screenshots/`:
+    - `01_home_page.png`: Welcome overview, system health status indicator, and ethical advisory disclaimer.
+    - `02_screen_page_input.png`: Clean dual-column input layout for JD text/file and multi-file resume batch upload.
+    - `03_history_page.png`: Historical runs audit table and stored run selector.
+    - `04_ranked_table_and_detail.png`: Ranked candidate table with tier badges, stacked contribution bars, matched/missing skill chips, and plain-English justification.
 
 ---
 
