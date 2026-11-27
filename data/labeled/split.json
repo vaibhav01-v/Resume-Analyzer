@@ -1,0 +1,43 @@
+{
+  "random_seed": 42,
+  "strategy": "stratified_by_resume_role",
+  "tune_ids": [
+    "resume_03",
+    "resume_04",
+    "resume_05",
+    "resume_08",
+    "resume_09",
+    "resume_10",
+    "resume_11",
+    "resume_16",
+    "resume_18",
+    "resume_19",
+    "resume_22",
+    "resume_23",
+    "resume_25",
+    "resume_27",
+    "resume_28"
+  ],
+  "test_ids": [
+    "resume_01",
+    "resume_02",
+    "resume_06",
+    "resume_07",
+    "resume_12",
+    "resume_13",
+    "resume_14",
+    "resume_15",
+    "resume_17",
+    "resume_20",
+    "resume_21",
+    "resume_24",
+    "resume_26",
+    "resume_29",
+    "resume_30"
+  ],
+  "counts": {
+    "tune": 15,
+    "test": 15,
+    "total": 30
+  }
+}

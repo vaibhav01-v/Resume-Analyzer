@@ -1,5 +1,38 @@
 # Development Log (docs/dev_log.md)
 
+## [2026-11-27] - Day 6: Evaluation Module, Ablation Study & Weight Tuning
+- **Built**:
+  - Implemented evaluation metrics in `src/resume_screener/evaluation/metrics.py` from scratch using pure `numpy`:
+    - `precision_at_k`: Thresholded relevant fraction in top-k.
+    - `recall_at_k`: Fraction of total relevant corpus documents retrieved.
+    - `ndcg_at_k`: Graded exponential relevance gains ($2^{\text{rel}} - 1$) with logarithmic position discounting, normalized against ideal ranking (IDCG).
+    - `spearman_correlation`: Fractional average tie-breaking rank correlation.
+    - Handled all edge cases: $k > n$, zero relevant items, zero variance, and ties.
+  - Implemented ground truth loader in `src/resume_screener/evaluation/loader.py`:
+    - Strict validation enforcing exactly 90 labeled pairs, domain ratings in $\{0, 1, 2, 3\}$, and presence of all candidate resumes and JDs.
+    - Computed distribution and printed quality check warnings.
+  - Implemented deterministic train/test splitter in `src/resume_screener/evaluation/splitter.py`:
+    - Stratified 50/50 partition (15 Tune resumes, 15 Test resumes) across role families using `random_seed: 42`.
+    - Exported split partition to `data/labeled/split.json`.
+  - Added unit test suite in `tests/unit/test_metrics.py` verifying metric bounds, hand-computed fixtures, scipy cross-check, and split disjointness (all 56 project tests passing).
+  - Built ablation runner in `scripts/run_ablation.py`:
+    - Benchmarked 4 methods: A (Keyword), B (TF-IDF), C (TF-IDF + Skills), D (Full Hybrid).
+    - Computed metrics per JD and macro-averaged across both Tune and Test sets.
+    - Exported `results/ablation_results.csv` and generated grouped bar chart `results/ablation_chart.png`.
+  - Built weight grid search in `scripts/tune_weights.py`:
+    - Explored 231 non-negative weight triples $(w_1, w_2, w_3)$ with step $0.05$ strictly on the Tune half, optimizing mean NDCG@10.
+    - Exported chosen weights to `results/tuned_weights.json` without modifying `config.yaml`.
+    - Evaluated chosen weights on the held-out Test set and flagged overfitting with an automated warning when test NDCG dropped.
+  - Built diagnostic error analysis generator in `scripts/error_analysis.py`:
+    - Extracted 3 worst False Negatives and 3 worst False Positives per JD on the Test set.
+    - Generated structured diagnostic markdown report in `results/error_analysis.md`.
+
+- **Key Findings & Viva Insights**:
+  - *Ablation Progression on Tune Split*: Method D (Full Hybrid) achieved the highest NDCG@10 ($0.9924$) and highest Spearman rank correlation ($0.8724$), outperforming naive keyword baseline ($0.9849$) and pure TF-IDF ($0.9786$).
+  - *Tuning vs Overfitting*: Grid search on the Tune half selected $w_1=0.00, w_2=0.70, w_3=0.30$ (NDCG@10 = $0.9965$). However, when evaluated on the held-out Test half, this configuration dropped to NDCG@10 = $0.8491$ (a $+0.1474$ generalization gap, triggering the overfitting warning).
+  - *Why Baseline Weights Generalized Better*: The original baseline weights ($0.50 / 0.35 / 0.15$) retained a higher Test NDCG@10 of **0.8909** and Spearman of **0.8276**. Because the Test set contained the keyword stuffer (`resume_07`), zeroing out TF-IDF ($w_1=0.00$) allowed buzzword stuffing to dominate unpenalized, whereas $w_1=0.50$ acted as a vital semantic regularizer.
+
+
 ## [2026-11-27] - Day 5: Skill Extraction, Experience Parsing & Hybrid Scoring
 - **Built**:
   - Expanded `configs/skills.yaml` with ~200 categorized canonical technical and domain skills across 8 categories with alias mappings (ML, JS, Postgres, k8s, etc.).

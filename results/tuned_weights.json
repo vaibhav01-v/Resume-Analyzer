@@ -1,0 +1,17 @@
+{
+  "chosen_weights": {
+    "w1_tfidf": 0.0,
+    "w2_skills": 0.7,
+    "w3_experience": 0.3
+  },
+  "tune_performance": {
+    "w1_tfidf": 0.0,
+    "w2_skills": 0.7,
+    "w3_experience": 0.3,
+    "mean_ndcg@10": 0.9965,
+    "mean_p@5": 0.8,
+    "mean_p@10": 0.5,
+    "mean_spearman": 0.8766
+  },
+  "note": "Optimized strictly on 50% Tune partition (N=15/JD). Do NOT automatically commit to configs/config.yaml."
+}

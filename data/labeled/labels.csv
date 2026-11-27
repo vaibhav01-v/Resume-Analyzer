@@ -1,0 +1,91 @@
+jd_id,resume_id,relevance,notes
+jd_01_data_scientist,resume_01,3,Direct fit: Senior ML practitioner with scikit-learn and NLP
+jd_01_data_scientist,resume_02,3,Direct fit: 3 yrs with machine learning and NLP in Python
+jd_01_data_scientist,resume_03,2,Hesitation: Strong C++/Python/scikit-learn stack but only 1 yr experience vs 3 yrs requested
+jd_01_data_scientist,resume_04,1,Hesitation: Strong capstone and coursework match but 0 industry years
+jd_01_data_scientist,resume_05,3,Direct fit: 4 yrs production ML and stats in narrative paragraph format
+jd_01_data_scientist,resume_06,3,Top candidate: 8 yrs lead ML with NLP and Docker exceeding requirements
+jd_01_data_scientist,resume_07,1,Hesitation: Keyword stuffing with 30+ buzzwords but only junior assistant experience
+jd_01_data_scientist,resume_08,2,Hesitation: Matches core ML/NLP skills; 2.5 yrs is slightly under 3 yr target
+jd_01_data_scientist,resume_09,1,Python and SQL overlap but purely systems backend with zero ML/stats
+jd_01_data_scientist,resume_10,1,Python and SQL overlap but web API focused with no ML
+jd_01_data_scientist,resume_11,0,Node.js and JS web backend with no Python or ML
+jd_01_data_scientist,resume_12,1,C++ and Python systems developer with no data science/ML
+jd_01_data_scientist,resume_13,0,Web fresher with Django; no data science background
+jd_01_data_scientist,resume_14,1,Senior backend architect with Python and SQL but strictly systems focus
+jd_01_data_scientist,resume_15,1,Junior Python and SQL with Flask; no ML
+jd_01_data_scientist,resume_16,1,Python and SQL backend; no ML
+jd_01_data_scientist,resume_17,2,Hesitation: Strong SQL and stats foundation with 6 yrs but lacks scikit-learn and NLP
+jd_01_data_scientist,resume_18,1,SQL and statistics overlap but lacks Python programming and ML
+jd_01_data_scientist,resume_19,1,Power BI and SQL reporting; no Python or ML
+jd_01_data_scientist,resume_20,0,Fresher analyst with Excel and Tableau; no Python or ML
+jd_01_data_scientist,resume_21,1,Strong SQL and statistics in narrative form but lacks Python and ML
+jd_01_data_scientist,resume_22,1,Enterprise SQL and statistics but strictly BI reporting without ML
+jd_01_data_scientist,resume_23,0,Frontend React and TypeScript; irrelevant to Data Science
+jd_01_data_scientist,resume_24,0,Frontend Vue.js; irrelevant to Data Science
+jd_01_data_scientist,resume_25,1,Hesitation: Full stack developer with Python and SQL but web focused with no ML
+jd_01_data_scientist,resume_26,0,UI/UX design and Figma; irrelevant to Data Science
+jd_01_data_scientist,resume_27,0,Clear mismatch: Human Resources
+jd_01_data_scientist,resume_28,0,Clear mismatch: Digital Marketing
+jd_01_data_scientist,resume_29,0,Clear mismatch: B2B Sales
+jd_01_data_scientist,resume_30,0,Clear mismatch: High School Teaching
+jd_02_backend_developer,resume_01,2,Hesitation: Strong Python/SQL/Docker senior but ML focused rather than REST APIs
+jd_02_backend_developer,resume_02,1,Python and SQL overlap but lacks REST APIs and Docker
+jd_02_backend_developer,resume_03,1,Python and C++ systems overlap but only 1 yr and no REST APIs
+jd_02_backend_developer,resume_04,0,ML fresher with zero backend API experience
+jd_02_backend_developer,resume_05,2,Hesitation: Explicitly mentions building Dockerized microservices with Python and SQL
+jd_02_backend_developer,resume_06,2,Hesitation: Senior lead with heavy Python Docker Git SQL; capable backend adjacency
+jd_02_backend_developer,resume_07,1,Mentions Python Docker SQL buzzwords but lacks real project depth
+jd_02_backend_developer,resume_08,1,Python and Postgres overlap but no REST API work
+jd_02_backend_developer,resume_09,3,Direct fit: 7 yrs node.js c# Python REST APIs Docker PostgreSQL
+jd_02_backend_developer,resume_10,3,Direct fit: 3 yrs Python FastAPI RESTful APIs Postgres Docker Git
+jd_02_backend_developer,resume_11,3,Direct fit: 2 yrs node.js JS REST APIs Docker SQL MySQL Git
+jd_02_backend_developer,resume_12,3,Direct fit: 4 yrs microservices in C++ Python node.js Docker REST
+jd_02_backend_developer,resume_13,1,Hesitation: Exact tech match with Django REST Postgres Docker but 0 industry years
+jd_02_backend_developer,resume_14,3,Top candidate: 9 yrs leading scalable REST microservices with Python Node.js Docker
+jd_02_backend_developer,resume_15,2,Hesitation: Complete tech stack with Python Flask REST Docker SQL but 1 yr vs 2 yrs target
+jd_02_backend_developer,resume_16,3,Direct fit: 3 yrs total with direct Python FastAPI REST Docker Postgres backend work
+jd_02_backend_developer,resume_17,1,SQL database knowledge only; no backend API or Docker experience
+jd_02_backend_developer,resume_18,1,SQL database queries only
+jd_02_backend_developer,resume_19,0,BI reporting focus with no backend engineering
+jd_02_backend_developer,resume_20,0,Analytics fresher with no backend engineering
+jd_02_backend_developer,resume_21,1,SQL database queries in narrative form only
+jd_02_backend_developer,resume_22,1,Database SQL only
+jd_02_backend_developer,resume_23,2,Hesitation: Frontend focus but has 3 yrs node.js Git and heavy REST API consumption
+jd_02_backend_developer,resume_24,2,Hesitation: 5 yrs web experience with node.js tooling and Git though UI focused
+jd_02_backend_developer,resume_25,3,Direct fit: 2 yrs building Python FastAPI backends SQL and Git
+jd_02_backend_developer,resume_26,0,Design and Figma; irrelevant to Backend
+jd_02_backend_developer,resume_27,0,Clear mismatch: Human Resources
+jd_02_backend_developer,resume_28,0,Clear mismatch: Digital Marketing
+jd_02_backend_developer,resume_29,0,Clear mismatch: B2B Sales
+jd_02_backend_developer,resume_30,0,Clear mismatch: High School Teaching
+jd_03_data_analyst,resume_01,2,Hesitation: Overqualified in ML; strong SQL and statistics but lacks Power BI/Tableau
+jd_03_data_analyst,resume_02,2,Strong SQL and statistics but primarily predictive modeling over BI dashboards
+jd_03_data_analyst,resume_03,1,Python and SQL overlap but lacks Power BI/Tableau and business Excel
+jd_03_data_analyst,resume_04,1,Coursework statistics and SQL; 0 industry years
+jd_03_data_analyst,resume_05,2,Strong statistical hypothesis testing and SQL; lacks dedicated BI tool mention
+jd_03_data_analyst,resume_06,2,Deep SQL and statistical analysis; overqualified for junior analyst role
+jd_03_data_analyst,resume_07,1,Mentions Excel Tableau SQL buzzwords but lacks real analytical depth
+jd_03_data_analyst,resume_08,2,Solid SQL and statistics track record
+jd_03_data_analyst,resume_09,1,SQL database knowledge only; no reporting or BI dashboard tools
+jd_03_data_analyst,resume_10,1,SQL database knowledge only
+jd_03_data_analyst,resume_11,1,SQL database knowledge only
+jd_03_data_analyst,resume_12,1,SQL database knowledge only
+jd_03_data_analyst,resume_13,0,Web backend fresher
+jd_03_data_analyst,resume_14,1,SQL database architecture only
+jd_03_data_analyst,resume_15,1,SQL queries only
+jd_03_data_analyst,resume_16,1,SQL queries only
+jd_03_data_analyst,resume_17,3,Direct fit: 6 yrs advanced SQL Power BI Tableau Excel statistics
+jd_03_data_analyst,resume_18,3,Direct fit: 3 yrs Tableau SQL advanced Excel modeling statistics
+jd_03_data_analyst,resume_19,3,Direct fit: 2 yrs Power BI Excel formulas SQL corporate reporting
+jd_03_data_analyst,resume_20,1,Hesitation: Perfect academic toolset with Excel Tableau SQL but 0 industry years
+jd_03_data_analyst,resume_21,3,Direct fit: 4 yrs production SQL Power BI Tableau and Excel reporting
+jd_03_data_analyst,resume_22,3,Top candidate: 8 yrs leading enterprise Power BI SQL and Excel reporting
+jd_03_data_analyst,resume_23,0,Frontend development; no data analytics
+jd_03_data_analyst,resume_24,0,Frontend development; no data analytics
+jd_03_data_analyst,resume_25,1,SQL query knowledge only
+jd_03_data_analyst,resume_26,0,Design and Figma; no data analytics
+jd_03_data_analyst,resume_27,0,Clear mismatch: Human Resources
+jd_03_data_analyst,resume_28,1,Hesitation: Tracks marketing metrics and Google Ads data but lacks SQL and BI tools
+jd_03_data_analyst,resume_29,0,Clear mismatch: B2B Sales
+jd_03_data_analyst,resume_30,0,Clear mismatch: High School Teaching
