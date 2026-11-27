@@ -26,6 +26,23 @@
   - *Ephemeral Processing*: All uploaded candidate documents are ingested in isolated temporary directories (`tempfile.TemporaryDirectory`) and securely unlinked upon request completion.
   - *Input Sanitization*: Filenames are strictly sanitized with `os.path.basename` to prevent path traversal attacks.
 
+- **Live API Verification & Adversarial Stress Testing**:
+  - *Pipeline Parity Check*: Compared live endpoint `POST /rank` against direct Python pipeline `rank_hybrid` on `jd_01_data_scientist.txt` with 10 resumes (`resume_01` to `resume_10`). The ranked candidate orders matched **100% identically** (`resume_07.docx`, `resume_02.pdf`, `resume_01.pdf`, `resume_05.pdf`, `resume_06.pdf`, `resume_08.pdf`, `resume_03.pdf`, `resume_04.docx`, `resume_10.pdf`, `resume_09.pdf`).
+  - *Adversarial Stress Cases*:
+    1. `.exe` upload (`trojan.exe`): HTTP 422 rejected with descriptive error `"Unsupported file extension '.exe' for file 'trojan.exe'"`.
+    2. Empty file upload (`empty_resume.txt`): HTTP 422 with explanation when single upload; gracefully caught and placed into `failed_files` without halting valid candidates during batch processing.
+    3. Fake PDF (plain text renamed to `.pdf`): Ingestion raised parser failure, successfully flagged in `failed_files` (`"No /Root object! - Is this really a PDF?"`), while valid files scored successfully.
+    4. Path traversal attempt (`../../evil.pdf`): Sanitized cleanly via `os.path.basename` to `evil.pdf`, completely preventing directory traversal.
+  - *SQLite Privacy & Leak Audit*:
+    - Confirmed table columns in `runs` and `results` store only numerical scores, structured JSON tags (`matched_skills_json`, `missing_skills_json`, `top_terms_json`), and template explanations.
+    - Zero raw resume text, candidate names, email addresses (`@`), or phone numbers are stored.
+  - *Explanation String Audit (5 Distinct Profiles)*:
+    1. *Rank 1 (`resume_07.docx`, Score: 0.9440)*: `"Strong match: covers 13/14 required skills; matched deep learning, docker, git, machine learning, natural language processing; missing statistics; 3.0 years vs 3.0 required; top terms: learn, tensorflow, pytorch tensorflow."` - Accurate assessment of broad keyword coverage.
+    2. *Rank 2 (`resume_02.pdf`, Score: 0.8040)*: `"Strong match: covers 9/14 required skills; matched machine learning, natural language processing, numpy, python, scikit-learn; missing deep learning, docker, git, pandas, pytorch; 5.0 years vs 3.0 required; top terms: machine, machine learn, learn."` - Sensible tier and clear tenure surplus (5.0 vs 3.0 yrs).
+    3. *Rank 7 (`resume_03.pdf`, Score: 0.6710)*: `"Moderate match: covers 7/14 required skills; matched git, machine learning, pandas, python, scikit-learn; missing deep learning, docker, natural language processing, numpy, pytorch, +2 more; 3.0 years vs 3.0 required; top terms: learn, datum, algorithm."` - Correctly assigned "Moderate match" tier with `+2 more` skill truncation.
+    4. *Rank 8 (`resume_04.docx`, Score: 0.4830)*: `"Moderate match: covers 9/14 required skills; matched git, machine learning, numpy, pandas, python; missing deep learning, docker, natural language processing, pytorch, statistics; 0.0 years vs 3.0 required; top terms: datum science, learn, datum."` - Highlights 0.0 vs 3.0 years tenure deficit explaining the lower rank despite decent skills.
+    5. *Rank 10 (`resume_09.pdf`, Score: 0.4820)*: `"Moderate match: covers 4/14 required skills; matched docker, git, python, sql; missing deep learning, machine learning, natural language processing, numpy, pandas, +5 more; 7.0 years vs 3.0 required; top terms: design, database, engineering."` - Accurately shows heavy experience (7.0 yrs) but large skill gap for Data Science (only 4/14 matched).
+
 ---
 
 ## [2026-11-27] - Day 6: Evaluation Module, Ablation Study & Weight Tuning
