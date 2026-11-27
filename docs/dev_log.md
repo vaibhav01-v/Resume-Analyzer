@@ -2,17 +2,29 @@
 
 ## [2026-11-27] - Day 5: Skill Extraction, Experience Parsing & Hybrid Scoring
 - **Built**:
-  - Expanded `configs/skills.yaml` to include ~200 categorized canonical technical and domain skills across 8 categories with alias mappings.
-  - Implemented skill extractor in `src/resume_screener/features/skills.py` with multi-word phrase matching and canonical mapping.
-  - Implemented experience parser in `src/resume_screener/features/experience.py` extracting tenure statements, date ranges, and fresher detection, computing normalized fit score $S_{\text{exp}} \in [0, 1]$.
-  - Implemented hybrid composite ranker in `src/resume_screener/matching/ranker.py` evaluating:
-    $$\text{Final Score} = w_1 \cdot S_{\text{tfidf}} + w_2 \cdot S_{\text{skill}} + w_3 \cdot S_{\text{exp}}$$
-  - Implemented transparent explanation generator in `src/resume_screener/explain/explainer.py` reporting matched skills, missing skills, tenure comparison, and top keywords.
-  - Enhanced `main.py` CLI supporting `--method hybrid` (default) with aligned ASCII explanation tables and CSV export to `data/processed/rankings_<jd>_hybrid.csv`.
-  - Added unit test suites in `tests/unit/test_skills.py`, `tests/unit/test_experience.py`, and `tests/unit/test_ranker.py` (38/38 tests passing in pytest).
-- **Key Error-Analysis Observations**:
-  - *Keyword-Stuffing Gaming the Skill Dictionary*: `resume_07` demonstrated the classic vulnerability of unweighted dictionary matching: by listing 35+ buzzwords, its skill match score reached $0.79$, temporarily lifting its hybrid score despite having only assistant experience. In contrast, TF-IDF penalized it down to $0.15$.
-  - *Senior Practitioners Reinforced*: In Backend (`jd_02`) and Analyst (`jd_03`), true practitioners (`resume_10`, `resume_09`, `resume_17`, `resume_22`, `resume_21`) dominated top positions, with experience scores ($1.00$) correctly elevating qualified veterans over freshers.
+  - Expanded `configs/skills.yaml` with ~200 categorized canonical technical and domain skills across 8 categories with alias mappings (ML, JS, Postgres, k8s, etc.).
+  - Implemented skill extractor in `src/resume_screener/features/skill_extractor.py`:
+    - Regex pattern matching with word boundary protections.
+    - False-positive guards for short skills (`r`, `go`, `c`) to prevent matching substrings in words like `program`, `going`, or `algorithm`.
+    - Section parser detecting `Required` vs `Preferred` requirements with fallback to 100% required when headers are absent.
+    - Weighted skill matching with division-by-zero guards when preferred skills are absent.
+  - Implemented experience parser in `src/resume_screener/features/experience.py`:
+    - Regex extraction for explicit tenure statements (`5+ years`, `2.5 yrs`, `3-5 years`), date ranges (`2019 - 2023`), and `Jan 2020 - Present` using a fixed `reference_year: 2026` from `configs/config.yaml` for reproducible scoring.
+    - Explicit fresher and recent-graduate detection returning 0.0 years.
+    - Bounded experience fit score in $[0.0, 1.0]$ without extra credit for exceeding requirements.
+    - Transparent documentation on edge-case limitations (overlapping roles, career breaks, internships).
+  - Implemented hybrid composite scorer in `src/resume_screener/matching/scorer.py`:
+    - Strict validation enforcing $w_1 + w_2 + w_3 = 1.0$ (configured at $0.50 / 0.35 / 0.15$).
+    - `ScoringResult` structured object holding composite score, component scores, matched/missing skills, resume years, top terms, and plain-English explanation.
+    - `rank_hybrid` function returning candidates sorted strictly descending.
+  - Implemented transparent explanation engine in `src/resume_screener/explain/explainer.py`:
+    - Template-based plain-English explanation function `build_explanation(result) -> str` (e.g., *"Strong match: covers 6/8 required skills; missing docker, kubernetes; 5.0 years vs 3.0 required."*). 100% deterministic, zero LLM dependencies.
+  - Enhanced `main.py` CLI supporting `--method hybrid` (default), displaying aligned terminal breakdown tables with component scores, matched/missing skills, candidate explanations, and exporting rankings to `data/processed/rankings_<jd>_hybrid.csv`.
+  - Added unit test suites in `tests/unit/test_skill_extractor.py`, `tests/unit/test_experience.py`, and `tests/unit/test_scorer.py` (48/48 tests passing in pytest).
+- **Key Error-Analysis Observations & Sanity Check**:
+  - *Keyword-Stuffing Gaming the Skill Dictionary*: `resume_07` demonstrated the classic vulnerability of unweighted dictionary matching: by listing 35+ buzzwords, its skill match score reached $0.92$, lifting its hybrid score despite having only assistant experience. In contrast, TF-IDF penalized it down to $0.15$.
+  - *Senior Practitioners Elevated Over Academic Freshers*: In pure TF-IDF, academic freshers with dense capstone projects (`resume_04`) scored high overlap ($0.1639$). In hybrid scoring, the experience penalty ($0.00$ vs $1.00$) dropped the fresher to #8, while proven practitioners (`resume_02`, `resume_01`, `resume_05`, `resume_06`) claimed the top positions.
+  - *Role Domain Separation*: For Backend (`jd_02`) and Analyst (`jd_03`), domain-specific candidates cleanly swept the top ranks, with all 6 data analyst resumes occupying ranks #1 to #5 and #7 in the Analyst JD.
 
 ## [2026-11-27] - Day 4: TF-IDF & Keyword-Count Ranking Baselines
 - Implemented TF-IDF cosine similarity ranker in `src/resume_screener/features/tfidf.py` using scikit-learn's `TfidfVectorizer` (sublinear TF scaling, unigrams/bigrams, fitted on combined corpus of resumes + JD to eliminate OOV and ensure global IDF weighting).

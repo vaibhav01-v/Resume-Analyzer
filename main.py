@@ -1,7 +1,7 @@
 """Main CLI entrypoint for AI Resume Screener baseline & hybrid ranking.
 
 Supports running:
-  - Hybrid explainable scoring (TF-IDF + Skill Match + Experience)
+  - Hybrid explainable scoring (TF-IDF + Skill Taxonomy + Experience Fit)
   - Pure TF-IDF cosine similarity
   - Naive keyword overlap baseline
 """
@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from resume_screener.features.skills import load_skills_taxonomy
 from resume_screener.features.tfidf import rank_tfidf
 from resume_screener.matching.baseline import rank_keyword
-from resume_screener.matching.ranker import rank_hybrid
+from resume_screener.matching.scorer import ScoringResult, rank_hybrid
 from resume_screener.utils.config_loader import load_yaml_config
 
 
@@ -51,7 +51,7 @@ def resolve_jd_text_and_id(jd_arg: str, processed_jds_dir: Path) -> tuple[str, s
 
 
 def save_rankings_csv(
-    rankings: List[Dict[str, Any]],
+    rankings: List[Any],
     output_path: Path,
     method: str,
 ) -> None:
@@ -72,6 +72,7 @@ def save_rankings_csv(
                 "matched_skills",
                 "missing_skills",
                 "top_terms",
+                "explanation",
             ])
             for rank_idx, item in enumerate(rankings, 1):
                 writer.writerow([
@@ -81,11 +82,12 @@ def save_rankings_csv(
                     item["tfidf_score"],
                     item["skill_score"],
                     item["experience_score"],
-                    item["candidate_years"],
+                    item.get("candidate_years", item.get("resume_years", 0.0)),
                     item["required_years"],
                     "; ".join(item.get("matched_skills", [])),
                     "; ".join(item.get("missing_skills", [])),
                     "; ".join(item.get("top_terms", [])),
+                    item.get("explanation", ""),
                 ])
         elif method == "tfidf":
             writer.writerow(["rank", "resume_id", "score", "top_terms"])
@@ -101,27 +103,32 @@ def save_rankings_csv(
 def print_rankings_table(
     jd_id: str,
     method: str,
-    rankings: List[Dict[str, Any]],
+    rankings: List[Any],
     top_k: int = 10,
 ) -> None:
     """Render a clean, aligned ASCII table of top candidate rankings."""
     subset = rankings[:top_k]
-    print(f"\n=====================================================================================================================")
+    print(f"\n{'=' * 120}")
     print(f"  RANKINGS: JD = [{jd_id}] | METHOD = [{method.upper()}] | SHOWING TOP {len(subset)}")
-    print(f"=====================================================================================================================")
+    print(f"{'=' * 120}")
 
     if method == "hybrid":
-        header = f"{'Rank':<5} {'Resume ID':<12} {'Final':<8} {'TF-IDF':<8} {'Skills':<8} {'Exp':<8} {'Matched Skills':<35} {'Missing Skills':<30}"
+        header = f"{'Rank':<5} {'Resume ID':<12} {'Final':<8} {'TF-IDF':<8} {'Skills':<8} {'Exp':<8} {'Matched Skills':<32} {'Missing Skills':<25}"
         print(header)
         print("-" * len(header))
         for i, row in enumerate(subset, 1):
-            matched = ", ".join(row.get("matched_skills", [])[:4])
-            missing = ", ".join(row.get("missing_skills", [])[:3])
+            matched = ", ".join(row.get("matched_skills", [])[:3])
+            missing = ", ".join(row.get("missing_skills", [])[:2])
             print(
                 f"{i:<5} {row['resume_id']:<12} {row['final_score']:<8.4f} "
                 f"{row['tfidf_score']:<8.4f} {row['skill_score']:<8.4f} {row['experience_score']:<8.4f} "
-                f"{matched:<35} {missing:<30}"
+                f"{matched:<32} {missing:<25}"
             )
+        print("-" * len(header))
+        print("Top Candidate Explanations:")
+        for i, row in enumerate(subset[:3], 1):
+            expl = row.get("explanation", "")
+            print(f"  [{row['resume_id']}]: {expl}")
     elif method == "tfidf":
         header = f"{'Rank':<6} {'Resume ID':<14} {'Score':<8} {'Top Contributing Keywords':<50}"
         print(header)
@@ -136,7 +143,7 @@ def print_rankings_table(
         for i, row in enumerate(subset, 1):
             print(f"{i:<6} {row['resume_id']:<14} {row['score']:<16.4f}")
 
-    print("=====================================================================================================================\n")
+    print(f"{'=' * 120}\n")
 
 
 def run_ranking(
@@ -150,7 +157,7 @@ def run_ranking(
     taxonomy: Optional[Dict[str, Any]] = None,
     raw_resumes: Optional[Dict[str, str]] = None,
     raw_jd_text: Optional[str] = None,
-) -> List[Dict[str, Any]]:
+) -> List[Any]:
     """Execute ranking for a single JD and save results to CSV."""
     if method == "hybrid":
         rankings = rank_hybrid(
@@ -174,7 +181,6 @@ def run_ranking(
     save_rankings_csv(rankings, csv_file, method=method)
     print(f"  -> Exported full rankings to: {csv_file}")
     return rankings
-
 
 
 def main() -> int:
@@ -267,7 +273,6 @@ def main() -> int:
         raw_jd_text=raw_jd_text,
     )
     return 0
-
 
 
 if __name__ == "__main__":

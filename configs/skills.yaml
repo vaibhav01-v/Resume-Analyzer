@@ -85,7 +85,7 @@ categories:
 
   databases:
     postgresql:
-      aliases: ["postgres", "pgsql"]
+      aliases: ["postgres", "pgsql", "psql"]
     mysql:
       aliases: ["my-sql"]
     sqlite:

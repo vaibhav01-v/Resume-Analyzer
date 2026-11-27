@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, List, Optional, Set, Union
 
 
 def explain_candidate_match(
@@ -43,3 +43,61 @@ def explain_candidate_match(
         },
         "top_shared_keywords": top_tfidf_features[:6],
     }
+
+
+def build_explanation(result: Any) -> str:
+    """Build a concise, transparent plain-English explanation string for a scored candidate.
+
+    Example template:
+        "Strong match: covers 6/8 required skills; missing docker, kubernetes; 5.0 years vs 3.0 required."
+
+    Args:
+        result: A ScoringResult object or dictionary containing scoring and feature details.
+
+    Returns:
+        A plain-English explanation sentence.
+    """
+    if hasattr(result, "final_score"):
+        score = float(result.final_score)
+        matched = list(getattr(result, "matched_skills", []))
+        missing = list(getattr(result, "missing_skills", []))
+        cand_yrs = float(getattr(result, "resume_years", getattr(result, "candidate_years", 0.0)))
+        req_yrs = float(getattr(result, "required_years", 1.0))
+    elif isinstance(result, dict):
+        score = float(result.get("final_score", 0.0))
+        matched = list(result.get("matched_skills", []))
+        missing = list(result.get("missing_skills", []))
+        cand_yrs = float(result.get("resume_years", result.get("candidate_years", 0.0)))
+        req_yrs = float(result.get("required_years", 1.0))
+    else:
+        return ""
+
+    # Tier assessment based on score
+    if score >= 0.65:
+        tier = "Strong match"
+    elif score >= 0.40:
+        tier = "Moderate match"
+    else:
+        tier = "Weak match"
+
+    # Skills coverage clause
+    total_req = len(matched) + len(missing)
+    if total_req > 0:
+        coverage_part = f"covers {len(matched)}/{total_req} required skills"
+    else:
+        coverage_part = "covers general requirements"
+
+    # Missing skills clause
+    if missing:
+        missing_preview = ", ".join(missing[:2])
+        if len(missing) > 2:
+            missing_part = f"missing {missing_preview}, +{len(missing) - 2} more"
+        else:
+            missing_part = f"missing {missing_preview}"
+    else:
+        missing_part = "covers all required skills"
+
+    # Experience clause
+    exp_part = f"{cand_yrs:.1f} years vs {req_yrs:.1f} required"
+
+    return f"{tier}: {coverage_part}; {missing_part}; {exp_part}."

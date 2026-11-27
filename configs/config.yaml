@@ -15,12 +15,18 @@ nlp:
 scoring:
   # Final composite score weights: w1 + w2 + w3 = 1.0
   weights:
-    w1_tfidf: 0.40       # Weight for TF-IDF cosine similarity
-    w2_skills: 0.40      # Weight for skill taxonomy match
-    w3_experience: 0.20  # Weight for experience fit
+    w1_tfidf: 0.50       # Weight for TF-IDF cosine similarity
+    w2_skills: 0.35      # Weight for skill taxonomy match
+    w3_experience: 0.15  # Weight for experience fit
+  skill_weights:
+    required_weight: 0.80   # Weight for required JD skills
+    preferred_weight: 0.20  # Weight for preferred JD skills
   thresholds:
     shortlist_score: 0.65
     review_score: 0.50
+
+experience:
+  reference_year: 2026   # Fixed reference date for 'Present' to guarantee reproducibility
 
 tfidf:
   ngram_range: [1, 2]     # Unigrams and bigrams
