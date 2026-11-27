@@ -1,13 +1,9 @@
 """Unit tests for text preprocessing, token protection, synonym normalization, and PII removal."""
 
 from resume_screener.preprocessing.cleaner import (
-    normalize_synonyms,
-    normalize_whitespace,
     preprocess_document,
-    protect_tech_tokens,
     remove_pii,
 )
-
 
 SYNONYMS_FIXTURE = {
     "ml": "machine learning",
@@ -53,7 +49,6 @@ def test_synonym_normalization() -> None:
     assert "learn" in tokens1
     assert "postgresql" in tokens1
     assert "postgres" not in tokens1
-
 
 
 def test_pii_removal() -> None:

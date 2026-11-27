@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Any, Dict, List, Optional, Tuple
+
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -66,8 +67,8 @@ def rank_tfidf(
     tfidf_matrix = vectorizer.fit_transform(all_docs)
     feature_names = vectorizer.get_feature_names_out()
 
-    jd_vector = tfidf_matrix[0:1]           # Shape: (1, num_features)
-    resume_vectors = tfidf_matrix[1:]       # Shape: (num_resumes, num_features)
+    jd_vector = tfidf_matrix[0:1]  # Shape: (1, num_features)
+    resume_vectors = tfidf_matrix[1:]  # Shape: (num_resumes, num_features)
 
     # Compute pairwise cosine similarity between JD vector and each resume vector
     similarities = cosine_similarity(resume_vectors, jd_vector).flatten()
@@ -93,11 +94,13 @@ def rank_tfidf(
             if len(top_terms) >= top_k_terms:
                 break
 
-        results.append({
-            "resume_id": resume_id,
-            "score": round(score, 4),
-            "top_terms": top_terms,
-        })
+        results.append(
+            {
+                "resume_id": resume_id,
+                "score": round(score, 4),
+                "top_terms": top_terms,
+            }
+        )
 
     # Sort descending by score; break ties by resume_id for deterministic order
     results.sort(key=lambda x: (x["score"], x["resume_id"]), reverse=True)

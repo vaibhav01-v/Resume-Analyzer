@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import sqlite3
+from pathlib import Path
 from typing import Optional, Union
 
 from resume_screener.utils.config_loader import load_yaml_config
@@ -110,7 +110,9 @@ def init_db(
             """)
 
             active_conn.execute("CREATE INDEX IF NOT EXISTS idx_results_run_id ON results(run_id);")
-            active_conn.execute("CREATE INDEX IF NOT EXISTS idx_runs_created_at ON runs(created_at);")
+            active_conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_runs_created_at ON runs(created_at);"
+            )
     finally:
         if should_close and active_conn:
             active_conn.close()

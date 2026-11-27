@@ -1,6 +1,5 @@
 """Unit tests for skill extraction, JD requirement parsing, and alias mapping."""
 
-import pytest
 from resume_screener.features.skill_extractor import (
     extract_jd_requirements,
     extract_skills,
@@ -120,7 +119,9 @@ def test_skill_match_score_and_division_by_zero_handling() -> None:
 
     # Perfect match on both
     resume_all = {"python", "sql", "docker", "kubernetes", "aws"}
-    score, matched, missing = skill_match_score(resume_all, required, preferred, req_weight=0.8, pref_weight=0.2)
+    score, matched, missing = skill_match_score(
+        resume_all, required, preferred, req_weight=0.8, pref_weight=0.2
+    )
     assert score == 1.0
     assert len(missing) == 0
 

@@ -57,10 +57,12 @@ def rank_keyword(
     for resume_id, text in resumes.items():
         resume_terms = extract_unique_terms(text)
         score = score_keyword_overlap(jd_terms, resume_terms)
-        results.append({
-            "resume_id": resume_id,
-            "score": round(score, 4),
-        })
+        results.append(
+            {
+                "resume_id": resume_id,
+                "score": round(score, 4),
+            }
+        )
 
     # Sort descending by score, deterministic tie-breaking
     results.sort(key=lambda x: (x["score"], x["resume_id"]), reverse=True)

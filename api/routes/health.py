@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fastapi import APIRouter
+
 from api.schemas import HealthResponse
 
 router = APIRouter(tags=["Health"])

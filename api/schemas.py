@@ -2,18 +2,21 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Dict, List, Optional
+
 from pydantic import BaseModel, Field
 
 
 class HealthResponse(BaseModel):
     """Health check response schema."""
+
     status: str = "ok"
     version: str = "0.1.0"
 
 
 class ScoreBreakdown(BaseModel):
     """Weighted contribution breakdown for stacked bar visualization."""
+
     tfidf_contribution: float
     skill_contribution: float
     experience_contribution: float
@@ -22,6 +25,7 @@ class ScoreBreakdown(BaseModel):
 
 class CandidateResultResponse(BaseModel):
     """Ranked candidate screening output model."""
+
     rank: int
     resume_id: str
     final_score: float
@@ -38,12 +42,14 @@ class CandidateResultResponse(BaseModel):
 
 class FailedFileResponse(BaseModel):
     """Details of a candidate file skipped during processing."""
+
     filename: str
     reason: str
 
 
 class RankResponse(BaseModel):
     """Full response for POST /rank screening execution."""
+
     run_id: str
     created_at: str
     method: str
@@ -55,6 +61,7 @@ class RankResponse(BaseModel):
 
 class RunSummaryResponse(BaseModel):
     """Historical run summary item for GET /runs."""
+
     id: str
     created_at: str
     method: str
@@ -63,6 +70,7 @@ class RunSummaryResponse(BaseModel):
 
 class RunDetailResponse(BaseModel):
     """Full detail of a past screening run for GET /runs/{run_id}."""
+
     id: str
     created_at: str
     method: str

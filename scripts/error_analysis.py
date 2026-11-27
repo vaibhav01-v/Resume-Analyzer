@@ -9,8 +9,8 @@ Exports structured breakdown to results/error_analysis.md preserving diagnostic 
 
 from __future__ import annotations
 
-from pathlib import Path
 import sys
+from pathlib import Path
 from typing import Any, Dict, List
 
 # Add src to sys.path
@@ -77,20 +77,22 @@ def main() -> int:
             cid = r.resume_id
             human_label = sub_rel.get(cid, 0)
             note = human_notes.get((jd_id, cid), "")
-            annotated.append({
-                "rank": rank_idx,
-                "resume_id": cid,
-                "label": human_label,
-                "final_score": r.final_score,
-                "tfidf_score": r.tfidf_score,
-                "skill_score": r.skill_score,
-                "experience_score": r.experience_score,
-                "candidate_years": r.resume_years,
-                "required_years": r.required_years,
-                "matched_skills": r.matched_skills,
-                "missing_skills": r.missing_skills,
-                "human_note": note,
-            })
+            annotated.append(
+                {
+                    "rank": rank_idx,
+                    "resume_id": cid,
+                    "label": human_label,
+                    "final_score": r.final_score,
+                    "tfidf_score": r.tfidf_score,
+                    "skill_score": r.skill_score,
+                    "experience_score": r.experience_score,
+                    "candidate_years": r.resume_years,
+                    "required_years": r.required_years,
+                    "matched_skills": r.matched_skills,
+                    "missing_skills": r.missing_skills,
+                    "human_note": note,
+                }
+            )
 
         # False Positives: human label in {0, 1}, sorted ascending by model rank (ranked highest)
         false_positives = [c for c in annotated if c["label"] in {0, 1}]
@@ -109,22 +111,38 @@ def main() -> int:
         md_lines.append("### Worst False Positives (Human Label 0 or 1, Ranked High by Model)")
         md_lines.append("")
         for fp in top_fp:
-            md_lines.append(f"#### Model Rank #{fp['rank']} — `{fp['resume_id']}` (Human Label: {fp['label']}/3)")
-            md_lines.append(f"- **Final Score**: `{fp['final_score']:.4f}` (TF-IDF: `{fp['tfidf_score']:.4f}`, Skills: `{fp['skill_score']:.4f}`, Experience: `{fp['experience_score']:.4f}` [{fp['candidate_years']} yrs vs {fp['required_years']} req])")
-            md_lines.append(f"- **Matched Skills**: {', '.join(fp['matched_skills']) if fp['matched_skills'] else 'None'}")
-            md_lines.append(f"- **Missing Skills**: {', '.join(fp['missing_skills']) if fp['missing_skills'] else 'None'}")
-            md_lines.append(f"- **Annotator Note**: *\"{fp['human_note']}\"*")
+            md_lines.append(
+                f"#### Model Rank #{fp['rank']} — `{fp['resume_id']}` (Human Label: {fp['label']}/3)"
+            )
+            md_lines.append(
+                f"- **Final Score**: `{fp['final_score']:.4f}` (TF-IDF: `{fp['tfidf_score']:.4f}`, Skills: `{fp['skill_score']:.4f}`, Experience: `{fp['experience_score']:.4f}` [{fp['candidate_years']} yrs vs {fp['required_years']} req])"
+            )
+            md_lines.append(
+                f"- **Matched Skills**: {', '.join(fp['matched_skills']) if fp['matched_skills'] else 'None'}"
+            )
+            md_lines.append(
+                f"- **Missing Skills**: {', '.join(fp['missing_skills']) if fp['missing_skills'] else 'None'}"
+            )
+            md_lines.append(f'- **Annotator Note**: *"{fp["human_note"]}"*')
             md_lines.append("")
 
         # False Negatives Section
         md_lines.append("### Worst False Negatives (Human Label 2 or 3, Ranked Low by Model)")
         md_lines.append("")
         for fn in top_fn:
-            md_lines.append(f"#### Model Rank #{fn['rank']} — `{fn['resume_id']}` (Human Label: {fn['label']}/3)")
-            md_lines.append(f"- **Final Score**: `{fn['final_score']:.4f}` (TF-IDF: `{fn['tfidf_score']:.4f}`, Skills: `{fn['skill_score']:.4f}`, Experience: `{fn['experience_score']:.4f}` [{fn['candidate_years']} yrs vs {fn['required_years']} req])")
-            md_lines.append(f"- **Matched Skills**: {', '.join(fn['matched_skills']) if fn['matched_skills'] else 'None'}")
-            md_lines.append(f"- **Missing Skills**: {', '.join(fn['missing_skills']) if fn['missing_skills'] else 'None'}")
-            md_lines.append(f"- **Annotator Note**: *\"{fn['human_note']}\"*")
+            md_lines.append(
+                f"#### Model Rank #{fn['rank']} — `{fn['resume_id']}` (Human Label: {fn['label']}/3)"
+            )
+            md_lines.append(
+                f"- **Final Score**: `{fn['final_score']:.4f}` (TF-IDF: `{fn['tfidf_score']:.4f}`, Skills: `{fn['skill_score']:.4f}`, Experience: `{fn['experience_score']:.4f}` [{fn['candidate_years']} yrs vs {fn['required_years']} req])"
+            )
+            md_lines.append(
+                f"- **Matched Skills**: {', '.join(fn['matched_skills']) if fn['matched_skills'] else 'None'}"
+            )
+            md_lines.append(
+                f"- **Missing Skills**: {', '.join(fn['missing_skills']) if fn['missing_skills'] else 'None'}"
+            )
+            md_lines.append(f'- **Annotator Note**: *"{fn["human_note"]}"*')
             md_lines.append("")
 
         md_lines.append("---")

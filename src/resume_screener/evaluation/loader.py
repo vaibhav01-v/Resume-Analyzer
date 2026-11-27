@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Dict, Tuple, Union
 
 
 def load_ground_truth_labels(
@@ -44,7 +44,9 @@ def load_ground_truth_labels(
     resumes_dir = proc_dir / "resumes"
     jds_dir = proc_dir / "jds"
 
-    existing_resume_ids = {p.stem for p in resumes_dir.glob("*.txt")} if resumes_dir.exists() else set()
+    existing_resume_ids = (
+        {p.stem for p in resumes_dir.glob("*.txt")} if resumes_dir.exists() else set()
+    )
     existing_jd_ids = {p.stem for p in jds_dir.glob("*.txt")} if jds_dir.exists() else set()
 
     labels_by_jd: Dict[str, Dict[str, int]] = {}
@@ -55,7 +57,9 @@ def load_ground_truth_labels(
         reader = csv.DictReader(f)
         required_cols = {"jd_id", "resume_id", "relevance"}
         if not required_cols.issubset(set(reader.fieldnames or [])):
-            raise ValueError(f"Labels file missing required columns: {required_cols - set(reader.fieldnames or [])}")
+            raise ValueError(
+                f"Labels file missing required columns: {required_cols - set(reader.fieldnames or [])}"
+            )
 
         for row_idx, row in enumerate(reader, 1):
             total_rows += 1
@@ -73,12 +77,18 @@ def load_ground_truth_labels(
                 raise ValueError(f"Invalid non-integer relevance '{rel_str}' on row {row_idx}")
 
             if rel not in {0, 1, 2, 3}:
-                raise ValueError(f"Relevance value {rel} outside valid domain [0, 3] on row {row_idx}")
+                raise ValueError(
+                    f"Relevance value {rel} outside valid domain [0, 3] on row {row_idx}"
+                )
 
             if existing_jd_ids and jd_id not in existing_jd_ids:
-                raise ValueError(f"Referenced jd_id '{jd_id}' not found in processed JDs: {existing_jd_ids}")
+                raise ValueError(
+                    f"Referenced jd_id '{jd_id}' not found in processed JDs: {existing_jd_ids}"
+                )
             if existing_resume_ids and resume_id not in existing_resume_ids:
-                raise ValueError(f"Referenced resume_id '{resume_id}' not found in processed resumes: {existing_resume_ids}")
+                raise ValueError(
+                    f"Referenced resume_id '{resume_id}' not found in processed resumes: {existing_resume_ids}"
+                )
 
             if jd_id not in labels_by_jd:
                 labels_by_jd[jd_id] = {}
@@ -86,12 +96,18 @@ def load_ground_truth_labels(
             notes_by_pair[(jd_id, resume_id)] = note
 
     if total_rows != 90:
-        raise ValueError(f"Ground-truth dataset must contain exactly 90 labeled pairs, but found {total_rows}")
+        raise ValueError(
+            f"Ground-truth dataset must contain exactly 90 labeled pairs, but found {total_rows}"
+        )
 
     if verbose:
-        print(f"\nLoaded {total_rows} validated ground-truth labels across {len(labels_by_jd)} JDs from: {path}")
+        print(
+            f"\nLoaded {total_rows} validated ground-truth labels across {len(labels_by_jd)} JDs from: {path}"
+        )
         print("-" * 75)
-        print(f"{'JD Identifier':<30} {'Count 0':<10} {'Count 1':<10} {'Count 2':<10} {'Count 3':<10}")
+        print(
+            f"{'JD Identifier':<30} {'Count 0':<10} {'Count 1':<10} {'Count 2':<10} {'Count 3':<10}"
+        )
         print("-" * 75)
         for jd_id, rels in sorted(labels_by_jd.items()):
             counts = Counter(rels.values())
@@ -100,15 +116,21 @@ def load_ground_truth_labels(
 
             # Quality distribution warnings
             if c3 < 2:
-                print(f"  [WARNING] JD '{jd_id}' has scarce high-relevance candidates (count of 3s = {c3})!")
+                print(
+                    f"  [WARNING] JD '{jd_id}' has scarce high-relevance candidates (count of 3s = {c3})!"
+                )
             if c0 < 5:
-                print(f"  [WARNING] JD '{jd_id}' has scarce non-relevant negative examples (count of 0s = {c0})!")
+                print(
+                    f"  [WARNING] JD '{jd_id}' has scarce non-relevant negative examples (count of 0s = {c0})!"
+                )
         print("-" * 75 + "\n")
 
     return labels_by_jd
 
 
-def load_human_notes(labels_path: Union[str, Path] = "data/labeled/labels.csv") -> Dict[Tuple[str, str], str]:
+def load_human_notes(
+    labels_path: Union[str, Path] = "data/labeled/labels.csv",
+) -> Dict[Tuple[str, str], str]:
     """Load annotation notes indexed by (jd_id, resume_id)."""
     path = Path(labels_path)
     if not path.is_file():

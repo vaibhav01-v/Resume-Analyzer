@@ -1,6 +1,7 @@
 """Unit tests for document ingestion and text extraction."""
 
 from pathlib import Path
+
 import pytest
 
 from resume_screener.ingestion.exceptions import ResumeParseError

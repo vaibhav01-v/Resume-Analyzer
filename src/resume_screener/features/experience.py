@@ -17,15 +17,34 @@ LIMITATIONS & EDGE-CASE ASSUMPTIONS:
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from resume_screener.utils.config_loader import load_yaml_config
 
 MONTH_NAMES = {
-    "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
-    "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7,
-    "aug": 8, "august": 8, "sep": 9, "september": 9, "oct": 10, "october": 10,
-    "nov": 11, "november": 11, "dec": 12, "december": 12,
+    "jan": 1,
+    "january": 1,
+    "feb": 2,
+    "february": 2,
+    "mar": 3,
+    "march": 3,
+    "apr": 4,
+    "april": 4,
+    "may": 5,
+    "jun": 6,
+    "june": 6,
+    "jul": 7,
+    "july": 7,
+    "aug": 8,
+    "august": 8,
+    "sep": 9,
+    "september": 9,
+    "oct": 10,
+    "october": 10,
+    "nov": 11,
+    "november": 11,
+    "dec": 12,
+    "december": 12,
 }
 
 
@@ -90,12 +109,16 @@ def extract_resume_years(raw_text: str, config: Optional[Dict[str, Any]] = None)
     ]
     for fp in fresher_patterns:
         if re.search(fp, text_lower):
-            explicit_tenure = re.findall(r"\b([1-9]\d*(?:\.\d+)?)\+?\s*(?:years?|yrs?)\b", text_lower)
+            explicit_tenure = re.findall(
+                r"\b([1-9]\d*(?:\.\d+)?)\+?\s*(?:years?|yrs?)\b", text_lower
+            )
             if not explicit_tenure:
                 return 0.0
 
     # 2. Check for range mentions like '3-5 years', '1 to 2 yrs' (use lower bound)
-    range_match = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\+?\s*(?:years?|yrs?)\b", text_lower)
+    range_match = re.search(
+        r"\b(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\+?\s*(?:years?|yrs?)\b", text_lower
+    )
     if range_match:
         return float(range_match.group(1))
 
@@ -150,7 +173,9 @@ def extract_jd_min_years(jd_text: str) -> float:
         return float(range_match.group(1))
 
     # '3+ years', 'minimum 2 years'
-    match = re.search(r"(?:minimum\s+|at\s+least\s+)?(\d+(?:\.\d+)?)\+?\s*(?:years?|yrs?)", text_lower)
+    match = re.search(
+        r"(?:minimum\s+|at\s+least\s+)?(\d+(?:\.\d+)?)\+?\s*(?:years?|yrs?)", text_lower
+    )
     if match:
         return float(match.group(1))
 

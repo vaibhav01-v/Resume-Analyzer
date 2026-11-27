@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Dict
+
 from resume_screener.matching.scorer import (
-    ScoringResult,
-    rank_hybrid,
     validate_scoring_weights,
 )
 

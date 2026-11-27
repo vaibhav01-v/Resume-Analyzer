@@ -4,11 +4,14 @@
 3. Sends POST /rank to FastAPI server with same JD and 10 resumes
 4. Compares the resulting order and scores
 """
+
 import sys
 from pathlib import Path
+
 import httpx
 
 SERVER_URL = "http://127.0.0.1:8000"
+
 
 def verify():
     # 1. Health check
@@ -31,7 +34,11 @@ def verify():
 
     # Pick 10 resumes
     raw_dir = Path("data/raw")
-    resume_files = sorted(list(raw_dir.glob("resume_*.pdf")) + list(raw_dir.glob("resume_*.docx")) + list(raw_dir.glob("resume_*.txt")))[:10]
+    resume_files = sorted(
+        list(raw_dir.glob("resume_*.pdf"))
+        + list(raw_dir.glob("resume_*.docx"))
+        + list(raw_dir.glob("resume_*.txt"))
+    )[:10]
     print(f"\n--- 2. Sending POST /rank with {len(resume_files)} resumes ---")
     print("Files:", [rf.name for rf in resume_files])
 
@@ -40,14 +47,16 @@ def verify():
     for rf in resume_files:
         h = open(rf, "rb")
         open_handles.append(h)
-        mime = "application/pdf" if rf.suffix == ".pdf" else "application/vnd.openxmlformats-officedocument.wordprocessingml.document" if rf.suffix == ".docx" else "text/plain"
+        mime = (
+            "application/pdf"
+            if rf.suffix == ".pdf"
+            else "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            if rf.suffix == ".docx"
+            else "text/plain"
+        )
         files.append(("resumes", (rf.name, h, mime)))
 
-    data = {
-        "jd_text": jd_text,
-        "method": "hybrid",
-        "top_k": 10
-    }
+    data = {"jd_text": jd_text, "method": "hybrid", "top_k": 10}
 
     try:
         with httpx.Client(timeout=30.0) as client:
@@ -66,18 +75,20 @@ def verify():
 
     print("\nAPI Ranking Results:")
     for r in api_data["results"]:
-        print(f"Rank {r['rank']}: {r['resume_id']} | Final: {r['final_score']:.4f} (TF-IDF: {r['tfidf_score']:.4f}, Skill: {r['skill_score']:.4f}, Exp: {r['experience_score']:.4f})")
+        print(
+            f"Rank {r['rank']}: {r['resume_id']} | Final: {r['final_score']:.4f} (TF-IDF: {r['tfidf_score']:.4f}, Skill: {r['skill_score']:.4f}, Exp: {r['experience_score']:.4f})"
+        )
 
     # 3. Compute baseline ranking via src directly (same as main.py)
     print("\n--- 3. Running direct Python pipeline ranking (same logic as main.py) ---")
     from resume_screener.ingestion.parser import extract_text
-    from resume_screener.preprocessing.cleaner import preprocess_document
     from resume_screener.matching.scorer import rank_hybrid
+    from resume_screener.preprocessing.cleaner import preprocess_document
     from resume_screener.utils.config_loader import load_yaml_config
 
     cfg = load_yaml_config("configs/config.yaml")
     clean_jd, _ = preprocess_document(jd_text, config=cfg)
-    
+
     clean_resumes = {}
     raw_resumes = {}
     for rf in resume_files:
@@ -86,12 +97,16 @@ def verify():
         cln, _ = preprocess_document(raw_txt, config=cfg)
         clean_resumes[rf.name] = cln
 
-    direct_results = rank_hybrid(clean_jd, clean_resumes, raw_resumes=raw_resumes, raw_jd_text=jd_text, config=cfg)
+    direct_results = rank_hybrid(
+        clean_jd, clean_resumes, raw_resumes=raw_resumes, raw_jd_text=jd_text, config=cfg
+    )
     direct_order = [r.resume_id for r in direct_results[:10]]
 
     print("\nDirect Pipeline Results:")
     for rank_idx, r in enumerate(direct_results[:10], start=1):
-        print(f"Rank {rank_idx}: {r.resume_id} | Final: {r.final_score:.4f} (TF-IDF: {r.tfidf_score:.4f}, Skill: {r.skill_score:.4f}, Exp: {r.experience_score:.4f})")
+        print(
+            f"Rank {rank_idx}: {r.resume_id} | Final: {r.final_score:.4f} (TF-IDF: {r.tfidf_score:.4f}, Skill: {r.skill_score:.4f}, Exp: {r.experience_score:.4f})"
+        )
 
     print("\n--- 4. Comparison Check ---")
     print(f"API order:    {api_order}")
@@ -101,8 +116,14 @@ def verify():
     else:
         print("DIFFERENCE DETECTED: checking score deltas...")
         for r_id in api_order:
-            diff = abs(api_scores[r_id] - next(dr.final_score for dr in direct_results if dr.resume_id == r_id))
-            print(f"  {r_id}: API={api_scores[r_id]:.4f}, Direct={next(dr.final_score for dr in direct_results if dr.resume_id == r_id):.4f}, diff={diff:.6f}")
+            diff = abs(
+                api_scores[r_id]
+                - next(dr.final_score for dr in direct_results if dr.resume_id == r_id)
+            )
+            print(
+                f"  {r_id}: API={api_scores[r_id]:.4f}, Direct={next(dr.final_score for dr in direct_results if dr.resume_id == r_id):.4f}, diff={diff:.6f}"
+            )
+
 
 if __name__ == "__main__":
     verify()

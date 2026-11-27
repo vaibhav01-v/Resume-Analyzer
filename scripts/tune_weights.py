@@ -15,9 +15,10 @@ Outputs:
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 from typing import Any, Dict, List, Tuple
+
 import numpy as np
 
 # Add src to sys.path
@@ -121,12 +122,18 @@ def main() -> int:
         p = Path("data/sample_jds") / f"{jd_id}.txt"
         raw_jds[jd_id] = extract_text(p) if p.exists() else clean_jds[jd_id]
 
-    print(f"\n=========================================================================================")
+    print(
+        "\n========================================================================================="
+    )
     print(f"  WEIGHT TUNING: GRID SEARCH (TUNE HALF ONLY, N = {len(tune_ids)} Resumes / JD)")
-    print(f"=========================================================================================")
+    print(
+        "========================================================================================="
+    )
 
     grid = generate_weight_grid(step=0.05)
-    print(f"Evaluating {len(grid)} candidate weight triples (step = 0.05, constraint w1+w2+w3=1.0)...")
+    print(
+        f"Evaluating {len(grid)} candidate weight triples (step = 0.05, constraint w1+w2+w3=1.0)..."
+    )
 
     search_records: List[Dict[str, Any]] = []
 
@@ -141,15 +148,17 @@ def main() -> int:
             raw_jds=raw_jds,
             config=config,
         )
-        search_records.append({
-            "w1_tfidf": w1,
-            "w2_skills": w2,
-            "w3_experience": w3,
-            "mean_ndcg@10": res["mean_ndcg@10"],
-            "mean_p@5": res["mean_p@5"],
-            "mean_p@10": res["mean_p@10"],
-            "mean_spearman": res["mean_spearman"],
-        })
+        search_records.append(
+            {
+                "w1_tfidf": w1,
+                "w2_skills": w2,
+                "w3_experience": w3,
+                "mean_ndcg@10": res["mean_ndcg@10"],
+                "mean_p@5": res["mean_p@5"],
+                "mean_p@10": res["mean_p@10"],
+                "mean_spearman": res["mean_spearman"],
+            }
+        )
 
     # Sort descending by primary objective: mean NDCG@10 (tie-break by mean_spearman, mean_p@5)
     search_records.sort(
@@ -159,15 +168,21 @@ def main() -> int:
 
     print("\nTop 5 Weight Combinations on TUNE Half:")
     print("-" * 80)
-    print(f"{'Rank':<6} {'w1 (TF-IDF)':<14} {'w2 (Skills)':<14} {'w3 (Exp)':<12} {'NDCG@10':<12} {'Spearman':<10} {'P@5':<8}")
+    print(
+        f"{'Rank':<6} {'w1 (TF-IDF)':<14} {'w2 (Skills)':<14} {'w3 (Exp)':<12} {'NDCG@10':<12} {'Spearman':<10} {'P@5':<8}"
+    )
     print("-" * 80)
     for rank_idx, r in enumerate(search_records[:5], 1):
-        print(f"{rank_idx:<6} {r['w1_tfidf']:<14.2f} {r['w2_skills']:<14.2f} {r['w3_experience']:<12.2f} {r['mean_ndcg@10']:<12.4f} {r['mean_spearman']:<10.4f} {r['mean_p@5']:<8.4f}")
+        print(
+            f"{rank_idx:<6} {r['w1_tfidf']:<14.2f} {r['w2_skills']:<14.2f} {r['w3_experience']:<12.2f} {r['mean_ndcg@10']:<12.4f} {r['mean_spearman']:<10.4f} {r['mean_p@5']:<8.4f}"
+        )
     print("-" * 80)
 
     chosen = search_records[0]
     chosen_weights = (chosen["w1_tfidf"], chosen["w2_skills"], chosen["w3_experience"])
-    print(f"\nChosen Weights from Tune Split: w1={chosen['w1_tfidf']}, w2={chosen['w2_skills']}, w3={chosen['w3_experience']} (Tune NDCG@10 = {chosen['mean_ndcg@10']})")
+    print(
+        f"\nChosen Weights from Tune Split: w1={chosen['w1_tfidf']}, w2={chosen['w2_skills']}, w3={chosen['w3_experience']} (Tune NDCG@10 = {chosen['mean_ndcg@10']})"
+    )
 
     # Save to results/tuned_weights.json (DO NOT OVERWRITE configs/config.yaml)
     results_dir = Path("results")
@@ -188,9 +203,15 @@ def main() -> int:
     print(f"Saved optimal weight specifications to: {out_json}")
 
     # One-way evaluation on held-out TEST set
-    print(f"\n=========================================================================================")
-    print(f"  HELD-OUT TEST EVALUATION: CHOSEN WEIGHTS vs BASELINE (N = {len(test_ids)} Resumes / JD)")
-    print(f"=========================================================================================")
+    print(
+        "\n========================================================================================="
+    )
+    print(
+        f"  HELD-OUT TEST EVALUATION: CHOSEN WEIGHTS vs BASELINE (N = {len(test_ids)} Resumes / JD)"
+    )
+    print(
+        "========================================================================================="
+    )
 
     baseline_weights = (0.50, 0.35, 0.15)
     test_baseline = evaluate_weights_on_subset(
@@ -215,10 +236,16 @@ def main() -> int:
         config=config,
     )
 
-    print(f"{'Configuration':<25} {'Weights (w1/w2/w3)':<22} {'NDCG@10':<12} {'Spearman':<12} {'P@5':<10}")
+    print(
+        f"{'Configuration':<25} {'Weights (w1/w2/w3)':<22} {'NDCG@10':<12} {'Spearman':<12} {'P@5':<10}"
+    )
     print("-" * 80)
-    print(f"{'Original Baseline':<25} {'0.50 / 0.35 / 0.15':<22} {test_baseline['mean_ndcg@10']:<12.4f} {test_baseline['mean_spearman']:<12.4f} {test_baseline['mean_p@5']:<10.4f}")
-    print(f"{'Tuned (from Tune half)':<25} {f'{chosen_weights[0]} / {chosen_weights[1]} / {chosen_weights[2]}':<22} {test_tuned['mean_ndcg@10']:<12.4f} {test_tuned['mean_spearman']:<12.4f} {test_tuned['mean_p@5']:<10.4f}")
+    print(
+        f"{'Original Baseline':<25} {'0.50 / 0.35 / 0.15':<22} {test_baseline['mean_ndcg@10']:<12.4f} {test_baseline['mean_spearman']:<12.4f} {test_baseline['mean_p@5']:<10.4f}"
+    )
+    print(
+        f"{'Tuned (from Tune half)':<25} {f'{chosen_weights[0]} / {chosen_weights[1]} / {chosen_weights[2]}':<22} {test_tuned['mean_ndcg@10']:<12.4f} {test_tuned['mean_spearman']:<12.4f} {test_tuned['mean_p@5']:<10.4f}"
+    )
     print("-" * 80)
 
     # Generalization / Overfitting check
@@ -226,9 +253,13 @@ def main() -> int:
     test_ndcg = test_tuned["mean_ndcg@10"]
     delta_ndcg = tune_ndcg - test_ndcg
 
-    print(f"Generalization Gap: Tune NDCG ({tune_ndcg:.4f}) - Test NDCG ({test_ndcg:.4f}) = {delta_ndcg:+.4f}")
+    print(
+        f"Generalization Gap: Tune NDCG ({tune_ndcg:.4f}) - Test NDCG ({test_ndcg:.4f}) = {delta_ndcg:+.4f}"
+    )
     if delta_ndcg > 0.10:
-        print("  [WARNING] Test set performance is substantially lower than Tune set (>0.10 drop) — potential overfitting to tune sample!")
+        print(
+            "  [WARNING] Test set performance is substantially lower than Tune set (>0.10 drop) — potential overfitting to tune sample!"
+        )
     else:
         print("  [OK] Generalization gap is within expected boundaries for small sample N=15.")
 

@@ -1,12 +1,9 @@
 """Unit tests for experience parsing, tenure extraction, and fit scoring."""
 
 from resume_screener.features.experience import (
-    compute_experience_score,
     experience_score,
     extract_jd_min_years,
-    extract_required_years_from_jd,
     extract_resume_years,
-    extract_years_of_experience,
 )
 
 
@@ -39,6 +36,7 @@ def test_date_range_parsing() -> None:
 def test_merge_overlapping_date_intervals() -> None:
     """Verify that overlapping concurrent roles are merged and not double-counted."""
     from resume_screener.features.experience import merge_date_intervals
+
     intervals = [(2018, 2021), (2020, 2023), (2024, 2026)]
     merged = merge_date_intervals(intervals)
     assert merged == [(2018, 2023), (2024, 2026)]

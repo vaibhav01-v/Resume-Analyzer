@@ -17,7 +17,6 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
-
 PROFILES: List[Dict[str, Any]] = [
     # 1-8: Data Science & ML Profiles
     {
@@ -30,12 +29,22 @@ PROFILES: List[Dict[str, Any]] = [
         "experience_years": 6.0,
         "tricky_case": "Senior DS using synonym 'ML' and 'scikit-learn'",
         "summary": "Senior Data Scientist with 6 years experience architecting ML models and NLP pipelines for predictive intelligence.",
-        "skills": ["Python", "ML", "scikit-learn", "SQL", "Statistics", "NLP", "Pandas", "Git", "Docker"],
+        "skills": [
+            "Python",
+            "ML",
+            "scikit-learn",
+            "SQL",
+            "Statistics",
+            "NLP",
+            "Pandas",
+            "Git",
+            "Docker",
+        ],
         "experience": [
             "Senior Data Scientist | DataNova Labs (2021 - Present): Led ML pipeline development using Python, scikit-learn, and SQL. Deployed NLP topic modeling and classification services on Docker.",
-            "Data Scientist | Insight Analytics (2018 - 2021): Conducted exploratory data analysis, statistical hypothesis testing, and built regression models for customer retention forecasting."
+            "Data Scientist | Insight Analytics (2018 - 2021): Conducted exploratory data analysis, statistical hypothesis testing, and built regression models for customer retention forecasting.",
         ],
-        "education": "M.S. in Computer Science, State University, 2018."
+        "education": "M.S. in Computer Science, State University, 2018.",
     },
     {
         "id": "resume_02",
@@ -47,11 +56,19 @@ PROFILES: List[Dict[str, Any]] = [
         "experience_years": 3.0,
         "tricky_case": "Uses full phrases 'machine learning' and 'natural language processing'",
         "summary": "Data Scientist specializing in machine learning, natural language processing, and statistical analytics across relational databases.",
-        "skills": ["Python", "Machine Learning", "Natural Language Processing", "SQL", "Scikit-Learn", "Numpy", "PostgreSQL"],
+        "skills": [
+            "Python",
+            "Machine Learning",
+            "Natural Language Processing",
+            "SQL",
+            "Scikit-Learn",
+            "Numpy",
+            "PostgreSQL",
+        ],
         "experience": [
             "Data Scientist | Predictive Solutions (2021 - Present): Developed end-to-end machine learning pipelines. Applied natural language processing techniques including TF-IDF and tokenization for sentiment classification. Engineered complex SQL queries."
         ],
-        "education": "B.S. in Statistics and Machine Learning, Tech Institute, 2021."
+        "education": "B.S. in Statistics and Machine Learning, Tech Institute, 2021.",
     },
     {
         "id": "resume_03",
@@ -67,7 +84,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Associate ML Engineer | Algorithmic Labs (2023 - Present): Benchmarked classification algorithms in python with scikit-learn. Optimized data extraction routines using SQL and maintained legacy c++ simulation scripts."
         ],
-        "education": "B.S. in Computer Science, Metro University, 2023."
+        "education": "B.S. in Computer Science, Metro University, 2023.",
     },
     {
         "id": "resume_04",
@@ -82,9 +99,9 @@ PROFILES: List[Dict[str, Any]] = [
         "skills": ["Python", "Machine Learning", "scikit-learn", "SQL", "Pandas", "Numpy", "Git"],
         "experience": [
             "Academic Capstone Project | University (2023 - 2024): Built an automated resume categorization system using scikit-learn, TF-IDF vectorization, and Python.",
-            "Data Science Research Intern | Campus Lab (Summer 2023): Cleaned datasets and extracted statistical distributions using SQL and Pandas."
+            "Data Science Research Intern | Campus Lab (Summer 2023): Cleaned datasets and extracted statistical distributions using SQL and Pandas.",
         ],
-        "education": "B.S. in Data Science, Central University, 2024."
+        "education": "B.S. in Data Science, Central University, 2024.",
     },
     {
         "id": "resume_05",
@@ -100,7 +117,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Data Scientist | Nexus Analytics (2020 - Present): Designed and deployed predictive algorithms in Python. Evaluated statistical significance and developed text classifiers using scikit-learn and NLP methodologies."
         ],
-        "education": "M.S. in Applied Statistics, Coastline College, 2020."
+        "education": "M.S. in Applied Statistics, Coastline College, 2020.",
     },
     {
         "id": "resume_06",
@@ -112,12 +129,23 @@ PROFILES: List[Dict[str, Any]] = [
         "experience_years": 8.0,
         "tricky_case": "Senior Lead (8+ yrs) exceeding all JD requirements",
         "summary": "Lead Data Scientist with 8 years of proven track record leading machine learning, statistical modeling, and NLP initiatives.",
-        "skills": ["Python", "Machine Learning", "NLP", "scikit-learn", "SQL", "Statistics", "Docker", "Git", "PyTorch", "PostgreSQL"],
+        "skills": [
+            "Python",
+            "Machine Learning",
+            "NLP",
+            "scikit-learn",
+            "SQL",
+            "Statistics",
+            "Docker",
+            "Git",
+            "PyTorch",
+            "PostgreSQL",
+        ],
         "experience": [
             "Lead Data Scientist | Enterprise AI Corp (2020 - Present): Directing team of 6 engineers. Scaled production machine learning and NLP pipelines using Python, scikit-learn, and Docker.",
-            "Senior Data Scientist | CloudMetrics (2016 - 2020): Built classification and regression models in Python; designed analytical SQL queries and conducted A/B testing statistical analyses."
+            "Senior Data Scientist | CloudMetrics (2016 - 2020): Built classification and regression models in Python; designed analytical SQL queries and conducted A/B testing statistical analyses.",
         ],
-        "education": "Ph.D. in Computer Science, Northern University, 2016."
+        "education": "Ph.D. in Computer Science, Northern University, 2016.",
     },
     {
         "id": "resume_07",
@@ -129,11 +157,24 @@ PROFILES: List[Dict[str, Any]] = [
         "experience_years": 1.0,
         "tricky_case": "Keyword-stuffed resume: lists 35+ technologies with minimal real project depth",
         "summary": "AI enthusiast with exposure to Python, Machine Learning, Deep Learning, NLP, TF-IDF, scikit-learn, PyTorch, TensorFlow, Keras, SQL, PostgreSQL, MySQL, Docker, Kubernetes, AWS, Azure, GCP, Spark, Hadoop, Kafka, C++, Java, Node.js, React, Tableau, Power BI, Excel, Pandas, Numpy, Git, CI/CD, Linux, Agile.",
-        "skills": ["Python", "Machine Learning", "NLP", "scikit-learn", "SQL", "Docker", "PyTorch", "TensorFlow", "Kubernetes", "AWS", "c++", "node.js"],
+        "skills": [
+            "Python",
+            "Machine Learning",
+            "NLP",
+            "scikit-learn",
+            "SQL",
+            "Docker",
+            "PyTorch",
+            "TensorFlow",
+            "Kubernetes",
+            "AWS",
+            "c++",
+            "node.js",
+        ],
         "experience": [
             "Junior Data Assistant | Global Services (2023 - Present): Updated Excel spreadsheets and shadowed senior engineers working with Python and SQL."
         ],
-        "education": "B.A. in General Studies, City College, 2023."
+        "education": "B.A. in General Studies, City College, 2023.",
     },
     {
         "id": "resume_08",
@@ -145,13 +186,21 @@ PROFILES: List[Dict[str, Any]] = [
         "experience_years": 2.5,
         "tricky_case": "Uses synonym 'Postgres' instead of 'PostgreSQL'",
         "summary": "Data Scientist with 2.5 years of experience building statistical models, NLP classifiers, and database queries in Postgres.",
-        "skills": ["Python", "scikit-learn", "Machine Learning", "NLP", "Postgres", "SQL", "Statistics", "Git"],
+        "skills": [
+            "Python",
+            "scikit-learn",
+            "Machine Learning",
+            "NLP",
+            "Postgres",
+            "SQL",
+            "Statistics",
+            "Git",
+        ],
         "experience": [
             "Data Scientist | FinTech Dynamics (2022 - Present): Constructed fraud detection pipelines in Python using scikit-learn. Wrote complex queries against Postgres relational instances. Analyzed textual customer tickets using TF-IDF and NLP."
         ],
-        "education": "B.S. in Applied Mathematics, Eastern University, 2022."
+        "education": "B.S. in Applied Mathematics, Eastern University, 2022.",
     },
-
     # 9-16: Backend Developer Profiles
     {
         "id": "resume_09",
@@ -163,12 +212,22 @@ PROFILES: List[Dict[str, Any]] = [
         "experience_years": 7.0,
         "tricky_case": "Technical tokens: node.js, .net, c#, docker",
         "summary": "Senior Backend Architect with 7 years experience designing resilient REST APIs using node.js, c#, and python with docker.",
-        "skills": ["Python", "node.js", "c#", ".net", "Docker", "Git", "REST APIs", "SQL", "PostgreSQL"],
+        "skills": [
+            "Python",
+            "node.js",
+            "c#",
+            ".net",
+            "Docker",
+            "Git",
+            "REST APIs",
+            "SQL",
+            "PostgreSQL",
+        ],
         "experience": [
             "Senior Backend Engineer | CloudScale Systems (2020 - Present): Designed microservices in node.js and Python. Standardized Docker deployment pipelines and managed PostgreSQL transactional databases.",
-            "Software Developer | Enterprise Integrations (2017 - 2020): Developed enterprise REST APIs utilizing c# and .net with SQL Server databases."
+            "Software Developer | Enterprise Integrations (2017 - 2020): Developed enterprise REST APIs utilizing c# and .net with SQL Server databases.",
         ],
-        "education": "B.S. in Computer Engineering, Tech State, 2017."
+        "education": "B.S. in Computer Engineering, Tech State, 2017.",
     },
     {
         "id": "resume_10",
@@ -184,7 +243,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Backend Developer | Streamline API Co (2021 - Present): Developed asynchronous RESTful APIs using Python and FastAPI. Containerized environments with Docker and maintained relational schemas in Postgres."
         ],
-        "education": "B.S. in Computer Science, Western College, 2021."
+        "education": "B.S. in Computer Science, Western College, 2021.",
     },
     {
         "id": "resume_11",
@@ -200,7 +259,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Junior Backend Developer | WebMatrix (2022 - Present): Maintained REST APIs built on node.js and JS. Wrote MySQL queries and automated integration testing with Git."
         ],
-        "education": "B.Tech in Information Technology, National Institute, 2022."
+        "education": "B.Tech in Information Technology, National Institute, 2022.",
     },
     {
         "id": "resume_12",
@@ -216,7 +275,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Backend Engineer | HighSpeed Networks (2020 - Present): Engineered core services with c++ and Python FastAPI. Managed Docker containers and normalized PostgreSQL schemas."
         ],
-        "education": "B.S. in Software Engineering, Polytechnic University, 2020."
+        "education": "B.S. in Software Engineering, Polytechnic University, 2020.",
     },
     {
         "id": "resume_13",
@@ -231,9 +290,9 @@ PROFILES: List[Dict[str, Any]] = [
         "skills": ["Python", "Django", "REST APIs", "SQL", "PostgreSQL", "Git", "Docker"],
         "experience": [
             "Senior Capstone Project | University (2023 - 2024): Designed an e-commerce backend service with Python and Django REST framework backed by PostgreSQL.",
-            "Backend Intern | Local Startup (Summer 2023): Assisted in Dockerizing backend microservices and creating unit tests."
+            "Backend Intern | Local Startup (Summer 2023): Assisted in Dockerizing backend microservices and creating unit tests.",
         ],
-        "education": "B.S. in Computer Science, State College, 2024."
+        "education": "B.S. in Computer Science, State College, 2024.",
     },
     {
         "id": "resume_14",
@@ -248,9 +307,9 @@ PROFILES: List[Dict[str, Any]] = [
         "skills": ["Python", "Node.js", "REST APIs", "SQL", "PostgreSQL", "Docker", "Git"],
         "experience": [
             "Principal Architect | Apex Enterprise (2018 - Present): Led backend modernization converting monolithic systems into Dockerized Python REST microservices.",
-            "Senior Backend Engineer | DataBridge (2015 - 2018): Developed database-heavy services with Python, Node.js, and SQL."
+            "Senior Backend Engineer | DataBridge (2015 - 2018): Developed database-heavy services with Python, Node.js, and SQL.",
         ],
-        "education": "M.S. in Computer Science, Institute of Technology, 2015."
+        "education": "M.S. in Computer Science, Institute of Technology, 2015.",
     },
     {
         "id": "resume_15",
@@ -266,7 +325,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Junior Backend Developer | SimpleCloud (2023 - Present): Wrote modular REST API endpoints in Python with Flask. Handled SQL schema migrations and Git repositories."
         ],
-        "education": "B.S. in Information Systems, City University, 2023."
+        "education": "B.S. in Information Systems, City University, 2023.",
     },
     {
         "id": "resume_16",
@@ -281,11 +340,10 @@ PROFILES: List[Dict[str, Any]] = [
         "skills": ["Python", "FastAPI", "SQL", "Docker", "Git", "REST APIs", "PostgreSQL"],
         "experience": [
             "Backend Engineer | FinTech Core (2022 - Present): Developed Python FastAPI services and connected relational PostgreSQL databases with Docker.",
-            "QA Automation Engineer | QualityFirst (2021 - 2022): Built automated test scripts using Python and Git."
+            "QA Automation Engineer | QualityFirst (2021 - 2022): Built automated test scripts using Python and Git.",
         ],
-        "education": "B.S. in Electrical Engineering, Federal University, 2021."
+        "education": "B.S. in Electrical Engineering, Federal University, 2021.",
     },
-
     # 17-22: Data Analyst Profiles
     {
         "id": "resume_17",
@@ -300,9 +358,9 @@ PROFILES: List[Dict[str, Any]] = [
         "skills": ["SQL", "Power BI", "Tableau", "Excel", "Statistics", "Reporting", "PostgreSQL"],
         "experience": [
             "Senior Data Analyst | Retail Insights (2020 - Present): Designed executive KPI dashboards in Power BI and Tableau. Authored advanced SQL window functions across PostgreSQL databases.",
-            "Business Data Analyst | MarketTrends (2018 - 2020): Performed statistical cohort analysis and automated financial Excel reporting."
+            "Business Data Analyst | MarketTrends (2018 - 2020): Performed statistical cohort analysis and automated financial Excel reporting.",
         ],
-        "education": "B.S. in Economics & Business Analytics, State University, 2018."
+        "education": "B.S. in Economics & Business Analytics, State University, 2018.",
     },
     {
         "id": "resume_18",
@@ -318,7 +376,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Data Analyst | Global Logistics (2021 - Present): Built operational Tableau dashboards. Extracted complex relational data via SQL and created advanced Excel modeling worksheets."
         ],
-        "education": "B.S. in Information Systems, Coastal University, 2021."
+        "education": "B.S. in Information Systems, Coastal University, 2021.",
     },
     {
         "id": "resume_19",
@@ -334,7 +392,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Junior Analyst | Horizon Health (2022 - Present): Maintained clinical performance dashboards in Power BI. Queried SQL databases and produced weekly Excel variance summaries."
         ],
-        "education": "B.A. in Mathematics, Riverdale College, 2022."
+        "education": "B.A. in Mathematics, Riverdale College, 2022.",
     },
     {
         "id": "resume_20",
@@ -349,9 +407,9 @@ PROFILES: List[Dict[str, Any]] = [
         "skills": ["Excel", "Tableau", "SQL", "Statistics", "Reporting"],
         "experience": [
             "University Research Project (2023 - 2024): Conducted survey variance analysis using advanced Microsoft Excel and created Tableau dashboard stories.",
-            "Analytics Intern | Community Bank (Summer 2023): Formulated basic SQL queries to reconcile transactional ledgers."
+            "Analytics Intern | Community Bank (Summer 2023): Formulated basic SQL queries to reconcile transactional ledgers.",
         ],
-        "education": "B.S. in Finance & Analytics, Northern College, 2024."
+        "education": "B.S. in Finance & Analytics, Northern College, 2024.",
     },
     {
         "id": "resume_21",
@@ -367,7 +425,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Data Analyst | Prime Metrics (2020 - Present): Synthesized multi-source data utilizing SQL, published automated Power BI dashboards, and delivered statistical summaries."
         ],
-        "education": "B.S. in Business Administration, Metro State, 2020."
+        "education": "B.S. in Business Administration, Metro State, 2020.",
     },
     {
         "id": "resume_22",
@@ -382,11 +440,10 @@ PROFILES: List[Dict[str, Any]] = [
         "skills": ["SQL", "Power BI", "Excel", "Reporting", "Statistics", "PostgreSQL", "Tableau"],
         "experience": [
             "Lead BI Analyst | OmniCorp (2019 - Present): Architected enterprise Power BI reporting suites and standardized SQL analytical views across PostgreSQL warehouses.",
-            "Data Analyst | Strategic Insights (2016 - 2019): Maintained complex Excel financial models and built Tableau performance dashboards."
+            "Data Analyst | Strategic Insights (2016 - 2019): Maintained complex Excel financial models and built Tableau performance dashboards.",
         ],
-        "education": "B.S. in Computer Information Systems, Summit University, 2016."
+        "education": "B.S. in Computer Information Systems, Summit University, 2016.",
     },
-
     # 23-26: Frontend & Other Tech Overlaps
     {
         "id": "resume_23",
@@ -402,7 +459,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Frontend Developer | PixelCraft (2021 - Present): Developed user-facing SPAs with React and TypeScript. Interfaced with backend REST APIs and used Git for collaboration."
         ],
-        "education": "B.S. in Web Development, Oceanview Institute, 2021."
+        "education": "B.S. in Web Development, Oceanview Institute, 2021.",
     },
     {
         "id": "resume_24",
@@ -418,7 +475,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Senior Frontend Engineer | AppDesign Co (2019 - Present): Architected front-end applications in Vue.js and node.js tooling. Collaborated with backend API teams."
         ],
-        "education": "B.A. in Digital Arts & CS, Valley College, 2019."
+        "education": "B.A. in Digital Arts & CS, Valley College, 2019.",
     },
     {
         "id": "resume_25",
@@ -434,7 +491,7 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "Full Stack Developer | NexaWeb (2022 - Present): Built full-stack web applications connecting React frontends with Python FastAPI backend services and PostgreSQL databases."
         ],
-        "education": "B.S. in Computer Science, Lakeside University, 2022."
+        "education": "B.S. in Computer Science, Lakeside University, 2022.",
     },
     {
         "id": "resume_26",
@@ -450,9 +507,8 @@ PROFILES: List[Dict[str, Any]] = [
         "experience": [
             "UI/UX Designer | CreativeStudio (2021 - Present): Conducted user research, produced Figma prototypes, and wrote clean HTML/CSS stylesheets."
         ],
-        "education": "B.Des in Interaction Design, Design Academy, 2021."
+        "education": "B.Des in Interaction Design, Design Academy, 2021.",
     },
-
     # 27-30: Pure Mismatches
     {
         "id": "resume_27",
@@ -464,11 +520,18 @@ PROFILES: List[Dict[str, Any]] = [
         "experience_years": 5.0,
         "tricky_case": "Pure mismatch: Human Resources and Talent Acquisition",
         "summary": "Human Resources professional with 5 years experience managing employee onboarding, payroll, benefits, and corporate recruiting.",
-        "skills": ["Talent Acquisition", "Employee Relations", "Onboarding", "Payroll", "HRIS", "Performance Management"],
+        "skills": [
+            "Talent Acquisition",
+            "Employee Relations",
+            "Onboarding",
+            "Payroll",
+            "HRIS",
+            "Performance Management",
+        ],
         "experience": [
             "HR Manager | Apex Logistics (2019 - Present): Oversaw talent acquisition lifecycles, structured employee retention programs, and managed payroll processing."
         ],
-        "education": "B.A. in Human Resources Management, State University, 2019."
+        "education": "B.A. in Human Resources Management, State University, 2019.",
     },
     {
         "id": "resume_28",
@@ -480,11 +543,18 @@ PROFILES: List[Dict[str, Any]] = [
         "experience_years": 3.0,
         "tricky_case": "Pure mismatch: SEO, Content Marketing, and Social Media",
         "summary": "Digital Marketer with 3 years background executing SEO strategies, PPC campaigns on Google Ads, and social media brand growth.",
-        "skills": ["SEO", "Google Ads", "Content Marketing", "Copywriting", "Social Media", "Email Marketing"],
+        "skills": [
+            "SEO",
+            "Google Ads",
+            "Content Marketing",
+            "Copywriting",
+            "Social Media",
+            "Email Marketing",
+        ],
         "experience": [
             "Digital Marketer | GrowthAgency (2021 - Present): Managed Google Ads campaigns, optimized website organic SEO keyword rankings, and created marketing content."
         ],
-        "education": "B.A. in Marketing and Communications, City College, 2021."
+        "education": "B.A. in Marketing and Communications, City College, 2021.",
     },
     {
         "id": "resume_29",
@@ -496,11 +566,18 @@ PROFILES: List[Dict[str, Any]] = [
         "experience_years": 6.0,
         "tricky_case": "Pure mismatch: Enterprise B2B Sales and Contract Negotiation",
         "summary": "Sales Executive with 6 years experience closing enterprise software contracts, managing CRM pipelines, and exceeding revenue targets.",
-        "skills": ["B2B Sales", "Lead Generation", "Contract Negotiation", "CRM", "Salesforce", "Client Retention"],
+        "skills": [
+            "B2B Sales",
+            "Lead Generation",
+            "Contract Negotiation",
+            "CRM",
+            "Salesforce",
+            "Client Retention",
+        ],
         "experience": [
             "Account Executive | CloudSaaS Sales (2018 - Present): Exceeded annual sales quota by 125%, generated qualified inbound leads, and closed enterprise deals in Salesforce."
         ],
-        "education": "B.S. in Business Administration, Coastal College, 2018."
+        "education": "B.S. in Business Administration, Coastal College, 2018.",
     },
     {
         "id": "resume_30",
@@ -512,12 +589,18 @@ PROFILES: List[Dict[str, Any]] = [
         "experience_years": 8.0,
         "tricky_case": "Pure mismatch: Secondary Education and Physics Instruction",
         "summary": "Dedicated high school physics and general science educator with 8 years of classroom teaching and curriculum planning experience.",
-        "skills": ["Curriculum Development", "Classroom Management", "Lesson Planning", "Physics Instruction", "Student Mentorship"],
+        "skills": [
+            "Curriculum Development",
+            "Classroom Management",
+            "Lesson Planning",
+            "Physics Instruction",
+            "Student Mentorship",
+        ],
         "experience": [
             "High School Teacher | West Hills High (2016 - Present): Taught AP Physics and environmental science, developed laboratory experiments, and graded coursework."
         ],
-        "education": "M.Ed. in Secondary Education, Teachers College, 2016."
-    }
+        "education": "M.Ed. in Secondary Education, Teachers College, 2016.",
+    },
 ]
 
 
@@ -533,18 +616,22 @@ def generate_txt_resume(profile: Dict[str, Any], output_path: Path) -> None:
         "",
     ]
     if profile["skills"]:
-        lines.extend([
-            "TECHNICAL SKILLS",
-            ", ".join(profile["skills"]),
+        lines.extend(
+            [
+                "TECHNICAL SKILLS",
+                ", ".join(profile["skills"]),
+                "",
+            ]
+        )
+    lines.extend(
+        [
+            "PROFESSIONAL EXPERIENCE",
+            *profile["experience"],
             "",
-        ])
-    lines.extend([
-        "PROFESSIONAL EXPERIENCE",
-        *profile["experience"],
-        "",
-        "EDUCATION",
-        profile["education"],
-    ])
+            "EDUCATION",
+            profile["education"],
+        ]
+    )
     output_path.write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -553,7 +640,9 @@ def generate_docx_resume(profile: Dict[str, Any], output_path: Path) -> None:
     doc = Document()
     doc.add_heading(profile["name"], level=0)
     contact_p = doc.add_paragraph()
-    contact_p.add_run(f"Email: {profile['email']} | Phone: {profile['phone']}\nRole: {profile['role']}")
+    contact_p.add_run(
+        f"Email: {profile['email']} | Phone: {profile['phone']}\nRole: {profile['role']}"
+    )
 
     doc.add_heading("Professional Summary", level=1)
     doc.add_paragraph(profile["summary"])
@@ -611,7 +700,10 @@ def generate_pdf_resume(profile: Dict[str, Any], output_path: Path) -> None:
 
     story = [
         Paragraph(f"<b>{profile['name']}</b>", title_style),
-        Paragraph(f"Email: {profile['email']} | Phone: {profile['phone']} | Role: {profile['role']}", body_style),
+        Paragraph(
+            f"Email: {profile['email']} | Phone: {profile['phone']} | Role: {profile['role']}",
+            body_style,
+        ),
         Spacer(1, 6),
         Paragraph("<b>Professional Summary</b>", h2_style),
         Paragraph(profile["summary"], body_style),
@@ -619,22 +711,26 @@ def generate_pdf_resume(profile: Dict[str, Any], output_path: Path) -> None:
     ]
 
     if profile["skills"]:
-        story.extend([
-            Paragraph("<b>Technical Skills</b>", h2_style),
-            Paragraph(", ".join(profile["skills"]), body_style),
-            Spacer(1, 4),
-        ])
+        story.extend(
+            [
+                Paragraph("<b>Technical Skills</b>", h2_style),
+                Paragraph(", ".join(profile["skills"]), body_style),
+                Spacer(1, 4),
+            ]
+        )
 
     story.append(Paragraph("<b>Professional Experience</b>", h2_style))
     for exp in profile["experience"]:
         story.append(Paragraph(f"• {exp}", body_style))
         story.append(Spacer(1, 2))
 
-    story.extend([
-        Spacer(1, 4),
-        Paragraph("<b>Education</b>", h2_style),
-        Paragraph(profile["education"], body_style),
-    ])
+    story.extend(
+        [
+            Spacer(1, 4),
+            Paragraph("<b>Education</b>", h2_style),
+            Paragraph(profile["education"], body_style),
+        ]
+    )
 
     doc.build(story)
 
@@ -662,14 +758,16 @@ def main() -> None:
         else:
             raise ValueError(f"Unsupported format: {fmt}")
 
-        manifest.append({
-            "id": profile["id"],
-            "filename": filename,
-            "format": fmt,
-            "intended_role": profile["role"],
-            "experience_years": profile["experience_years"],
-            "tricky_case": profile["tricky_case"],
-        })
+        manifest.append(
+            {
+                "id": profile["id"],
+                "filename": filename,
+                "format": fmt,
+                "intended_role": profile["role"],
+                "experience_years": profile["experience_years"],
+                "tricky_case": profile["tricky_case"],
+            }
+        )
 
     # Save manifest into scripts/ (isolated from data/labeled/ to maintain double-blind labeling)
     manifest_path = scripts_dir / "manifest.json"

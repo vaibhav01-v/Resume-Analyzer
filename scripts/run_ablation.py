@@ -15,12 +15,13 @@ Outputs:
 from __future__ import annotations
 
 import csv
-from pathlib import Path
 import sys
-from typing import Any, Dict, List, Tuple
+from pathlib import Path
+from typing import Any, Dict, List
 
 # Headless matplotlib
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -32,7 +33,6 @@ from resume_screener.evaluation.loader import load_ground_truth_labels
 from resume_screener.evaluation.metrics import (
     ndcg_at_k,
     precision_at_k,
-    recall_at_k,
     spearman_correlation,
 )
 from resume_screener.evaluation.splitter import load_saved_split
@@ -97,7 +97,9 @@ def evaluate_method_on_jd(
         scores = [r.final_score for r in results]
 
     elif method_key == "D_full_hybrid":
-        weights_d = config.get("scoring", {}).get("weights", {"w1_tfidf": 0.50, "w2_skills": 0.35, "w3_experience": 0.15})
+        weights_d = config.get("scoring", {}).get(
+            "weights", {"w1_tfidf": 0.50, "w2_skills": 0.35, "w3_experience": 0.15}
+        )
         cfg_d = dict(config)
         cfg_d["scoring"] = dict(config.get("scoring", {}))
         cfg_d["scoring"]["weights"] = weights_d
@@ -161,7 +163,12 @@ def generate_ablation_chart(
         ax.bar_label(rects, padding=3, fmt="%.2f", fontsize=8)
 
     ax.set_ylabel("Score (0.0 - 1.0)", fontsize=11, fontweight="bold")
-    ax.set_title("Ablation Study: Progressive Method Performance (Held-Out Test Set, N=15/JD)", fontsize=12, fontweight="bold", pad=15)
+    ax.set_title(
+        "Ablation Study: Progressive Method Performance (Held-Out Test Set, N=15/JD)",
+        fontsize=12,
+        fontweight="bold",
+        pad=15,
+    )
     ax.set_xticks(x)
     ax.set_xticklabels(methods, fontsize=10, fontweight="bold")
     ax.set_ylim(0.0, 1.15)
@@ -181,7 +188,9 @@ def main() -> int:
 
     # Load all processed and raw resumes
     proc_resumes_dir = Path("data/processed/resumes")
-    all_clean_resumes = {p.stem: p.read_text(encoding="utf-8") for p in proc_resumes_dir.glob("*.txt")}
+    all_clean_resumes = {
+        p.stem: p.read_text(encoding="utf-8") for p in proc_resumes_dir.glob("*.txt")
+    }
     raw_resumes_dir = Path("data/raw")
     all_raw_resumes, _ = load_all(raw_resumes_dir)
 
@@ -200,7 +209,9 @@ def main() -> int:
 
     for split_name, candidate_ids in [("tune", tune_ids), ("test", test_ids)]:
         print(f"\n{'=' * 95}")
-        print(f"  ABLATION RESULTS: [{split_name.upper()} HALF] (N = {len(candidate_ids)} Resumes / JD)")
+        print(
+            f"  ABLATION RESULTS: [{split_name.upper()} HALF] (N = {len(candidate_ids)} Resumes / JD)"
+        )
         print(f"{'=' * 95}")
         header = f"{'Method':<20} {'JD':<25} {'P@5':<10} {'P@10':<10} {'NDCG@10':<10} {'Spearman':<10} {'N':<5}"
         print(header)
@@ -214,9 +225,13 @@ def main() -> int:
                 raw_jd_path = Path("data/sample_jds") / f"{jd_id}.txt"
                 raw_jd = extract_text(raw_jd_path) if raw_jd_path.exists() else clean_jd
 
-                sub_clean = {cid: all_clean_resumes[cid] for cid in candidate_ids if cid in all_clean_resumes}
+                sub_clean = {
+                    cid: all_clean_resumes[cid] for cid in candidate_ids if cid in all_clean_resumes
+                }
                 sub_raw = {cid: all_raw_resumes.get(cid, sub_clean[cid]) for cid in candidate_ids}
-                relevance_map = {cid: labels[jd_id][cid] for cid in candidate_ids if cid in labels[jd_id]}
+                relevance_map = {
+                    cid: labels[jd_id][cid] for cid in candidate_ids if cid in labels[jd_id]
+                }
 
                 m = evaluate_method_on_jd(
                     method_key=method_key,
@@ -235,7 +250,9 @@ def main() -> int:
                 jd_metrics.append(m)
                 all_records.append(m)
 
-                print(f"{method_name:<20} {jd_id:<25} {m['p@5']:<10.4f} {m['p@10']:<10.4f} {m['ndcg@10']:<10.4f} {m['spearman']:<10.4f} {m['n_evaluated']:<5}")
+                print(
+                    f"{method_name:<20} {jd_id:<25} {m['p@5']:<10.4f} {m['p@10']:<10.4f} {m['ndcg@10']:<10.4f} {m['spearman']:<10.4f} {m['n_evaluated']:<5}"
+                )
 
             # Compute and print Average across the 3 JDs
             avg_p5 = round(float(np.mean([x["p@5"] for x in jd_metrics])), 4)
@@ -255,7 +272,9 @@ def main() -> int:
                 "n_evaluated": len(candidate_ids),
             }
             all_records.append(avg_record)
-            print(f"{method_name:<20} {'--> AVERAGE':<25} {avg_p5:<10.4f} {avg_p10:<10.4f} {avg_ndcg:<10.4f} {avg_spearman:<10.4f} {len(candidate_ids):<5}")
+            print(
+                f"{method_name:<20} {'--> AVERAGE':<25} {avg_p5:<10.4f} {avg_p10:<10.4f} {avg_ndcg:<10.4f} {avg_spearman:<10.4f} {len(candidate_ids):<5}"
+            )
             print("-" * len(header))
 
     # Export results to CSV
@@ -264,7 +283,17 @@ def main() -> int:
     csv_out = results_dir / "ablation_results.csv"
 
     with open(csv_out, "w", newline="", encoding="utf-8") as f:
-        fieldnames = ["split", "method_code", "method_name", "jd_id", "p@5", "p@10", "ndcg@10", "spearman", "n_evaluated"]
+        fieldnames = [
+            "split",
+            "method_code",
+            "method_name",
+            "jd_id",
+            "p@5",
+            "p@10",
+            "ndcg@10",
+            "spearman",
+            "n_evaluated",
+        ]
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         for r in all_records:

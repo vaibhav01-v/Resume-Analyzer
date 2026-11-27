@@ -12,9 +12,9 @@ tune,C_tfidf_skills,C. TF-IDF+Skills,jd_02_backend_developer,1.0,0.7,0.9835,0.85
 tune,C_tfidf_skills,C. TF-IDF+Skills,jd_03_data_analyst,0.8,0.5,0.9921,0.8576,15
 tune,C_tfidf_skills,C. TF-IDF+Skills,AVERAGE,0.8,0.5,0.942,0.8426,15
 tune,D_full_hybrid,D. Full Hybrid,jd_01_data_scientist,0.6,0.3,1.0,0.8689,15
-tune,D_full_hybrid,D. Full Hybrid,jd_02_backend_developer,1.0,0.7,0.9973,0.9304,15
+tune,D_full_hybrid,D. Full Hybrid,jd_02_backend_developer,1.0,0.7,0.9938,0.9304,15
 tune,D_full_hybrid,D. Full Hybrid,jd_03_data_analyst,0.8,0.5,0.9921,0.8306,15
-tune,D_full_hybrid,D. Full Hybrid,AVERAGE,0.8,0.5,0.9965,0.8766,15
+tune,D_full_hybrid,D. Full Hybrid,AVERAGE,0.8,0.5,0.9953,0.8766,15
 test,A_keyword,A. Keyword,jd_01_data_scientist,0.8,0.4,0.9775,0.8585,15
 test,A_keyword,A. Keyword,jd_02_backend_developer,0.6,0.6,0.9099,0.7686,15
 test,A_keyword,A. Keyword,jd_03_data_analyst,0.8,0.5,0.9633,0.8645,15
@@ -29,5 +29,5 @@ test,C_tfidf_skills,C. TF-IDF+Skills,jd_03_data_analyst,0.6,0.5,0.9545,0.851,15
 test,C_tfidf_skills,C. TF-IDF+Skills,AVERAGE,0.6,0.5,0.886,0.7937,15
 test,D_full_hybrid,D. Full Hybrid,jd_01_data_scientist,0.6,0.4,0.7815,0.7659,15
 test,D_full_hybrid,D. Full Hybrid,jd_02_backend_developer,0.8,0.6,0.8114,0.8448,15
-test,D_full_hybrid,D. Full Hybrid,jd_03_data_analyst,0.6,0.5,0.9545,0.8579,15
-test,D_full_hybrid,D. Full Hybrid,AVERAGE,0.6667,0.5,0.8491,0.8229,15
+test,D_full_hybrid,D. Full Hybrid,jd_03_data_analyst,0.6,0.5,0.9538,0.8579,15
+test,D_full_hybrid,D. Full Hybrid,AVERAGE,0.6667,0.5,0.8489,0.8229,15

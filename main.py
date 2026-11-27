@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from resume_screener.features.skills import load_skills_taxonomy
 from resume_screener.features.tfidf import rank_tfidf
 from resume_screener.matching.baseline import rank_keyword
-from resume_screener.matching.scorer import ScoringResult, rank_hybrid
+from resume_screener.matching.scorer import rank_hybrid
 from resume_screener.utils.config_loader import load_yaml_config
 
 
@@ -47,7 +47,9 @@ def resolve_jd_text_and_id(jd_arg: str, processed_jds_dir: Path) -> tuple[str, s
     if arg_path.exists():
         return jd_id, arg_path.read_text(encoding="utf-8")
 
-    raise FileNotFoundError(f"Could not locate job description for '{jd_arg}'. Checked: {candidate_path}")
+    raise FileNotFoundError(
+        f"Could not locate job description for '{jd_arg}'. Checked: {candidate_path}"
+    )
 
 
 def save_rankings_csv(
@@ -60,35 +62,39 @@ def save_rankings_csv(
     with open(output_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         if method == "hybrid":
-            writer.writerow([
-                "rank",
-                "resume_id",
-                "final_score",
-                "tfidf_score",
-                "skill_score",
-                "experience_score",
-                "candidate_years",
-                "required_years",
-                "matched_skills",
-                "missing_skills",
-                "top_terms",
-                "explanation",
-            ])
+            writer.writerow(
+                [
+                    "rank",
+                    "resume_id",
+                    "final_score",
+                    "tfidf_score",
+                    "skill_score",
+                    "experience_score",
+                    "candidate_years",
+                    "required_years",
+                    "matched_skills",
+                    "missing_skills",
+                    "top_terms",
+                    "explanation",
+                ]
+            )
             for rank_idx, item in enumerate(rankings, 1):
-                writer.writerow([
-                    rank_idx,
-                    item["resume_id"],
-                    item["final_score"],
-                    item["tfidf_score"],
-                    item["skill_score"],
-                    item["experience_score"],
-                    item.get("candidate_years", item.get("resume_years", 0.0)),
-                    item["required_years"],
-                    "; ".join(item.get("matched_skills", [])),
-                    "; ".join(item.get("missing_skills", [])),
-                    "; ".join(item.get("top_terms", [])),
-                    item.get("explanation", ""),
-                ])
+                writer.writerow(
+                    [
+                        rank_idx,
+                        item["resume_id"],
+                        item["final_score"],
+                        item["tfidf_score"],
+                        item["skill_score"],
+                        item["experience_score"],
+                        item.get("candidate_years", item.get("resume_years", 0.0)),
+                        item["required_years"],
+                        "; ".join(item.get("matched_skills", [])),
+                        "; ".join(item.get("missing_skills", [])),
+                        "; ".join(item.get("top_terms", [])),
+                        item.get("explanation", ""),
+                    ]
+                )
         elif method == "tfidf":
             writer.writerow(["rank", "resume_id", "score", "top_terms"])
             for rank_idx, item in enumerate(rankings, 1):
@@ -226,15 +232,20 @@ def main() -> int:
 
     raw_resumes_dir = Path(config.get("paths", {}).get("raw_data_dir", "data/raw"))
     from resume_screener.ingestion.parser import extract_text, load_all
+
     raw_resumes, _ = load_all(raw_resumes_dir) if raw_resumes_dir.exists() else ({}, [])
 
     if args.all:
         available_jds = sorted(list(jds_dir.glob("*.txt")))
         if not available_jds:
-            print(f"Error: No processed JDs found in {jds_dir}. Run scripts/preprocess_all.py first.")
+            print(
+                f"Error: No processed JDs found in {jds_dir}. Run scripts/preprocess_all.py first."
+            )
             return 1
 
-        print(f"Running full benchmark matrix: {len(available_jds)} JDs x 3 Methods (Hybrid, TF-IDF, Keyword)...")
+        print(
+            f"Running full benchmark matrix: {len(available_jds)} JDs x 3 Methods (Hybrid, TF-IDF, Keyword)..."
+        )
         for jd_file in available_jds:
             jd_id = jd_file.stem
             jd_text = jd_file.read_text(encoding="utf-8")

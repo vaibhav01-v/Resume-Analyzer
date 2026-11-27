@@ -41,21 +41,23 @@ def insert_results(
     """
     rows = []
     for r in results:
-        rows.append((
-            run_id,
-            r["resume_id"],
-            int(r["rank"]),
-            float(r["final_score"]),
-            float(r["tfidf_score"]),
-            float(r["skill_score"]),
-            float(r["experience_score"]),
-            json.dumps(r.get("matched_skills", [])),
-            json.dumps(r.get("missing_skills", [])),
-            float(r.get("resume_years", r.get("candidate_years", 0.0))),
-            json.dumps(r.get("top_terms", [])),
-            r.get("explanation", ""),
-            json.dumps(r.get("score_breakdown", {})),
-        ))
+        rows.append(
+            (
+                run_id,
+                r["resume_id"],
+                int(r["rank"]),
+                float(r["final_score"]),
+                float(r["tfidf_score"]),
+                float(r["skill_score"]),
+                float(r["experience_score"]),
+                json.dumps(r.get("matched_skills", [])),
+                json.dumps(r.get("missing_skills", [])),
+                float(r.get("resume_years", r.get("candidate_years", 0.0))),
+                json.dumps(r.get("top_terms", [])),
+                r.get("explanation", ""),
+                json.dumps(r.get("score_breakdown", {})),
+            )
+        )
 
     with conn:
         conn.executemany(query, rows)
@@ -118,18 +120,20 @@ def get_results_by_run_id(conn: sqlite3.Connection, run_id: str) -> List[Dict[st
     rows = cursor.fetchall()
     results = []
     for row in rows:
-        results.append({
-            "rank": row["rank"],
-            "resume_id": row["resume_id"],
-            "final_score": row["final_score"],
-            "tfidf_score": row["tfidf_score"],
-            "skill_score": row["skill_score"],
-            "experience_score": row["experience_score"],
-            "matched_skills": json.loads(row["matched_skills_json"]),
-            "missing_skills": json.loads(row["missing_skills_json"]),
-            "resume_years": row["resume_years"],
-            "top_terms": json.loads(row["top_terms_json"]),
-            "explanation": row["explanation"],
-            "score_breakdown": json.loads(row["score_breakdown_json"]),
-        })
+        results.append(
+            {
+                "rank": row["rank"],
+                "resume_id": row["resume_id"],
+                "final_score": row["final_score"],
+                "tfidf_score": row["tfidf_score"],
+                "skill_score": row["skill_score"],
+                "experience_score": row["experience_score"],
+                "matched_skills": json.loads(row["matched_skills_json"]),
+                "missing_skills": json.loads(row["missing_skills_json"]),
+                "resume_years": row["resume_years"],
+                "top_terms": json.loads(row["top_terms_json"]),
+                "explanation": row["explanation"],
+                "score_breakdown": json.loads(row["score_breakdown_json"]),
+            }
+        )
     return results

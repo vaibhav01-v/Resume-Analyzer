@@ -5,15 +5,16 @@ from __future__ import annotations
 import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple, Union
-import yaml
 
-from resume_screener.utils.config_loader import load_yaml_config
+import yaml
 
 _TAXONOMY_CACHE: Optional[Dict[str, Any]] = None
 _ALIAS_LOOKUP_CACHE: Optional[Dict[str, str]] = None
 
 
-def load_skills_taxonomy(file_path: Union[str, Path] = "configs/skills.yaml", reload: bool = False) -> Dict[str, Any]:
+def load_skills_taxonomy(
+    file_path: Union[str, Path] = "configs/skills.yaml", reload: bool = False
+) -> Dict[str, Any]:
     """Load the skills taxonomy YAML file."""
     global _TAXONOMY_CACHE, _ALIAS_LOOKUP_CACHE
     if reload:
@@ -29,7 +30,9 @@ def load_skills_taxonomy(file_path: Union[str, Path] = "configs/skills.yaml", re
     return _TAXONOMY_CACHE
 
 
-def get_alias_lookup(taxonomy: Optional[Dict[str, Any]] = None, reload: bool = False) -> Dict[str, str]:
+def get_alias_lookup(
+    taxonomy: Optional[Dict[str, Any]] = None, reload: bool = False
+) -> Dict[str, str]:
     """Get or build flattened mapping from search term to canonical skill name."""
     global _ALIAS_LOOKUP_CACHE
     if reload:
@@ -144,7 +147,10 @@ def extract_jd_requirements(jd_text: str) -> Dict[str, Set[str]]:
             current_section = "preferred"
             has_headers = True
             continue
-        elif re.match(r"(?i)^(?:responsibilities|key\s*responsibilities|overview|role\s*overview|education):?", stripped):
+        elif re.match(
+            r"(?i)^(?:responsibilities|key\s*responsibilities|overview|role\s*overview|education):?",
+            stripped,
+        ):
             # Other structural sections reset requirement capture
             current_section = None
             continue

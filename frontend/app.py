@@ -9,6 +9,7 @@ if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
 import streamlit as st
+
 from frontend.api_client import APIClient, APIClientError
 from frontend.components import render_disclaimer
 
@@ -25,7 +26,7 @@ client = APIClient()
 with st.sidebar:
     st.title("📄 AI Resume Screener")
     st.caption("Explainable Decision-Support Screener")
-    
+
     st.divider()
     st.subheader("System Status")
     try:
@@ -37,7 +38,9 @@ with st.sidebar:
 
     st.caption(f"Connected to: `{client.base_url}`")
     st.divider()
-    st.markdown("Navigate to **Screen** to evaluate candidates or **History** to inspect past audit logs.")
+    st.markdown(
+        "Navigate to **Screen** to evaluate candidates or **History** to inspect past audit logs."
+    )
 
 # Main page landing view
 st.title("🎯 AI-Based Resume Screening System")

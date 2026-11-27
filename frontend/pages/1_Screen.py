@@ -1,6 +1,5 @@
 """Screening run page: upload JD & resumes, rank, and inspect explanations."""
 
-import io
 import sys
 from pathlib import Path
 
@@ -9,6 +8,7 @@ if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
 from typing import Any, List, Tuple
+
 import streamlit as st
 
 from frontend.api_client import APIClient, APIClientError
@@ -40,7 +40,11 @@ with st.sidebar:
         help="Hybrid combines TF-IDF (semantic), Skill Taxonomy, and Experience Tenure.",
     )
     use_top_k = st.checkbox("Limit top results", value=False)
-    top_k = st.slider("Max candidates to return", min_value=1, max_value=50, value=10) if use_top_k else None
+    top_k = (
+        st.slider("Max candidates to return", min_value=1, max_value=50, value=10)
+        if use_top_k
+        else None
+    )
 
 # Two input columns: JD on left, Resumes on right
 col1, col2 = st.columns([1, 1])
@@ -97,13 +101,14 @@ with col_btn:
     )
 
 if not can_rank:
-    st.caption("ℹ️ *Please provide both a Job Description and at least one resume file to enable ranking.*")
+    st.caption(
+        "ℹ️ *Please provide both a Job Description and at least one resume file to enable ranking.*"
+    )
 
 # Ranking execution
 if btn_rank:
     resume_payload: List[Tuple[str, Any, str]] = [
-        (rf.name, rf.getvalue(), rf.type or "application/octet-stream")
-        for rf in uploaded_resumes
+        (rf.name, rf.getvalue(), rf.type or "application/octet-stream") for rf in uploaded_resumes
     ]
 
     with st.spinner("Screening candidates, matching skills, and computing explainability..."):
@@ -158,7 +163,14 @@ if result:
     st.markdown("---")
     st.subheader("🔍 Deep Dive Candidate Inspector")
     if results_list:
-        candidate_names = [f"Rank {r['rank']}: {r['resume_id']} (Score: {r['final_score']:.3f})" for r in results_list]
-        selected_idx = st.selectbox("Select Candidate to Inspect:", range(len(candidate_names)), format_func=lambda i: candidate_names[i])
+        candidate_names = [
+            f"Rank {r['rank']}: {r['resume_id']} (Score: {r['final_score']:.3f})"
+            for r in results_list
+        ]
+        selected_idx = st.selectbox(
+            "Select Candidate to Inspect:",
+            range(len(candidate_names)),
+            format_func=lambda i: candidate_names[i],
+        )
         selected_candidate = results_list[selected_idx]
         render_candidate_detail(selected_candidate)

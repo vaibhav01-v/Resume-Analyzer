@@ -1,7 +1,6 @@
 """Unit tests for TF-IDF feature extraction, cosine similarity ranking, and contributing keywords."""
 
-from resume_screener.features.tfidf import build_vectorizer, rank_tfidf
-
+from resume_screener.features.tfidf import rank_tfidf
 
 CONFIG_FIXTURE = {
     "tfidf": {
@@ -12,7 +11,9 @@ CONFIG_FIXTURE = {
     }
 }
 
-JD_TEXT_FIXTURE = "python machine learning scikit-learn data science natural language processing sql"
+JD_TEXT_FIXTURE = (
+    "python machine learning scikit-learn data science natural language processing sql"
+)
 
 RESUMES_FIXTURE = {
     # Relevant: High overlap with core machine learning concepts
@@ -79,4 +80,7 @@ def test_top_contributing_terms_extracted() -> None:
     top_terms = relevant["top_terms"]
     assert len(top_terms) > 0
     # Core shared keywords should appear among top terms
-    assert any(term in top_terms for term in ["python", "machine", "learning", "scikit", "scikit-learn", "sql"])
+    assert any(
+        term in top_terms
+        for term in ["python", "machine", "learning", "scikit", "scikit-learn", "sql"]
+    )

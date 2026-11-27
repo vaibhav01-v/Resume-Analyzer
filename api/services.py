@@ -8,11 +8,11 @@ from __future__ import annotations
 import csv
 import io
 import os
+import tempfile
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-import tempfile
-from typing import Any, Dict, List, Optional, Tuple, Union
-import uuid
+from typing import Any, Dict, List, Optional, Set
 
 from fastapi import HTTPException, UploadFile, status
 
@@ -134,14 +134,27 @@ async def process_screening_request(
         clean_resumes: Dict[str, str] = {}
         failed_files: List[Dict[str, str]] = []
 
-        for r_file in resumes:
-            safe_name = sanitize_filename(r_file.filename or f"resume_{uuid.uuid4().hex[:8]}.txt")
+        used_filenames: Set[str] = set()
+        for idx, r_file in enumerate(resumes, start=1):
+            raw_name = sanitize_filename(r_file.filename or f"resume_{uuid.uuid4().hex[:8]}.txt")
+            if raw_name in used_filenames:
+                p = Path(raw_name)
+                safe_name = f"{p.stem}_{idx}{p.suffix}"
+            else:
+                safe_name = raw_name
+            used_filenames.add(safe_name)
+
             dest = temp_path / safe_name
             try:
                 await save_upload_to_path(r_file, dest, max_bytes)
                 extracted_raw = extract_text(dest)
                 if not extracted_raw or not extracted_raw.strip():
-                    failed_files.append({"filename": safe_name, "reason": "No extractable text found (empty or scanned image)"})
+                    failed_files.append(
+                        {
+                            "filename": safe_name,
+                            "reason": "No extractable text found (empty or scanned image)",
+                        }
+                    )
                     continue
                 raw_resumes[safe_name] = extracted_raw
                 clean_txt, _ = preprocess_document(extracted_raw, config=cfg)
@@ -169,6 +182,7 @@ async def process_screening_request(
             raw_ranked = rank_tfidf(clean_jd_content, clean_resumes, config=cfg)
             # Wrap as compatible objects
             from resume_screener.matching.scorer import ScoringResult
+
             ranked_results = [
                 ScoringResult(
                     resume_id=r["resume_id"],
@@ -183,6 +197,7 @@ async def process_screening_request(
         elif method_lower == "keyword":
             raw_ranked = rank_keyword(clean_jd_content, clean_resumes)
             from resume_screener.matching.scorer import ScoringResult
+
             ranked_results = [
                 ScoringResult(
                     resume_id=r["resume_id"],
@@ -200,11 +215,14 @@ async def process_screening_request(
             )
 
         # 4. Generate Explainability and Score Breakdowns
-        scoring_weights = cfg.get("scoring", {}).get("weights", {
-            "w1_tfidf": 0.50,
-            "w2_skills": 0.35,
-            "w3_experience": 0.15,
-        })
+        scoring_weights = cfg.get("scoring", {}).get(
+            "weights",
+            {
+                "w1_tfidf": 0.50,
+                "w2_skills": 0.35,
+                "w3_experience": 0.15,
+            },
+        )
         run_id = f"run_{uuid.uuid4().hex[:12]}"
         created_at = datetime.now(timezone.utc).isoformat()
 
@@ -212,20 +230,22 @@ async def process_screening_request(
         for rank_idx, cand in enumerate(ranked_results, 1):
             expl = cand.explanation or build_explanation(cand, config=cfg)
             breakdown = compute_score_breakdown(cand, weights=scoring_weights)
-            structured_results.append({
-                "rank": rank_idx,
-                "resume_id": cand.resume_id,
-                "final_score": cand.final_score,
-                "tfidf_score": cand.tfidf_score,
-                "skill_score": cand.skill_score,
-                "experience_score": cand.experience_score,
-                "matched_skills": cand.matched_skills,
-                "missing_skills": cand.missing_skills,
-                "resume_years": cand.resume_years,
-                "top_terms": cand.top_terms,
-                "explanation": expl,
-                "score_breakdown": breakdown,
-            })
+            structured_results.append(
+                {
+                    "rank": rank_idx,
+                    "resume_id": cand.resume_id,
+                    "final_score": cand.final_score,
+                    "tfidf_score": cand.tfidf_score,
+                    "skill_score": cand.skill_score,
+                    "experience_score": cand.experience_score,
+                    "matched_skills": cand.matched_skills,
+                    "missing_skills": cand.missing_skills,
+                    "resume_years": cand.resume_years,
+                    "top_terms": cand.top_terms,
+                    "explanation": expl,
+                    "score_breakdown": breakdown,
+                }
+            )
 
         # Slice to top_k if specified
         final_results = structured_results[:top_k] if top_k and top_k > 0 else structured_results
@@ -258,33 +278,37 @@ def generate_run_csv_export(run_meta: Dict[str, Any], results: List[Dict[str, An
     output = io.StringIO()
     writer = csv.writer(output)
 
-    writer.writerow([
-        "rank",
-        "resume_id",
-        "final_score",
-        "tfidf_score",
-        "skill_score",
-        "experience_score",
-        "resume_years",
-        "matched_skills",
-        "missing_skills",
-        "top_terms",
-        "explanation",
-    ])
+    writer.writerow(
+        [
+            "rank",
+            "resume_id",
+            "final_score",
+            "tfidf_score",
+            "skill_score",
+            "experience_score",
+            "resume_years",
+            "matched_skills",
+            "missing_skills",
+            "top_terms",
+            "explanation",
+        ]
+    )
 
     for r in results:
-        writer.writerow([
-            r["rank"],
-            r["resume_id"],
-            r["final_score"],
-            r["tfidf_score"],
-            r["skill_score"],
-            r["experience_score"],
-            r["resume_years"],
-            "; ".join(r.get("matched_skills", [])),
-            "; ".join(r.get("missing_skills", [])),
-            "; ".join(r.get("top_terms", [])),
-            r.get("explanation", ""),
-        ])
+        writer.writerow(
+            [
+                r["rank"],
+                r["resume_id"],
+                r["final_score"],
+                r["tfidf_score"],
+                r["skill_score"],
+                r["experience_score"],
+                r["resume_years"],
+                "; ".join(r.get("matched_skills", [])),
+                "; ".join(r.get("missing_skills", [])),
+                "; ".join(r.get("top_terms", [])),
+                r.get("explanation", ""),
+            ]
+        )
 
     return output.getvalue()

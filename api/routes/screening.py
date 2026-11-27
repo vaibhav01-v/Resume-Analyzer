@@ -6,7 +6,6 @@ import sqlite3
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Response, UploadFile, status
-from fastapi.responses import PlainTextResponse
 
 from api.db import get_db
 from api.repository import get_all_runs, get_results_by_run_id, get_run_by_id

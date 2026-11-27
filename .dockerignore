@@ -1,0 +1,30 @@
+# Git & VCS
+.git
+.gitignore
+
+# Python cache & virtual environments
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Tests & Artifacts
+tests/
+scratch/
+docs/dev_log.md
+.system_generated/
+*.log
+
+# Sensitive or large data
+data/raw/
+results/*.png

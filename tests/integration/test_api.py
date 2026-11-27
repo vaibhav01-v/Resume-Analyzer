@@ -1,20 +1,22 @@
 """Integration tests for the Resume Screening FastAPI backend."""
 
 import io
-import os
 import sqlite3
+
 import pytest
 from fastapi.testclient import TestClient
 
-from api.main import create_app
+pytestmark = pytest.mark.integration
+
 from api.db import get_db, init_db
+from api.main import create_app
 
 
 @pytest.fixture
 def test_db(tmp_path):
     """Provide a temporary SQLite database isolated per test session."""
     db_file = tmp_path / "test_screening.db"
-    
+
     def override_get_db():
         conn = sqlite3.connect(str(db_file), timeout=10.0, check_same_thread=False)
         conn.row_factory = sqlite3.Row
@@ -32,10 +34,10 @@ def test_db(tmp_path):
 @pytest.fixture
 def client(test_db):
     """Provide a TestClient with overridden database dependency."""
-    override_get_db, _ = test_db
-    app = create_app()
+    override_get_db, db_file_path = test_db
+    app = create_app(db_path=db_file_path)
     app.dependency_overrides[get_db] = override_get_db
-    
+
     with TestClient(app) as test_client:
         yield test_client
 
@@ -55,7 +57,7 @@ def test_rank_valid_resumes(client):
         "Senior Python Engineer. Required: Python, FastAPI, Docker, SQL. "
         "Minimum 3 years of software engineering experience."
     )
-    
+
     res1_content = (
         "Alice Smith\nSoftware Developer with 4 years experience.\n"
         "Skills: Python, FastAPI, Docker, PostgreSQL, Git."
@@ -108,7 +110,7 @@ def test_rank_valid_resumes(client):
 def test_rank_with_corrupt_file(client):
     """POST /rank with 1 valid and 1 corrupt file should process valid and report error."""
     jd_text = "Data Scientist. Skills: Python, Machine Learning. 2 years experience."
-    
+
     valid_content = "Dave Miller\nData Scientist with 3 years experience. Skills: Python, ML."
     corrupt_pdf_content = b"%PDF-1.4 corrupt junk bytes that cannot be parsed as valid PDF"
 
@@ -136,7 +138,10 @@ def test_rank_invalid_extension(client):
     """POST /rank with unaccepted extension should return 422 Unprocessable Entity."""
     jd_text = "Software Engineer. Skills: Python."
     files = [
-        ("resumes", ("malicious.exe", io.BytesIO(b"MZ header executable"), "application/octet-stream")),
+        (
+            "resumes",
+            ("malicious.exe", io.BytesIO(b"MZ header executable"), "application/octet-stream"),
+        ),
     ]
     data = {"jd_text": jd_text}
 
@@ -161,9 +166,12 @@ def test_get_runs_and_run_detail(client):
     """Verify GET /runs and GET /runs/{run_id} retrieve historical screening runs."""
     jd_text = "Backend Engineer with Python and Docker. 2 years experience."
     files = [
-        ("resumes", ("cand1.txt", io.BytesIO(b"Python dev 2 years experience with Docker"), "text/plain")),
+        (
+            "resumes",
+            ("cand1.txt", io.BytesIO(b"Python dev 2 years experience with Docker"), "text/plain"),
+        ),
     ]
-    
+
     # 1. Create a run
     rank_resp = client.post("/rank", data={"jd_text": jd_text}, files=files)
     assert rank_resp.status_code == 200
@@ -191,9 +199,16 @@ def test_export_run_csv(client):
     """Verify GET /runs/{run_id}/export produces downloadable CSV."""
     jd_text = "Frontend Engineer with React and JavaScript."
     files = [
-        ("resumes", ("cand.txt", io.BytesIO(b"React and JavaScript developer with 3 years exp"), "text/plain")),
+        (
+            "resumes",
+            (
+                "cand.txt",
+                io.BytesIO(b"React and JavaScript developer with 3 years exp"),
+                "text/plain",
+            ),
+        ),
     ]
-    
+
     rank_resp = client.post("/rank", data={"jd_text": jd_text}, files=files)
     run_id = rank_resp.json()["run_id"]
 
@@ -201,7 +216,7 @@ def test_export_run_csv(client):
     assert export_resp.status_code == 200
     assert "text/csv" in export_resp.headers["content-type"]
     assert f"ranking_{run_id}.csv" in export_resp.headers["content-disposition"]
-    
+
     content = export_resp.text
     lines = content.strip().split("\r\n" if "\r\n" in content else "\n")
     assert len(lines) >= 2

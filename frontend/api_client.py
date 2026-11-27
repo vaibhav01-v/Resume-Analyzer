@@ -7,8 +7,8 @@ No scoring or business logic resides in this module.
 from __future__ import annotations
 
 import os
-from pathlib import Path
-from typing import Any, BinaryIO, Dict, List, Optional, Tuple, Union
+from typing import Any, BinaryIO, Dict, List, Optional, Tuple
+
 import httpx
 
 from resume_screener.utils.config_loader import load_yaml_config
@@ -37,7 +37,10 @@ def get_timeout_seconds() -> float:
 
 class APIClientError(Exception):
     """Custom exception for structured API failures with human-readable messaging."""
-    def __init__(self, message: str, status_code: Optional[int] = None, details: Optional[Any] = None) -> None:
+
+    def __init__(
+        self, message: str, status_code: Optional[int] = None, details: Optional[Any] = None
+    ) -> None:
         super().__init__(message)
         self.message = message
         self.status_code = status_code
@@ -53,10 +56,10 @@ class APIClient:
 
     def check_health(self) -> Dict[str, Any]:
         """Verify that the FastAPI backend is running and healthy.
-        
+
         Returns:
             JSON response dict from GET /health.
-        
+
         Raises:
             APIClientError: If server is offline or unreachable.
         """
@@ -123,8 +126,10 @@ class APIClient:
                         msg = "; ".join(e.get("msg", str(e)) for e in error_detail)
                     else:
                         msg = str(error_detail)
-                    raise APIClientError(f"Validation Error: {msg}", status_code=422, details=error_detail)
-                
+                    raise APIClientError(
+                        f"Validation Error: {msg}", status_code=422, details=error_detail
+                    )
+
                 resp.raise_for_status()
                 return resp.json()
         except httpx.ConnectError:

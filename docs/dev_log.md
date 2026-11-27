@@ -1,5 +1,63 @@
 # Development Log (docs/dev_log.md)
 
+## [2026-11-27] - Day 9: Hardening, Edge-Case Verification, Code Quality & Containerization
+- **Test Audit & Coverage**:
+  - Integrated `pytest-cov` and configured test discovery, markers, and coverage in `pyproject.toml`.
+  - Overall project test coverage reached **76%** across 1,495 statements, with every core backend, parsing, preprocessing, and scoring module exceeding the 70% threshold (API repository 100%, schemas 100%, health 100%, main 95%, screening routes 94%, cleaner 92%, tfidf 94%, scorer 91%, experience 88%, skill extractor 87%).
+  - Configured test tagging via `tests/conftest.py` enabling independent test execution:
+    - `pytest -m unit`: 77 unit tests passing cleanly in 22s.
+    - `pytest -m integration`: 11 integration tests passing cleanly in 25s.
+    - Total test suite: **88 passing tests, zero failures**.
+
+- **Edge-Case Test Suites & Concurrency**:
+  - Added unit edge-case suite in `tests/unit/test_hardening_cases.py` (14 tests) covering:
+    - 0-byte `.txt` and 0-byte `.pdf` raising structured `ResumeParseError`.
+    - Corrupt PDF headers gracefully handled.
+    - Latin-1 / CP1252 unusual text encodings parsed without loss.
+    - Non-English text, Chinese characters, and mathematical symbols (`∑ ∏ ∫ ∮ ∇`) cleaned without NaN or crashing.
+    - Extremely large repetitive documents (300 lines) preprocessed in under 2 seconds.
+    - JDs with zero recognizable skills avoiding division-by-zero.
+    - JDs with unstated experience requirements defaulting safely to 1.0-year baseline.
+    - Resumes with zero technical skills correctly returning 0 skill match.
+    - Identical resumes with equal scores deterministically tie-broken alphabetically.
+    - Single-resume batches ($N=1$) vectorizing without matrix dimension errors.
+    - Out-of-vocabulary TF-IDF fallbacks safely returning 0.0 similarity.
+    - Assessment tier boundary checks and component score breakdown mathematical fidelity.
+  - Added integration edge-case suite in `tests/integration/test_api_edge_cases.py` (3 tests) covering:
+    - In-flight duplicate filename collisions safely deduplicated without file overwrite.
+    - Submissions exceeding maximum resume limit (>50) returning HTTP 422 with clear message.
+    - Multi-threaded concurrent API requests (4 parallel workers) executing without SQLite locking errors.
+
+- **Bug Log & Fixes (`docs/BUGS.md`)**:
+  - Documented 4 issues with symptoms, root causes, fixes, and covering tests:
+    1. *Duplicate Filename Collision*: Added in-flight set tracking with `_{idx}` suffix deduplication in `api/services.py`.
+    2. *Sorting Determinism*: Standardized hybrid rank comparator with multi-key tuple `(-final_score, -skill_score, -experience_score, resume_id)` in `src/resume_screener/matching/scorer.py`.
+    3. *Test Database Contention*: Added `db_path` override to `api.main:create_app` and globally cached the loaded spaCy pipeline model.
+    4. *Empty Vocabulary Safeguards*: Ensured division-by-zero guards in skill extractor and TF-IDF matrix generation.
+
+- **Reproducibility & Ablation Invariance**:
+  - Re-ran complete ablation benchmark via `scripts/run_ablation.py`.
+  - Confirmed all metrics on Tune and Test splits across all 3 JDs match Day 6 **100.000% identically**:
+    - *Tune Half*: Full Hybrid NDCG@10 = 0.9953, Spearman = 0.8766.
+    - *Test Half*: Full Hybrid NDCG@10 = 0.8489, Spearman = 0.8229.
+
+- **Code Quality Pass & Security Scan**:
+  - Configured `ruff` and `black` in `pyproject.toml`.
+  - Fixed import orderings and unused imports; `ruff check .` passes with **0 errors**.
+  - Formatted codebase cleanly with `ruff format .`.
+  - Verified no hardcoded machine paths (`C:\`) or leaked credentials exist in git tree.
+  - Verified logging strictly logs file names and error messages with zero raw resume text.
+  - Pinned all dependencies cleanly in `requirements.txt`.
+
+- **Deployment & Containerization**:
+  - Authored non-root, slim `api/Dockerfile` pre-downloading `en_core_web_sm` at build time with automated healthcheck.
+  - Authored non-root `frontend/Dockerfile` for Streamlit service.
+  - Authored `docker-compose.yml` linking both services on isolated bridge network with SQLite data volume persistence.
+  - Created `.dockerignore`, root `Makefile` (`install`, `test`, `run-api`, `run-ui`, `docker-up`), and `tasks.ps1` for Windows PowerShell automation.
+  - Updated `README.md` with a clean, verified fresh-clone Quick Start guide.
+
+---
+
 ## [2026-11-27] - Day 8: Streamlit Frontend & Multi-Criteria Visual Explainability
 - **Built**:
   - Implemented modular Streamlit frontend under `frontend/`:

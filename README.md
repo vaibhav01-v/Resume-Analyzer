@@ -1,73 +1,133 @@
 # AI-Based Resume Screening System
 
-An explainable, modular Natural Language Processing (NLP) system designed to rank anonymized candidate resumes against job descriptions.
-
-## 🎯 Goal
-To provide transparent, explainable candidate ranking combining:
-1. **TF-IDF Cosine Similarity** (unigrams + bigrams with sublinear TF scaling).
-2. **Skill Taxonomy Extraction** (Jaccard match ratio against JD requirements).
-3. **Experience Matching** (Rule-based parsing of candidate tenure vs. job requirements).
-
-All weights and thresholds are fully configurable in `configs/config.yaml`.
+An explainable, modular Natural Language Processing (NLP) system designed to rank candidate resumes against job descriptions transparently. Combines semantic vector similarity, extracted technical skills matching, and candidate tenure calculation without black-box models or generative hallucinations.
 
 ---
 
-## 📂 Repository Structure
-```text
-resume-screening/
-├── README.md                 # Project overview and instructions
-├── requirements.txt         # Minimal, pinned dependencies
-├── .gitignore               # Git ignore rules
-├── .env.example             # Template environment variables
-├── configs/
-│   └── config.yaml          # Centralized scoring weights and thresholds
-├── data/
-│   ├── raw/                 # Raw PDFs and DOCXs (anonymized/synthetic)
-│   ├── processed/           # Parsed and cleaned text
-│   └── labeled/             # Benchmark human rankings for evaluation
-├── docs/
-│   ├── SPEC.md              # Detailed mathematical and technical specification
-│   └── dev_log.md           # Engineering changelog
-├── src/resume_screener/     # Core NLP package
-│   ├── ingestion/           # Document extraction (PDF, DOCX)
-│   ├── preprocessing/       # PII scrubbing, tech token preservation, cleaning
-│   ├── features/            # TF-IDF, skills extraction, experience parsing
-│   ├── matching/            # Composite weighted scoring and ranking
-│   ├── evaluation/          # Precision@k, NDCG, Spearman correlation
-│   ├── explain/             # Explainability breakdown (matched vs missing skills)
-│   └── utils/               # Config loaders and helpers
-├── api/                     # FastAPI backend
-├── frontend/                # Streamlit user interface
-├── tests/
-│   ├── unit/                # Unit tests for functions
-│   └── integration/         # End-to-end pipeline tests
-└── models/                  # Serialized vectorizers and taxonomies
+## 🎯 Architectural Overview
+
+The hybrid ranking score $S_{\text{hybrid}}$ is computed transparently:
+$$S_{\text{hybrid}} = w_1 \cdot S_{\text{tfidf}} + w_2 \cdot S_{\text{skills}} + w_3 \cdot S_{\text{exp}}$$
+
+- **$S_{\text{tfidf}}$**: Sublinear TF-IDF cosine similarity across unigrams and bigrams.
+- **$S_{\text{skills}}$**: Exact & alias-normalized skill set matching against required and preferred JD requirements.
+- **$S_{\text{exp}}$**: Continuous tenure fit matching extracted candidate years against JD minimum experience.
+- **Explainability**: Every ranking produces a plain-English match rationale, matched skills (green chips), missing skills (red chips), and a stacked contribution breakdown.
+- **Privacy by Design**: Raw resume text, candidate names, emails, phone numbers, and personal demographic attributes are scrubbed during preprocessing and never stored in the database.
+
+---
+
+## 🚀 Quick Start (Fresh Clone)
+
+### Option A: Docker Compose (Recommended - Zero Local Setup)
+
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+```bash
+# 1. Clone repository
+git clone <repository-url>
+cd "Sem first Project"
+
+# 2. Build and launch backend API and frontend UI
+docker compose up --build -d
+
+# 3. Access applications:
+# - Streamlit Web UI: http://localhost:8501
+# - FastAPI Swagger Docs: http://127.0.0.1:8000/docs
+# - API Healthcheck: http://127.0.0.1:8000/health
+
+# Stop services
+docker compose down
 ```
 
 ---
 
-## 🚀 Quick Setup
+### Option B: Local Environment Setup
 
-### 1. Prerequisites
-- Python 3.11+
-- Git
+#### 1. Setup Virtual Environment & Install Dependencies
 
-### 2. Virtual Environment Setup
+**On Linux / macOS:**
 ```bash
-# Create virtual environment
+make install
+```
+
+**On Windows (PowerShell):**
+```powershell
+.\tasks.ps1 install
+```
+
+*(Manual setup alternative:)*
+```bash
 python -m venv .venv
-
-# Activate virtual environment (Windows PowerShell)
-.venv\Scripts\Activate.ps1
-
-# Activate virtual environment (Linux/macOS)
-source .venv/bin/activate
-
-# Install dependencies
+# Windows: .\.venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
+pip install -e .
+python -m spacy download en_core_web_sm
 ```
 
-### 3. Running Tests
+#### 2. Run the Applications
+
+Open two terminal sessions:
+
+**Terminal 1 — FastAPI Backend:**
 ```bash
-pytest
+# Linux/macOS:
+make run-api
+# Windows:
+.\tasks.ps1 run-api
+# Or directly:
+uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload
 ```
+API Documentation will be live at: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+
+**Terminal 2 — Streamlit Frontend:**
+```bash
+# Linux/macOS:
+make run-ui
+# Windows:
+.\tasks.ps1 run-ui
+# Or directly:
+streamlit run frontend/app.py --server.port 8501
+```
+Recruiter UI will be live at: [http://localhost:8501](http://localhost:8501)
+
+---
+
+## 🧪 Testing and Verification
+
+The test suite covers unit and end-to-end integration flows, including edge cases (corrupt files, unusual encodings, 0-byte inputs, concurrency, and duplicate filenames):
+
+```bash
+# Run full test suite with coverage report:
+pytest --cov=src --cov=api --cov=frontend --cov-report=term-missing
+
+# Run unit tests only:
+pytest -m unit -v
+
+# Run integration tests only:
+pytest -m integration -v
+
+# Run code style and format checks:
+ruff check .
+ruff format --check .
+```
+
+---
+
+## 📊 Core API Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/health` | Healthcheck verifying API operational status and version. |
+| `POST` | `/rank` | Multipart upload for JD (`jd_text` or `jd_file`) + resumes (`.pdf`, `.docx`, `.txt`). Returns ranked list with explanations. |
+| `GET` | `/runs` | List past screening runs with timestamps, candidate counts, and methods. |
+| `GET` | `/runs/{run_id}` | Retrieve full candidate results, score breakdowns, and explanations for a previous run. |
+| `GET` | `/runs/{run_id}/export` | Download screening results as a standardized CSV report. |
+
+---
+
+## ⚖️ Ethics & Advisory Notice
+
+> [!IMPORTANT]
+> **Advisory Tool Only**: This software is strictly intended as a ranking aid for human recruiters and does not automate hiring decisions. Candidate names, contact details, and personal attributes are scrubbed during preprocessing. Final hiring decisions must always be made by a human reviewer in accordance with fair hiring practices.

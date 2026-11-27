@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple, Union
+from typing import Any, Dict, List, Optional, Set, Tuple
 
-from resume_screener.explain.explainer import build_explanation, explain_candidate_match
+from resume_screener.explain.explainer import build_explanation
 from resume_screener.features.experience import (
     experience_score,
     extract_jd_min_years,
@@ -24,6 +23,7 @@ from resume_screener.utils.config_loader import load_yaml_config
 @dataclass
 class ScoringResult:
     """Structured result object for candidate scoring."""
+
     resume_id: str
     final_score: float
     tfidf_score: float
@@ -78,7 +78,9 @@ def validate_scoring_weights(weights: Dict[str, float]) -> Tuple[float, float, f
 
     weight_sum = w1 + w2 + w3
     if abs(weight_sum - 1.0) > 0.01:
-        raise ValueError(f"Scoring weights must sum to 1.0, but got {weight_sum:.4f} (w1={w1}, w2={w2}, w3={w3})")
+        raise ValueError(
+            f"Scoring weights must sum to 1.0, but got {weight_sum:.4f} (w1={w1}, w2={w2}, w3={w3})"
+        )
 
     return w1, w2, w3
 
@@ -186,15 +188,21 @@ def rank_hybrid(
         return []
 
     cfg = config or load_yaml_config("configs/config.yaml")
-    weights = cfg.get("scoring", {}).get("weights", {
-        "w1_tfidf": 0.50,
-        "w2_skills": 0.35,
-        "w3_experience": 0.15,
-    })
-    skill_weights = cfg.get("scoring", {}).get("skill_weights", {
-        "required_weight": 0.80,
-        "preferred_weight": 0.20,
-    })
+    weights = cfg.get("scoring", {}).get(
+        "weights",
+        {
+            "w1_tfidf": 0.50,
+            "w2_skills": 0.35,
+            "w3_experience": 0.15,
+        },
+    )
+    skill_weights = cfg.get("scoring", {}).get(
+        "skill_weights",
+        {
+            "required_weight": 0.80,
+            "preferred_weight": 0.20,
+        },
+    )
 
     # Validate weights upfront
     validate_scoring_weights(weights)
@@ -229,10 +237,10 @@ def rank_hybrid(
         )
         scored_candidates.append(result)
 
-    # Sort descending by final score, tie-break by skill_score, experience_score, resume_id
+    # Sort descending by final score, tie-break deterministically:
+    # higher final_score first, then skill_score, experience_score, and alphabetical resume_id ascending
     scored_candidates.sort(
-        key=lambda x: (x.final_score, x.skill_score, x.experience_score, x.resume_id),
-        reverse=True,
+        key=lambda x: (-x.final_score, -x.skill_score, -x.experience_score, x.resume_id)
     )
 
     return scored_candidates

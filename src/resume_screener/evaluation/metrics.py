@@ -10,7 +10,8 @@ Core metrics:
 from __future__ import annotations
 
 import math
-from typing import Dict, List, Sequence, Union
+from typing import Dict, Sequence
+
 import numpy as np
 
 
@@ -97,7 +98,7 @@ def ndcg_at_k(
     dcg = 0.0
     for idx, cid in enumerate(top_k, 1):
         rel = relevance.get(cid, 0)
-        gain = (2 ** rel) - 1
+        gain = (2**rel) - 1
         discount = math.log2(idx + 1)
         dcg += gain / discount
 
@@ -105,7 +106,7 @@ def ndcg_at_k(
     all_rels = sorted(relevance.values(), reverse=True)
     idcg = 0.0
     for idx, rel in enumerate(all_rels[:k], 1):
-        gain = (2 ** rel) - 1
+        gain = (2**rel) - 1
         discount = math.log2(idx + 1)
         idcg += gain / discount
 

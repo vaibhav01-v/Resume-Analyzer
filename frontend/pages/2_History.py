@@ -37,19 +37,23 @@ except APIClientError as exc:
     runs = []
 
 if not runs:
-    st.info("No past screening runs found in the database. Run a new screening session on the Screen page!")
+    st.info(
+        "No past screening runs found in the database. Run a new screening session on the Screen page!"
+    )
 else:
     st.subheader(f"Historical Runs ({len(runs)})")
-    
+
     # Format table of runs
     runs_records = []
     for r in runs:
-        runs_records.append({
-            "Run ID": r["id"],
-            "Timestamp (UTC)": r["created_at"],
-            "Method": r["method"].upper(),
-            "Candidate Count": r["n_resumes"],
-        })
+        runs_records.append(
+            {
+                "Run ID": r["id"],
+                "Timestamp (UTC)": r["created_at"],
+                "Method": r["method"].upper(),
+                "Candidate Count": r["n_resumes"],
+            }
+        )
 
     runs_df = pd.DataFrame(runs_records)
     st.dataframe(runs_df, use_container_width=True, hide_index=True)
@@ -68,7 +72,10 @@ else:
     with col_load:
         btn_load = st.button("📂 Load Run Details", type="primary", use_container_width=True)
 
-    if btn_load or (st.session_state["selected_run_detail"] and st.session_state["selected_run_detail"].get("id") == selected_run_id):
+    if btn_load or (
+        st.session_state["selected_run_detail"]
+        and st.session_state["selected_run_detail"].get("id") == selected_run_id
+    ):
         with st.spinner(f"Loading details for run '{selected_run_id}'..."):
             try:
                 run_detail = client.get_run_detail(selected_run_id)
@@ -107,7 +114,7 @@ else:
                     file_name=f"historical_ranking_{selected_run_id}.csv",
                     mime="text/csv",
                 )
-            except Exception as e:
+            except Exception:
                 # Fallback to dataframe CSV
                 st.download_button(
                     label="📥 Download Rankings as CSV",
@@ -119,7 +126,14 @@ else:
             st.markdown("---")
             st.subheader("🔍 Deep Dive Candidate Inspector")
             if results_list:
-                candidate_names = [f"Rank {r['rank']}: {r['resume_id']} (Score: {r['final_score']:.3f})" for r in results_list]
-                selected_idx = st.selectbox("Select Candidate to Inspect:", range(len(candidate_names)), format_func=lambda i: candidate_names[i])
+                candidate_names = [
+                    f"Rank {r['rank']}: {r['resume_id']} (Score: {r['final_score']:.3f})"
+                    for r in results_list
+                ]
+                selected_idx = st.selectbox(
+                    "Select Candidate to Inspect:",
+                    range(len(candidate_names)),
+                    format_func=lambda i: candidate_names[i],
+                )
                 selected_candidate = results_list[selected_idx]
                 render_candidate_detail(selected_candidate)

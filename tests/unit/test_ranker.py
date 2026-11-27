@@ -1,6 +1,7 @@
 """Unit tests for composite scoring and hybrid ranking."""
 
 import pytest
+
 from resume_screener.matching.ranker import compute_composite_score, rank_hybrid
 
 
@@ -38,9 +39,7 @@ def test_rank_hybrid_ordering_and_fields() -> None:
             "Skilled in python, scikit-learn, sql, machine learning, and statistics."
         ),
         # Junior candidate: 1 yr, some skills
-        "cand_junior": (
-            "Junior developer with 1 year experience in python and sql."
-        ),
+        "cand_junior": ("Junior developer with 1 year experience in python and sql."),
         # Fresher: 0 yrs, some skills
         "cand_fresher": (
             "Recent graduate with 0 years industry tenure. Knowledge of python and machine learning."

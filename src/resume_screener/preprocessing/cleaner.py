@@ -12,11 +12,14 @@ logger = logging.getLogger(__name__)
 _SPACY_NLP: Any = None
 
 
-def get_spacy_nlp(model_name: str = "en_core_web_sm", disable_pipes: Optional[List[str]] = None) -> Any:
+def get_spacy_nlp(
+    model_name: str = "en_core_web_sm", disable_pipes: Optional[List[str]] = None
+) -> Any:
     """Lazy-load and cache the spaCy NLP pipeline with specified pipes disabled."""
     global _SPACY_NLP
     if _SPACY_NLP is None:
         import spacy
+
         pipes = disable_pipes if disable_pipes is not None else ["ner", "parser"]
         try:
             _SPACY_NLP = spacy.load(model_name, disable=pipes)
@@ -33,7 +36,9 @@ def normalize_whitespace(text: str) -> str:
     # Strip ReportLab/pdfplumber CID artifacts like (cid:127) or cid:1
     text = re.sub(r"\(?cid:\d+\)?", " ", text, flags=re.IGNORECASE)
     # Standardize unicode bullets and list symbols to a space
-    text = re.sub(r"[\u2022\u2023\u25e6\u2043\u2219\u25aa\u25ab\u25cf\u25cb\u25c6\u25b8\u25ba▪►•*]", " ", text)
+    text = re.sub(
+        r"[\u2022\u2023\u25e6\u2043\u2219\u25aa\u25ab\u25cf\u25cb\u25c6\u25b8\u25ba▪►•*]", " ", text
+    )
     # Normalize carriage returns and non-breaking spaces
     text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\xa0", " ")
     # Replace multiple spaces with single space, preserve natural sentence structure
@@ -64,7 +69,10 @@ def remove_pii(text: str) -> str:
 
     for i, line in enumerate(lines):
         # Drop the very first line if it's a short personal name header (1-4 words, no section keywords)
-        if i == 0 and not any(kw in line.lower() for kw in ["summary", "overview", "experience", "skills", "job title", "department"]):
+        if i == 0 and not any(
+            kw in line.lower()
+            for kw in ["summary", "overview", "experience", "skills", "job title", "department"]
+        ):
             if len(line.split()) <= 4:
                 continue
 
@@ -77,7 +85,6 @@ def remove_pii(text: str) -> str:
         cleaned_lines.append(line)
 
     return "\n".join(cleaned_lines).strip()
-
 
 
 def normalize_synonyms(text: str, synonyms: Dict[str, str]) -> str:
@@ -99,7 +106,6 @@ def normalize_synonyms(text: str, synonyms: Dict[str, str]) -> str:
         text = re.sub(pattern, canonical, text, flags=re.IGNORECASE)
 
     return text
-
 
 
 def protect_tech_tokens(text: str, preserve_tokens: List[str]) -> Tuple[str, Dict[str, str]]:
@@ -147,6 +153,7 @@ def clean_and_tokenize(
     # Standard English stop words
     if stopwords is None:
         from spacy.lang.en.stop_words import STOP_WORDS
+
         stopwords = set(STOP_WORDS)
 
     placeholder_map = placeholder_map or {}

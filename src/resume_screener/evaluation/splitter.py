@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
+
 import numpy as np
 
 from resume_screener.utils.config_loader import load_yaml_config
@@ -92,7 +93,9 @@ def get_stratified_resume_split(
     return tune_ids, test_ids
 
 
-def load_saved_split(split_path: Union[str, Path] = "data/labeled/split.json") -> Tuple[List[str], List[str]]:
+def load_saved_split(
+    split_path: Union[str, Path] = "data/labeled/split.json",
+) -> Tuple[List[str], List[str]]:
     """Load verified train/test split from JSON file."""
     path = Path(split_path)
     if not path.is_file():

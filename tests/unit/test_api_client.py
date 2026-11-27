@@ -2,6 +2,7 @@
 
 import io
 from unittest.mock import MagicMock, patch
+
 import httpx
 import pytest
 
@@ -44,9 +45,7 @@ def test_rank_resumes_success(client):
             "run_id": "run_test123",
             "method": "hybrid",
             "total_resumes": 1,
-            "results": [
-                {"rank": 1, "resume_id": "alice.pdf", "final_score": 0.85}
-            ],
+            "results": [{"rank": 1, "resume_id": "alice.pdf", "final_score": 0.85}],
             "failed_files": [],
         }
         mock_resp.raise_for_status = MagicMock()
@@ -70,11 +69,16 @@ def test_rank_resumes_422_friendly_error(client):
     with patch("httpx.Client.post") as mock_post:
         mock_resp = MagicMock()
         mock_resp.status_code = 422
-        mock_resp.json.return_value = {"detail": "Unsupported file extension '.exe' for file 'trojan.exe'"}
+        mock_resp.json.return_value = {
+            "detail": "Unsupported file extension '.exe' for file 'trojan.exe'"
+        }
         mock_post.return_value = mock_resp
 
         with pytest.raises(APIClientError) as exc_info:
-            client.rank_resumes(jd_text="Dev", resumes=[("trojan.exe", io.BytesIO(b"MZ"), "application/octet-stream")])
+            client.rank_resumes(
+                jd_text="Dev",
+                resumes=[("trojan.exe", io.BytesIO(b"MZ"), "application/octet-stream")],
+            )
 
         assert "Validation Error" in str(exc_info.value)
         assert "Unsupported file extension '.exe'" in str(exc_info.value)
@@ -84,7 +88,9 @@ def test_rank_resumes_timeout_handling(client):
     """rank_resumes should raise a helpful error on timeout."""
     with patch("httpx.Client.post", side_effect=httpx.TimeoutException("Read timeout")):
         with pytest.raises(APIClientError) as exc_info:
-            client.rank_resumes(jd_text="Job", resumes=[("cand.txt", io.BytesIO(b"text"), "text/plain")])
+            client.rank_resumes(
+                jd_text="Job", resumes=[("cand.txt", io.BytesIO(b"text"), "text/plain")]
+            )
         assert "timed out after" in str(exc_info.value)
 
 
@@ -105,7 +111,10 @@ def test_get_runs_and_detail(client):
         # Mock get_run_detail
         mock_resp2 = MagicMock()
         mock_resp2.status_code = 200
-        mock_resp2.json.return_value = {"id": "run_1", "results": [{"rank": 1, "resume_id": "bob.pdf"}]}
+        mock_resp2.json.return_value = {
+            "id": "run_1",
+            "results": [{"rank": 1, "resume_id": "bob.pdf"}],
+        }
         mock_resp2.raise_for_status = MagicMock()
 
         mock_get.return_value = mock_resp2

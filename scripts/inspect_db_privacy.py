@@ -4,6 +4,7 @@ Verifies table schemas and contents in data/screening.db to confirm:
 - No candidate names, emails, phone numbers, or PII are stored
 - Only run metadata, numeric scores, skill sets, and template explanations exist
 """
+
 import sqlite3
 from pathlib import Path
 
@@ -28,7 +29,9 @@ for t in tables:
     print(f"Table '{t}' columns: {cols}")
 
 print("\n--- 3. Inspecting 'runs' Table (last 3 runs) ---")
-cur.execute("SELECT id, created_at, method, n_resumes, weights_json FROM runs ORDER BY created_at DESC LIMIT 3;")
+cur.execute(
+    "SELECT id, created_at, method, n_resumes, weights_json FROM runs ORDER BY created_at DESC LIMIT 3;"
+)
 runs = cur.fetchall()
 for r in runs:
     print(dict(r))
@@ -43,7 +46,9 @@ LIMIT 3;
 rows = cur.fetchall()
 for row in rows:
     row_dict = dict(row)
-    print(f"\nID: {row_dict['id']} | Resume: {row_dict['resume_id']} | Rank: {row_dict['rank']} | Score: {row_dict['final_score']}")
+    print(
+        f"\nID: {row_dict['id']} | Resume: {row_dict['resume_id']} | Rank: {row_dict['rank']} | Score: {row_dict['final_score']}"
+    )
     print(f"  Matched Skills: {row_dict['matched_skills_json']}")
     print(f"  Missing Skills: {row_dict['missing_skills_json']}")
     print(f"  Explanation: {row_dict['explanation']}")
@@ -57,6 +62,8 @@ all_results = cur.fetchall()
 email_leak = any("@" in (r["explanation"] or "") for r in all_results)
 assert not email_leak, "Found '@' symbol inside explanation strings!"
 
-print("Privacy Check PASSED: Zero raw resume text, zero email addresses, zero phone numbers stored in SQLite.")
+print(
+    "Privacy Check PASSED: Zero raw resume text, zero email addresses, zero phone numbers stored in SQLite."
+)
 
 conn.close()

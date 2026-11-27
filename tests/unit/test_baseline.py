@@ -1,11 +1,8 @@
 """Unit tests for the naive keyword-count baseline ranker."""
 
 from resume_screener.matching.baseline import (
-    extract_unique_terms,
     rank_keyword,
-    score_keyword_overlap,
 )
-
 
 JD_FIXTURE = "python machine learning sql docker git"
 

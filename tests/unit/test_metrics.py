@@ -1,8 +1,7 @@
 """Unit tests for evaluation metrics, rank correlation, data loader, and train/test splitter."""
 
 import math
-import numpy as np
-import pytest
+
 from scipy.stats import spearmanr
 
 from resume_screener.evaluation.loader import load_ground_truth_labels
@@ -12,7 +11,7 @@ from resume_screener.evaluation.metrics import (
     recall_at_k,
     spearman_correlation,
 )
-from resume_screener.evaluation.splitter import get_stratified_resume_split, load_saved_split
+from resume_screener.evaluation.splitter import get_stratified_resume_split
 
 
 def test_precision_and_recall_perfect_ranking() -> None:
@@ -60,7 +59,7 @@ def test_metrics_edge_cases_no_relevant_and_large_k() -> None:
     # When k is larger than list length
     rel = {"doc_A": 3}
     assert precision_at_k(["doc_A"], rel, k=10) == 0.10  # 1 / 10
-    assert recall_at_k(["doc_A"], rel, k=10) == 1.0     # 1 / 1
+    assert recall_at_k(["doc_A"], rel, k=10) == 1.0  # 1 / 1
     assert ndcg_at_k(["doc_A"], rel, k=10) == 1.0
 
     # Empty inputs

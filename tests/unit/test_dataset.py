@@ -30,10 +30,14 @@ def test_thirty_synthetic_resumes_exist() -> None:
     for i in range(1, 31):
         prefix = f"resume_{i:02d}"
         matching_files = list(raw_dir.glob(f"{prefix}.*"))
-        assert len(matching_files) == 1, f"Expected exactly one file for {prefix}, found {matching_files}"
+        assert len(matching_files) == 1, (
+            f"Expected exactly one file for {prefix}, found {matching_files}"
+        )
 
         resume_file = matching_files[0]
-        assert resume_file.suffix in {".pdf", ".docx", ".txt"}, f"Unexpected suffix: {resume_file.suffix}"
+        assert resume_file.suffix in {".pdf", ".docx", ".txt"}, (
+            f"Unexpected suffix: {resume_file.suffix}"
+        )
         assert resume_file.stat().st_size > 0, f"Resume file {resume_file.name} is empty"
         found_ids.add(prefix)
 
@@ -82,4 +86,3 @@ def test_ground_truth_labels() -> None:
     assert score_counts["1"] >= 15, f"Too few 1s: {score_counts['1']}"
     assert score_counts["2"] >= 10, f"Too few 2s: {score_counts['2']}"
     assert score_counts["3"] >= 10, f"Too few 3s: {score_counts['3']}"
-

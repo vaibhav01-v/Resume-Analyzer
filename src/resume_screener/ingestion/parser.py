@@ -28,15 +28,21 @@ def extract_pdf(file_path: Union[str, Path]) -> str:
     """
     path = Path(file_path)
     if not path.exists():
-        raise ResumeParseError(f"PDF file does not exist: {path}", file_path=str(path), reason="file_not_found")
+        raise ResumeParseError(
+            f"PDF file does not exist: {path}", file_path=str(path), reason="file_not_found"
+        )
     if path.stat().st_size == 0:
-        raise ResumeParseError(f"PDF file is empty (0 bytes): {path}", file_path=str(path), reason="empty_file")
+        raise ResumeParseError(
+            f"PDF file is empty (0 bytes): {path}", file_path=str(path), reason="empty_file"
+        )
 
     text_pages: List[str] = []
     try:
         with pdfplumber.open(path) as pdf:
             if not pdf.pages:
-                raise ResumeParseError(f"PDF has no pages: {path}", file_path=str(path), reason="no_pages")
+                raise ResumeParseError(
+                    f"PDF has no pages: {path}", file_path=str(path), reason="no_pages"
+                )
 
             for i, page in enumerate(pdf.pages):
                 page_text = page.extract_text()
@@ -45,7 +51,9 @@ def extract_pdf(file_path: Union[str, Path]) -> str:
     except Exception as exc:
         if isinstance(exc, ResumeParseError):
             raise
-        raise ResumeParseError(f"Failed to read PDF {path}: {exc}", file_path=str(path), reason=str(exc)) from exc
+        raise ResumeParseError(
+            f"Failed to read PDF {path}: {exc}", file_path=str(path), reason=str(exc)
+        ) from exc
 
     full_text = "\n\n".join(text_pages).strip()
     if not full_text:
@@ -73,14 +81,20 @@ def extract_docx(file_path: Union[str, Path]) -> str:
     """
     path = Path(file_path)
     if not path.exists():
-        raise ResumeParseError(f"DOCX file does not exist: {path}", file_path=str(path), reason="file_not_found")
+        raise ResumeParseError(
+            f"DOCX file does not exist: {path}", file_path=str(path), reason="file_not_found"
+        )
     if path.stat().st_size == 0:
-        raise ResumeParseError(f"DOCX file is empty (0 bytes): {path}", file_path=str(path), reason="empty_file")
+        raise ResumeParseError(
+            f"DOCX file is empty (0 bytes): {path}", file_path=str(path), reason="empty_file"
+        )
 
     try:
         doc = docx.Document(path)
     except Exception as exc:
-        raise ResumeParseError(f"Failed to parse DOCX file {path}: {exc}", file_path=str(path), reason=str(exc)) from exc
+        raise ResumeParseError(
+            f"Failed to parse DOCX file {path}: {exc}", file_path=str(path), reason=str(exc)
+        ) from exc
 
     text_segments: List[str] = []
 
@@ -99,7 +113,11 @@ def extract_docx(file_path: Union[str, Path]) -> str:
 
     full_text = "\n".join(text_segments).strip()
     if not full_text:
-        raise ResumeParseError(f"DOCX file contains no text content: {path}", file_path=str(path), reason="empty_document")
+        raise ResumeParseError(
+            f"DOCX file contains no text content: {path}",
+            file_path=str(path),
+            reason="empty_document",
+        )
 
     return full_text
 
@@ -118,9 +136,13 @@ def extract_txt(file_path: Union[str, Path]) -> str:
     """
     path = Path(file_path)
     if not path.exists():
-        raise ResumeParseError(f"TXT file does not exist: {path}", file_path=str(path), reason="file_not_found")
+        raise ResumeParseError(
+            f"TXT file does not exist: {path}", file_path=str(path), reason="file_not_found"
+        )
     if path.stat().st_size == 0:
-        raise ResumeParseError(f"TXT file is empty (0 bytes): {path}", file_path=str(path), reason="empty_file")
+        raise ResumeParseError(
+            f"TXT file is empty (0 bytes): {path}", file_path=str(path), reason="empty_file"
+        )
 
     try:
         return path.read_text(encoding="utf-8").strip()
@@ -128,7 +150,11 @@ def extract_txt(file_path: Union[str, Path]) -> str:
         try:
             return path.read_text(encoding="latin-1").strip()
         except Exception as exc:
-            raise ResumeParseError(f"Failed to decode text file {path}: {exc}", file_path=str(path), reason="encoding_error") from exc
+            raise ResumeParseError(
+                f"Failed to decode text file {path}: {exc}",
+                file_path=str(path),
+                reason="encoding_error",
+            ) from exc
 
 
 def extract_text(file_path: Union[str, Path]) -> str:
@@ -184,7 +210,9 @@ def load_all(folder_path: Union[str, Path]) -> Tuple[Dict[str, str], List[Dict[s
         return resumes, [{"filename": str(folder), "reason": "directory_not_found"}]
 
     supported_suffixes = {".pdf", ".docx", ".txt"}
-    candidates = sorted([f for f in folder.iterdir() if f.is_file() and f.suffix.lower() in supported_suffixes])
+    candidates = sorted(
+        [f for f in folder.iterdir() if f.is_file() and f.suffix.lower() in supported_suffixes]
+    )
 
     for file_path in candidates:
         resume_id = file_path.stem

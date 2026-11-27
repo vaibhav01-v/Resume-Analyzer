@@ -1,6 +1,7 @@
 """Unit tests for hybrid candidate scorer, weight validation, and explanation formatting."""
 
 import pytest
+
 from resume_screener.explain.explainer import build_explanation
 from resume_screener.matching.scorer import (
     ScoringResult,

@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, Set, Union
+from typing import Any, Dict, List, Optional, Set
+
 from resume_screener.utils.config_loader import load_yaml_config
 
 
@@ -17,8 +18,10 @@ def explain_candidate_match(
     matched = sorted(list(candidate_skills.intersection(jd_skills)))
     missing = sorted(list(jd_skills.difference(candidate_skills)))
 
-    exp_status = "meets_or_exceeds" if candidate_years >= required_years else (
-        "fresher_gap" if candidate_years == 0.0 else "below_requirement"
+    exp_status = (
+        "meets_or_exceeds"
+        if candidate_years >= required_years
+        else ("fresher_gap" if candidate_years == 0.0 else "below_requirement")
     )
 
     return {
@@ -51,11 +54,14 @@ def compute_score_breakdown(
     if weights is None:
         try:
             cfg = load_yaml_config("configs/config.yaml")
-            weights = cfg.get("scoring", {}).get("weights", {
-                "w1_tfidf": 0.50,
-                "w2_skills": 0.35,
-                "w3_experience": 0.15,
-            })
+            weights = cfg.get("scoring", {}).get(
+                "weights",
+                {
+                    "w1_tfidf": 0.50,
+                    "w2_skills": 0.35,
+                    "w3_experience": 0.15,
+                },
+            )
         except Exception:
             weights = {"w1_tfidf": 0.50, "w2_skills": 0.35, "w3_experience": 0.15}
 
@@ -127,10 +133,13 @@ def build_explanation(
         except Exception:
             cfg = {}
 
-    thresholds = cfg.get("scoring", {}).get("thresholds", {
-        "shortlist_score": 0.70,
-        "review_score": 0.45,
-    })
+    thresholds = cfg.get("scoring", {}).get(
+        "thresholds",
+        {
+            "shortlist_score": 0.70,
+            "review_score": 0.45,
+        },
+    )
     shortlist_th = float(thresholds.get("shortlist_score", 0.70))
     review_th = float(thresholds.get("review_score", 0.45))
 
