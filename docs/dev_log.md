@@ -1,5 +1,13 @@
 # Development Log (docs/dev_log.md)
 
+## [2026-11-27] - Day 4: TF-IDF & Keyword-Count Ranking Baselines
+- Implemented TF-IDF cosine similarity ranker in `src/resume_screener/features/tfidf.py` using scikit-learn's `TfidfVectorizer` (sublinear TF scaling, unigrams/bigrams, fitted on combined corpus of resumes + JD to eliminate OOV and ensure global IDF weighting).
+- Implemented extraction of top shared contributing keywords for each candidate via element-wise product of JD and resume TF-IDF vectors.
+- Implemented naive keyword-count baseline in `src/resume_screener/matching/baseline.py` computing unweighted token overlap.
+- Built CLI runner in `main.py` supporting single JD evaluation (`--jd`, `--method`, `--top`) and matrix benchmarking (`--all` over all 3 JDs and both methods), exporting rankings to `data/processed/rankings_<jd>_<method>.csv`.
+- Added unit tests in `tests/unit/test_features.py` and `tests/unit/test_baseline.py` (26/26 tests passing in pytest).
+- Executed `main.py --all`: verified TF-IDF cleanly segments target role profiles to the top ranks for Data Science, Backend, and Analytics roles.
+
 ## [2026-11-26] - Day 3: Ingestion, Text Extraction & Preprocessing Pipeline
 - **Built**:
   - Modular document ingestion in `src/resume_screener/ingestion/parser.py` (.pdf, .docx with tables, .txt with encodings).

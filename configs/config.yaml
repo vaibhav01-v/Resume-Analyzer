@@ -26,7 +26,7 @@ tfidf:
   ngram_range: [1, 2]     # Unigrams and bigrams
   sublinear_tf: true      # Apply sublinear scaling: 1 + log(tf)
   max_features: 5000
-  stop_words: "english"
+  min_df: 1
 
 preprocessing:
   preserve_tokens:
