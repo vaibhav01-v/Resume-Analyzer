@@ -1,0 +1,59 @@
+graph TD
+    subgraph Client["Presentation Layer (Streamlit Frontend)"]
+        UI["Recruiter Web UI<br/>(Streamlit on Port 8501)"]
+        ScreenPage["Screen Page<br/>(1_Screen.py)"]
+        HistoryPage["History Page<br/>(2_History.py)"]
+        ApiClient["API Client Layer<br/>(frontend/api_client.py)"]
+        Components["Visual Components<br/>(Chips, Stacked Bars, Badges)"]
+        
+        UI --> ScreenPage
+        UI --> HistoryPage
+        ScreenPage --> Components
+        HistoryPage --> Components
+        ScreenPage --> ApiClient
+        HistoryPage --> ApiClient
+    end
+
+    subgraph API["Application Layer (FastAPI Backend)"]
+        FastAPIApp["FastAPI REST App<br/>(api/main.py on Port 8000)"]
+        HealthRouter["Health Endpoint<br/>(GET /health)"]
+        ScreeningRouter["Screening Routes<br/>(POST /rank, GET /runs, GET /export)"]
+        ServiceLayer["Pipeline Service Orchestrator<br/>(api/services.py)"]
+        RepositoryLayer["SQL Data Access Repository<br/>(api/repository.py)"]
+        
+        FastAPIApp --> HealthRouter
+        FastAPIApp --> ScreeningRouter
+        ScreeningRouter --> ServiceLayer
+        ScreeningRouter --> RepositoryLayer
+        ServiceLayer --> RepositoryLayer
+    end
+
+    subgraph CoreNLP["Core NLP & Scoring Engine (src/resume_screener/)"]
+        IngestionMod["Document Ingestion<br/>(PDF, DOCX, TXT Extractors)"]
+        CleaningMod["Text Preprocessing & PII Scrubbing<br/>(cleaner.py + spaCy)"]
+        TfidfMod["TF-IDF Feature Extraction<br/>(sublinear TF, unigram/bigram)"]
+        SkillMod["Skill Taxonomy Matcher<br/>(exact + alias regex dictionary)"]
+        ExpMod["Experience Tenure Calculator<br/>(date intervals + regex)"]
+        ScorerMod["Composite Hybrid Ranker<br/>(scorer.py)"]
+        ExplainerMod["Explainability Engine<br/>(explainer.py)"]
+
+        ServiceLayer --> IngestionMod
+        ServiceLayer --> CleaningMod
+        ServiceLayer --> ScorerMod
+        ScorerMod --> TfidfMod
+        ScorerMod --> SkillMod
+        ScorerMod --> ExpMod
+        ServiceLayer --> ExplainerMod
+    end
+
+    subgraph Storage["Persistence Layer (SQLite Database)"]
+        DB[(SQLite WAL Database<br/>data/screening.db)]
+        RunsTable["Table: runs<br/>(id, timestamp, method, JD text, weights)"]
+        ResultsTable["Table: results<br/>(scores, matched/missing skills, tenure)"]
+
+        RepositoryLayer --> DB
+        DB --> RunsTable
+        DB --> ResultsTable
+    end
+
+    ApiClient -- "HTTP / REST (JSON & Multipart Form)" --> FastAPIApp

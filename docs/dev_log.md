@@ -1,5 +1,59 @@
 # Development Log (docs/dev_log.md)
 
+## [2026-11-28] - Day 10: Final Documentation, Architecture Diagrams, Presentation, Demo Script & Viva Prep
+- **Final Technical Report (`docs/REPORT.md`)**:
+  - Authored complete, 16-section academic technical report in compliance with `docs/SPEC.md` and `AGENT_RULES.md`.
+  - Abstract (175 words) synthesizing problem, hybrid NLP methodology, empirical performance, and ethical safeguards.
+  - Empirical figures strictly pulled from repository artifacts:
+    - Tune Split: Full Hybrid NDCG@10 = 0.9953, Spearman $\rho = 0.8766$, Precision@5 = 0.8000.
+    - Test Split: Full Hybrid NDCG@10 = 0.8489, Spearman $\rho = 0.8229$, Precision@5 = 0.6667.
+    - Grid Search Tuned Weights: $w_1 = 0.00$ (TF-IDF), $w_2 = 0.70$ (Skills), $w_3 = 0.30$ (Experience).
+  - All literature citations marked as `[TO VERIFY]` to maintain rigorous academic honesty.
+  - Section 8 (Error Analysis) and Section 13 (Conclusion) configured with explicit `[STUDENT TO WRITE]` placeholders and 4 targeted guiding questions.
+  - Comprehensive appendices detailing project directory hierarchy, `config.yaml`, and complete REST API endpoint signatures.
+
+- **System & Process Diagrams (`docs/diagrams/`)**:
+  - Created 6 production-grade Mermaid `.mmd` diagrams with a central rendering catalog in `docs/diagrams/README.md`:
+    1. `01_system_architecture.mmd`: Decoupled three-tier architecture (Streamlit, FastAPI, Core Pipeline, SQLite DB).
+    2. `02_pipeline_data_flow.mmd`: Ingestion, PII scrubbing, feature extraction, and deterministic ranking flow.
+    3. `03_use_case_diagram.mmd`: Complete recruiter user journeys and interaction boundaries.
+    4. `04_sequence_rank_request.mmd`: Detailed sequence diagram for asynchronous `POST /rank` batch execution.
+    5. `05_database_schema_er.mmd`: Relational entity-relationship diagram for `runs`, `candidates`, and `failed_files`.
+    6. `06_hybrid_scoring_formula.mmd`: Feature normalization, optimal weight aggregation, and tier thresholds.
+
+- **Presentation Slide Outline (`docs/PRESENTATION.md`)**:
+  - Structured 10-slide oral defense outline:
+    - Slide 1: Title & Introduction
+    - Slide 2: Recruitment Funnel Problem & Motivation
+    - Slide 3: Objectives & Decoupled Architectural Scope
+    - Slide 4: Hybrid Scoring Methodology & Formulation
+    - Slide 5: Synthetic Dataset & Ground-Truth Annotation
+    - Slide 6: Experimental Results & Ablation Analysis
+    - Slide 7: Interactive Recruiter Live Demonstration
+    - Slide 8: Production Hardening, Edge Cases & Bug Fixes
+    - Slide 9: Responsible AI, Bias Mitigation & Ethical Boundaries
+    - Slide 10: Conclusion & Future Roadmap
+  - Each slide includes short bullet points, verbatim spoken speaker notes, and designated visual asset references from `docs/screenshots/` and `results/`.
+
+- **Live Demonstration Script (`docs/DEMO_SCRIPT.md`)**:
+  - Authored a timed 3-minute (180s) click-by-click recruiter demonstration script.
+  - Defined exact minute allocations (0:00-0:45 Overview, 0:45-1:45 Screening Run, 1:45-2:30 Explainable Details & Stuffer Suppression, 2:30-3:00 Export & Run History).
+  - Included a robust 5-point contingency fallback plan addressing server restarts, file issues, and presentation backup mode.
+
+- **Viva Voce Examination Preparation (`docs/VIVA_QA.md`)**:
+  - Authored 30 comprehensive technical questions and concise, rigorous model answers across 6 core domains:
+    - Motivation & Problem Framing (Q1-Q5)
+    - NLP & Machine Learning Methodology (Q6-Q10)
+    - Architecture & Software Engineering (Q11-Q15)
+    - Evaluation & Experiments (Q16-Q20)
+    - Responsible AI, Ethics & Bias (Q21-Q25)
+    - Limitations & Future Work (Q26-Q30)
+
+- **Submission Verification Checklist (`docs/SUBMISSION_CHECKLIST.md`)**:
+  - Full audit confirming documentation completeness, 88 passing tests, 76% coverage, zero secret leaks, Docker readiness, and remote Git synchronization.
+
+---
+
 ## [2026-11-27] - Day 9: Hardening, Edge-Case Verification, Code Quality & Containerization
 - **Test Audit & Coverage**:
   - Integrated `pytest-cov` and configured test discovery, markers, and coverage in `pyproject.toml`.

@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor Recruiter as Recruiter (User)
+    participant UI as Streamlit UI (Browser)
+    participant Client as api_client.py
+    participant FastAPI as FastAPI (/rank Endpoint)
+    participant Core as ResumeScreeningPipeline
+    participant DB as SQLite DB (screening.db)
+
+    Recruiter->>UI: Selects JD, uploads resumes, chooses method ('hybrid'), clicks 'Rank'
+    UI->>UI: Validate file sizes & non-empty inputs
+    UI->>Client: rank_resumes(jd_text, files, method, top_k)
+    Client->>FastAPI: POST /rank (multipart/form-data: jd_text, files, method, top_k)
+
+    FastAPI->>FastAPI: Enforce limits (max 50 files, 5MB per file, valid extensions)
+    FastAPI->>Core: screen_batch(jd_text, files, method)
+
+    loop For each resume file
+        Core->>Core: Ingest file (pypdf / python-docx / txt)
+        Core->>Core: Clean text & remove PII (spaCy, regex)
+        Core->>Core: Extract features (TF-IDF, PhraseMatcher skills, regex exp)
+        Core->>Core: Compute sub-scores (cosine sim, weighted skills, exp fit)
+        Core->>Core: Compute hybrid composite score & tier
+    end
+
+    Core->>Core: Deterministic sort (score DESC, filename ASC)
+    Core-->>FastAPI: Return RankingBatchResult (ranked candidates + failed files)
+
+    FastAPI->>DB: INSERT INTO runs (id, created_at, method, jd_text, total_resumes, successful_count, failed_count)
+    FastAPI->>DB: INSERT INTO candidates (run_id, resume_id, rank, score, tier, breakdown_json, skills_json)
+    FastAPI-->>Client: 200 OK (JSON with run_id, ranked list, failed list, summary)
+
+    Client-->>UI: Return parsed RankResponse
+    UI->>UI: Save to st.session_state
+    UI->>Recruiter: Render summary metrics, ranked table, interactive detail expanders

@@ -1,0 +1,32 @@
+flowchart TD
+    subgraph INPUTS["Input Document Features"]
+        JD[Job Description Features]
+        CV[Resume Features]
+    end
+
+    subgraph SUB_SCORES["Individual Component Scoring (Normalized 0.0 - 1.0)"]
+        JD & CV --> TFIDF["1. TF-IDF Cosine Similarity S_tfidf<br/>S_tfidf = (v_jd · v_cv) / (||v_jd|| * ||v_cv||)"]
+        JD & CV --> SKILL["2. Weighted Skill Overlap S_skill<br/>S_skill = 0.8 * (Req_matched / Req_total) + 0.2 * (Pref_matched / Pref_total)"]
+        JD & CV --> EXP["3. Experience Fit Score S_exp<br/>S_exp = min(1.0, Exp_cv / Exp_jd_required)"]
+    end
+
+    subgraph TUNED_WEIGHTS["Empirically Tuned Optimal Weights (Grid Search on Tune Split)"]
+        W1["w1 = 0.00<br/>(TF-IDF Weight)"]
+        W2["w2 = 0.70<br/>(Skill Weight)"]
+        W3["w3 = 0.30<br/>(Experience Weight)"]
+        SUM["Constraint: w1 + w2 + w3 = 1.0"]
+    end
+
+    subgraph AGGREGATION["Final Score Formula"]
+        TFIDF & W1 --> COMPUTE
+        SKILL & W2 --> COMPUTE
+        EXP & W3 --> COMPUTE
+        COMPUTE["Composite Final Score S:<br/>S = (w1 * S_tfidf) + (w2 * S_skill) + (w3 * S_exp)<br/>S = (0.00 * S_tfidf) + (0.70 * S_skill) + (0.30 * S_exp)"]
+    end
+
+    subgraph TIERS["Tier Threshold Mapping"]
+        COMPUTE --> TIER_CHECK{Score Check}
+        TIER_CHECK -->|S >= 0.70| STRONG["Strong Match (Green)"]
+        TIER_CHECK -->|0.45 <= S < 0.70| MODERATE["Moderate Match (Yellow)"]
+        TIER_CHECK -->|S < 0.45| WEAK["Weak Match (Red)"]
+    end

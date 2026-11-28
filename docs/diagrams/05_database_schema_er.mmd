@@ -1,0 +1,37 @@
+erDiagram
+    RUNS ||--o{ CANDIDATES : contains
+    RUNS ||--o{ FAILED_FILES : records
+
+    RUNS {
+        TEXT id PK "UUID string, e.g. 550e8400-e29b-41d4-a716-446655440000"
+        TEXT created_at "ISO 8601 timestamp (UTC)"
+        TEXT method "Screening method: 'hybrid', 'tfidf', or 'keyword'"
+        TEXT jd_text "Full raw text of the Job Description"
+        INTEGER total_resumes "Total number of files submitted in batch"
+        INTEGER successful_count "Number of resumes successfully processed"
+        INTEGER failed_count "Number of files skipped due to ingestion errors"
+    }
+
+    CANDIDATES {
+        INTEGER id PK "Auto-increment primary key"
+        TEXT run_id FK "References RUNS(id) ON DELETE CASCADE"
+        TEXT resume_id "Filename of the candidate resume"
+        INTEGER rank "Deterministic rank position (1 to N)"
+        REAL final_score "Composite or method score (0.0 to 1.0)"
+        TEXT tier "Classification: 'Strong', 'Moderate', or 'Weak'"
+        REAL tfidf_score "Cosine similarity score (0.0 to 1.0)"
+        REAL skill_score "Skill overlap score (0.0 to 1.0)"
+        REAL exp_score "Experience fit score (0.0 to 1.0)"
+        REAL exp_years "Parsed years of experience"
+        TEXT matched_skills "JSON array of matched skill strings"
+        TEXT missing_skills "JSON array of missing required/preferred skills"
+        TEXT top_terms "JSON array of top distinctive TF-IDF keywords"
+        TEXT explanation "Human-readable textual explanation of the score"
+    }
+
+    FAILED_FILES {
+        INTEGER id PK "Auto-increment primary key"
+        TEXT run_id FK "References RUNS(id) ON DELETE CASCADE"
+        TEXT filename "Filename of the rejected or unreadable file"
+        TEXT reason "Specific failure description (e.g. Empty file, scanned PDF)"
+    }

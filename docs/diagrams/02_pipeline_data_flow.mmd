@@ -1,0 +1,45 @@
+flowchart TD
+    subgraph INGESTION["1. Document Ingestion"]
+        A[Resume File<br/>.pdf / .docx / .txt] --> B{File Extension}
+        B -->|.pdf| C1[pypdf / pdfplumber]
+        B -->|.docx| C2[python-docx]
+        B -->|.txt| C3[UTF-8 / chardet Reader]
+        C1 --> D[Raw Text Extraction]
+        C2 --> D
+        C3 --> D
+        D --> E{Text Extracted?}
+        E -->|No / Scanned| E1[IngestionError: Empty / Unreadable]
+        E -->|Yes| F[Raw Resume Text]
+    end
+
+    subgraph PREPROCESSING["2. Text Cleaning & Normalization"]
+        F --> G[Regex Cleaning<br/>Strip URLs, Emails, Phone Nos, Symbols]
+        G --> H[spaCy en_core_web_sm<br/>Tokenization, Lemmatization, Stopword Removal]
+        H --> I[Normalized Clean Text]
+    end
+
+    subgraph FEATURES["3. Feature Extraction"]
+        I --> J1[TF-IDF Vectorizer<br/>N-grams 1-2, sublinear tf]
+        F --> J2[Skills Extractor<br/>spaCy PhraseMatcher on skill_taxonomy.json]
+        F --> J3[Experience Parser<br/>Regex year patterns & graduation heuristic]
+
+        JD_Raw[Job Description] --> JD_Clean[Cleaned JD]
+        JD_Clean --> J1
+        JD_Raw --> JD_Skills[Target Skills & Required/Preferred]
+        JD_Raw --> JD_Exp[Target Min Experience]
+    end
+
+    subgraph SCORING["4. Multi-Component Scoring"]
+        J1 --> K1[Cosine Similarity<br/>Score range: 0.0 - 1.0]
+        J2 & JD_Skills --> K2[Skill Overlap Score<br/>Weighted Required: 0.8 / Preferred: 0.2]
+        J3 & JD_Exp --> K3[Experience Fit Score<br/>Ratio min exp, capped at 1.0]
+    end
+
+    subgraph HYBRID["5. Hybrid Synthesis & Ranking"]
+        K1 -->|w1 = 0.00| L[Composite Score Calculator<br/>Score = w1*TFIDF + w2*Skills + w3*Exp]
+        K2 -->|w2 = 0.70| L
+        K3 -->|w3 = 0.30| L
+        L --> M[Deterministic Stable Sorter<br/>Sort by: Final Score DESC, Resume ID ASC]
+        M --> N[Tier Classification<br/>Strong: >=0.70 | Moderate: >=0.45 | Weak: <0.45]
+        N --> O[Ranked Candidates & Score Breakdown]
+    end

@@ -1,0 +1,24 @@
+flowchart LR
+    Recruiter((Recruiter / HR User))
+
+    subgraph SYSTEM["Resume Screening System"]
+        UC1([Submit Job Description<br/>Paste text or upload file])
+        UC2([Upload Batch of Resumes<br/>PDF, DOCX, TXT])
+        UC3([Select Ranking Method<br/>Hybrid, TF-IDF, Keyword])
+        UC4([Trigger Screening & Ranking])
+        UC5([View Ranked Results & Tier Badges])
+        UC6([Inspect Per-Candidate Detail<br/>Score breakdown, skills match, experience])
+        UC7([Export Results to CSV])
+        UC8([Browse Past Screening Runs])
+        UC9([Review Bias & Fairness Disclaimer])
+    end
+
+    Recruiter --> UC1
+    Recruiter --> UC2
+    Recruiter --> UC3
+    Recruiter --> UC4
+    Recruiter --> UC5
+    Recruiter --> UC6
+    Recruiter --> UC7
+    Recruiter --> UC8
+    Recruiter --> UC9
