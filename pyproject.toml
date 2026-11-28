@@ -39,7 +39,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "."]
-addopts = "--ignore=tests/unit/test_edge_cases.py"
 markers = [
     "unit: pure unit tests isolated from external systems or servers",
     "integration: end-to-end integration and API tests",
