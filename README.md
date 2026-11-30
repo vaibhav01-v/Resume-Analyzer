@@ -130,4 +130,4 @@ ruff format --check .
 ## ⚖️ Ethics & Advisory Notice
 
 > [!IMPORTANT]
-> **Advisory Tool Only**: This software is strictly intended as a ranking aid for human recruiters and does not automate hiring decisions. Candidate names, contact details, and personal attributes are scrubbed during preprocessing. Final hiring decisions must always be made by a human reviewer in accordance with fair hiring practices.
+> **Advisory Tool Only**: This software is strictly intended as a ranking aid for human recruiters and does not automate hiring decisions. Candidate names, contact details, and personal attributes are scrubbed during preprocessing. Final hiring decisions must always be made by a human reviewer in accordance with fair hiring practiceses.
